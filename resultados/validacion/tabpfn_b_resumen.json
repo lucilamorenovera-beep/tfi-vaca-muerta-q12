@@ -1,0 +1,82 @@
+{
+  "modelo": "tabpfn (b)",
+  "forma": "b",
+  "versiones": {
+    "python": "3.13.16",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "colab": true,
+    "tabpfn": "10.2.0",
+    "pesos_tabpfn": "v2",
+    "torch": "2.14.1+cu130",
+    "dispositivo": "Tesla T4"
+  },
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+  "entradas": {
+    "numericas": [
+      "x_lon",
+      "y_lat",
+      "rama_m",
+      "etapas",
+      "arena_t",
+      "agua_m3",
+      "presion_psi",
+      "etapas_por_1000m",
+      "arena_t_m",
+      "agua_m3_m",
+      "anio_primera_produccion"
+    ],
+    "categoricas": [
+      "area",
+      "operadora",
+      "tipo_terminacion"
+    ]
+  },
+  "grilla": [
+    {}
+  ],
+  "hiperparametros_elegidos": {},
+  "metricas_validacion_promedio_5_semillas": {
+    "n_pozos": 232,
+    "mae_m3": 9630.553622209913,
+    "mediana_error_absoluto_m3": 7944.212866997375,
+    "mediana_error_relativo": 0.187274785448881,
+    "sesgo_medio_m3": 4443.257377406464,
+    "r2": 0.21650553106930084,
+    "mae_desvio_semillas_m3": 111.24570871945822
+  },
+  "bootstrap": [
+    {
+      "modelo_a": "tabpfn (b)",
+      "modelo_b": "referencia_por_area (a)",
+      "diferencia_mae_m3": -1067.7453002038765,
+      "ic95_inf_m3": -2859.920676703342,
+      "ic95_sup_m3": 629.7826900034866,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.891,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    },
+    {
+      "modelo_a": "tabpfn (b)",
+      "modelo_b": "tabpfn (a)",
+      "diferencia_mae_m3": 154.0047298307527,
+      "ic95_inf_m3": -210.38683113870326,
+      "ic95_sup_m3": 542.94654518962,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.2,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    }
+  ],
+  "semillas_significativas_vs_referencia": 0,
+  "sobreajuste": {
+    "entrenamiento_mae_m3": 4911.233014681633,
+    "validacion_mae_m3": 9630.553622209913
+  },
+  "segundos": 19.2
+}

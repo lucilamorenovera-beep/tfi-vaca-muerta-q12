@@ -1,0 +1,11 @@
+modelo,configuracion,pliegue,anio_evaluado,semilla,n_ajuste,n_eval,mae_m3
+tabpfn (a),0,A,2021,0,378,171,7391.578
+tabpfn (a),0,A,2021,1,378,171,7324.622
+tabpfn (a),0,A,2021,2,378,171,7335.018
+tabpfn (a),0,A,2021,3,378,171,7732.546
+tabpfn (a),0,A,2021,4,378,171,7381.067
+tabpfn (a),0,B,2022,0,549,200,9506.833
+tabpfn (a),0,B,2022,1,549,200,9569.537
+tabpfn (a),0,B,2022,2,549,200,9575.401
+tabpfn (a),0,B,2022,3,549,200,9546.973
+tabpfn (a),0,B,2022,4,549,200,9620.373

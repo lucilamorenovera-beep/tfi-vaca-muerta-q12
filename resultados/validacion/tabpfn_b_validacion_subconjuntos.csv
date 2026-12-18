@@ -1,0 +1,28 @@
+subconjunto,modelo,n_pozos,mae_m3,mae_desvio_semillas_m3,sesgo_medio_m3,mediana_error_relativo
+todos,referencia_por_area (a),232,10698.2989,0.0,-3025.4122,0.247
+todos,tabpfn (b),232,9630.5536,111.2457,4443.2574,0.1873
+todos,tabpfn (a),232,9476.5489,134.1962,3756.1042,0.1937
+rama > 3143 m,referencia_por_area (a),36,15916.4429,0.0,-14428.8449,0.3196
+rama > 3143 m,tabpfn (b),36,10411.3208,207.7712,8049.3517,0.1702
+rama > 3143 m,tabpfn (a),36,10443.2477,211.5923,8403.4082,0.1728
+rama <= 3143 m,referencia_por_area (a),196,9739.8643,0.0,-930.9042,0.2238
+rama <= 3143 m,tabpfn (b),196,9487.1474,94.3213,3780.9135,0.1946
+rama <= 3143 m,tabpfn (a),196,9298.992,125.9174,2902.5178,0.1982
+YPF,referencia_por_area (a),130,9768.5008,0.0,-4454.8158,0.2142
+YPF,tabpfn (b),130,8042.6616,139.7268,4745.784,0.148
+YPF,tabpfn (a),130,8162.8701,176.3263,4231.3807,0.1471
+resto de operadoras,referencia_por_area (a),102,11883.3358,0.0,-1203.6232,0.2863
+resto de operadoras,tabpfn (b),102,11654.3375,85.8163,4057.6843,0.2363
+resto de operadoras,tabpfn (a),102,11150.8454,100.8501,3150.3597,0.2482
+sin arranque_irregular,referencia_por_area (a),231,10654.5178,0.0,-3128.6033,0.2456
+sin arranque_irregular,tabpfn (b),231,9586.5821,111.7762,4376.8301,0.1859
+sin arranque_irregular,tabpfn (a),231,9446.2614,134.2566,3701.0529,0.1925
+con arranque_irregular,referencia_por_area (a),1,20811.74,0.0,20811.74,1.7637
+con arranque_irregular,tabpfn (b),1,19787.9665,387.4462,19787.9665,1.6769
+con arranque_irregular,tabpfn (a),1,16472.955,572.063,16472.955,1.396
+sin mes_faltante_imputado,referencia_por_area (a),218,10988.1587,0.0,-3427.6596,0.2487
+sin mes_faltante_imputado,tabpfn (b),218,9721.6298,112.6066,4417.314,0.1831
+sin mes_faltante_imputado,tabpfn (a),218,9611.8787,135.482,3621.1383,0.1956
+con mes_faltante_imputado,referencia_por_area (a),14,6184.7679,0.0,3238.155,0.1668
+con mes_faltante_imputado,tabpfn (b),14,8212.3681,318.4488,4847.2329,0.2303
+con mes_faltante_imputado,tabpfn (a),14,7369.2703,226.8342,5857.7167,0.1701

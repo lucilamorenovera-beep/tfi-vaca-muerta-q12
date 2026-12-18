@@ -1,0 +1,16 @@
+[OK] Tabla y configuración verificadas · 987 pozos de 2016–2023 (la prueba no se lee)
+  10/41 particiones (12 s)
+  20/41 particiones (22 s)
+  30/41 particiones (34 s)
+  40/41 particiones (45 s)
+  41/41 particiones (46 s)
+[OK] Referencia (a) temporal = 10,698.3 m³ (etapa 8: 10,698)
+[OK] TabPFN (a) temporal (semilla 0) = 9,530.9 m³ (etapa 8, promedio de 5 semillas: 9,477)
+                    modelo        esquema  particiones     mae_m3  mae_p05_m3  mae_p95_m3     r2  r2_p05  r2_p95  sesgo_medio_m3  comparte_pad_con_ajuste  mae_respecto_temporal  mae_pozos_2023_m3  evaluaciones_pozos_2023  ventaja_vs_referencia_m3  ventaja_p05_m3  ventaja_p95_m3  repeticiones_con_ventaja
+2  referencia_por_area (a)       temporal            1  10698.299   10698.299   10698.299 -0.033  -0.033  -0.033       -3025.412                    0.026                  0.000          10698.299                      232                     0.000           0.000           0.000                       0.0
+1  referencia_por_area (a)  aleatoria_pad           20  11512.951   10548.528   12627.225  0.137   0.050   0.248        -276.359                    0.000                  0.076          10508.702                     1062                     0.000           0.000           0.000                       0.0
+0  referencia_por_area (a)      aleatoria           20  11325.870   10512.298   12422.755  0.177   0.093   0.272        -175.590                    0.903                  0.059          10288.090                     1099                     0.000           0.000           0.000                       0.0
+5               tabpfn (a)       temporal            1   9530.902    9530.902    9530.902  0.231   0.231   0.231        3799.385                    0.026                  0.000           9530.902                      232                 -1167.397       -1167.397       -1167.397                       1.0
+4               tabpfn (a)  aleatoria_pad           20   7629.400    7026.547    8425.965  0.562   0.461   0.642         405.304                    0.000                 -0.200           8257.153                     1062                 -3883.550       -4841.322       -2532.520                       1.0
+3               tabpfn (a)      aleatoria           20   7292.257    6599.979    8072.765  0.593   0.490   0.673          59.082                    0.903                 -0.235           7671.948                     1099                 -4033.612       -4912.624       -3226.001                       1.0
+[OK] Listo. Resultados en /content/vm/resultados/analisis

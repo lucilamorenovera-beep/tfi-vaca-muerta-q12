@@ -1,0 +1,2 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla,paso,resultado
+referencia_por_area (a),random_forest (a),704.29,-831.71,2234.83,False,0.19,63,2000,2026,1,no significativa: SE ELIGE

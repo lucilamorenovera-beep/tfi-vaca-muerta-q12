@@ -1,0 +1,71 @@
+{
+  "descripcion": "Registro de procedencia de los datos originales del TFI (etapa 1). Generado con IA (Claude) y revisado por Lucila Moreno.",
+  "editor": "Secretaría de Energía de la Nación — Dirección Nacional de Exploración y Producción",
+  "portal": "https://datos.energia.gob.ar (espejado en https://datos.gob.ar)",
+  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+  "version_congelada": {
+    "decision": "Se usan los CSV descargados el 05/11/2026 durante el diagnóstico y no se descarga una versión nueva (camino A). Se congela esta versión para todo el TFI.",
+    "motivo": "Las huellas SHA-256 registradas el 05/11/2026 coinciden con los archivos actuales, así que la copia está intacta. Los conteos preliminares de la propuesta salen de esta misma versión. La producción del portal se actualizó por última vez el 22/10/2026, antes de la descarga, así que una versión nueva no agregaba meses de producción. La fractura se actualiza a diario: los registros cargados después del 30/10/2026 quedan fuera, a cambio de que todo el TFI sea reproducible con una sola versión.",
+    "fecha_decision": "2026-11-09",
+    "a_confirmar_por": "Confirmado por Lucila Moreno el 09/11/2026"
+  },
+  "archivos": [
+    {
+      "nombre_portal": "Producción de Pozos de Gas y Petróleo No Convencional",
+      "dataset": "Producción de petróleo y gas por pozo (Capítulo IV)",
+      "url_dataset": "https://datos.gob.ar/dataset/energia-produccion-petroleo-gas-por-pozo-capitulo-iv",
+      "url_recurso": "http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/b5b58cdc-9e07-41f9-b392-fb9ec68b0725/download/produccin-de-pozos-de-gas-y-petrleo-no-convencional.csv",
+      "actualizacion_recurso_segun_portal": "2026-10-22 (registrado en la propuesta del 05/11/2026)",
+      "archivo_local": "vm/datos/originales/noconv.csv",
+      "ubicacion_previa": "vaca-muerta-initial-production/datos/noconv.csv",
+      "fecha_descarga": "2026-11-05",
+      "descargado_por": "Claude (diagnóstico previo al TFI)",
+      "tamano_bytes": 148923474,
+      "sha256": "61cecc31c8dd81fd474c4094f2605b2b01b5a5d157e2089db7f3c548c410deae",
+      "formato": {
+        "separador": ",",
+        "codificacion": "UTF-8 con BOM",
+        "decimal": ".",
+        "fechas": "AAAA-MM-DD; fechaingreso con hora AAAA-MM-DD HH:MM:SS.ffffff",
+        "booleanos": "t / f"
+      },
+      "filas": 431322,
+      "columnas": 40,
+      "pozos": 5164,
+      "periodo": "2006-01 a 2026-09 (columna fecha_data)",
+      "url_dataset_portal_origen": "http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c",
+      "url_aportada_por": "Lucila Moreno, copiada del portal el 09/11/2026"
+    },
+    {
+      "nombre_portal": "Datos de fractura de pozos de hidrocarburos (Adjunto IV)",
+      "dataset": "Datos de fractura de pozos de hidrocarburos (Adjunto IV)",
+      "url_dataset": "http://datos.energia.gob.ar/dataset/71fa2e84-0316-4a1b-af68-7f35e41f58d7",
+      "url_recurso": "http://datos.energia.gob.ar/dataset/71fa2e84-0316-4a1b-af68-7f35e41f58d7/resource/2280ad92-6ed3-403e-a095-50139863ab0d/download/datos-de-fractura-de-pozos-de-hidrocarburos-adjunto-iv-actualizacin-diaria.csv",
+      "actualizacion_recurso_segun_portal": "diaria",
+      "archivo_local": "vm/datos/originales/fractura.csv",
+      "ubicacion_previa": "vaca-muerta-initial-production/datos/fractura.csv",
+      "fecha_descarga": "2026-11-05",
+      "descargado_por": "Claude (diagnóstico previo al TFI)",
+      "tamano_bytes": 1271429,
+      "sha256": "e9129625c77d080bee9613bf6adaecef089890b112377813f4bdcd952fa5db88",
+      "formato": {
+        "separador": ",",
+        "codificacion": "UTF-8 con BOM",
+        "decimal": ".",
+        "fechas": "AAAA-MM-DD; fecha_data con hora"
+      },
+      "filas": 5062,
+      "columnas": 30,
+      "pozos": 4818,
+      "periodo": "fracturas de 2006-05 a 2026-12 (la fecha de 2026-12-05 es futura: error a tratar en la auditoría); última carga 2026-10-30",
+      "url_aportada_por": "Lucila Moreno, copiada del portal el 09/11/2026"
+    }
+  ],
+  "verificacion_integridad": {
+    "fecha": "2026-11-09",
+    "metodo": "sha256sum sobre las copias de vm/datos/originales, comparado con work/sha256_descarga_2026-11-05.txt",
+    "resultado": "coinciden los dos archivos",
+    "copia_noconv_en_vm": "Copiada a mano por Lucila el 09/11/2026; tamaño 148.923.474 bytes, igual al original; huella verificada por Lucila con Get-FileHash"
+  },
+  "cita_sugerida": "Secretaría de Energía de la Nación (2026). Producción de Pozos de Gas y Petróleo No Convencional; Datos de fractura de pozos de hidrocarburos (Adjunto IV) [conjuntos de datos]. Portal de datos abiertos de energía. Licencia CC BY 4.0. Descargados el 05/11/2026."
+}

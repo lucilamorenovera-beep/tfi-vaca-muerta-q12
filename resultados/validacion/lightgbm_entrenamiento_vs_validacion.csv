@@ -1,0 +1,6 @@
+modelo,semilla,entrenamiento_mae_m3,entrenamiento_r2,validacion_mae_m3
+lightgbm (a),0,5576.856,0.769,10228.786
+lightgbm (a),1,5518.922,0.774,10246.165
+lightgbm (a),2,5528.199,0.773,10293.847
+lightgbm (a),3,5547.928,0.771,10068.482
+lightgbm (a),4,5503.428,0.773,10188.672

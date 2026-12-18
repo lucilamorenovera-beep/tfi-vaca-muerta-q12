@@ -1,0 +1,13 @@
+orden_simplicidad,modelo,hiperparametros,semillas,n_pozos,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2,mae_desvio_semillas_m3
+1,referencia_por_area (a),,—,232,10698.2989,8978.12,0.247,-3025.4122,-0.0333,0.0
+2,referencia_por_area (b),,—,232,10155.4456,7937.3132,0.1881,3874.1841,0.0877,0.0
+3,ridge (a),alpha=100.0,—,232,11272.064,7884.9518,0.1973,6604.78,-0.1707,0.0
+4,ridge (b),alpha=100.0,—,232,10209.705,7073.948,0.1816,4612.4506,0.0621,0.0
+5,random_forest (a),"max_features=0.33, min_samples_leaf=1",0–4 (promedio),232,9994.0127,8411.917,0.2194,4339.4443,0.1712,27.1374
+6,random_forest (b),"max_features=0.33, min_samples_leaf=5",0–4 (promedio),232,10026.0181,7606.5238,0.1837,5395.5285,0.1396,30.1902
+7,lightgbm (a),"num_leaves=7, n_estimators=300",0–4 (promedio),232,10205.1903,7948.5457,0.2005,5132.2732,0.1127,85.2317
+8,lightgbm (b),"num_leaves=7, n_estimators=300",0–4 (promedio),232,10287.0343,8229.747,0.1953,5741.9217,0.128,90.435
+9,tabpfn (a),"pesos=v2, hiperparametros=por defecto",0–4 (promedio),232,9476.5489,7486.9158,0.1937,3756.1042,0.2428,134.1962
+10,tabpfn (b),"pesos=v2, hiperparametros=por defecto",0–4 (promedio),232,9630.5536,7944.2129,0.1873,4443.2574,0.2165,111.2457
+11,tabicl (a),hiperparametros=por defecto,0–4 (promedio),232,9447.0256,7670.7269,0.1925,2691.0142,0.2222,68.2537
+12,tabicl (b),hiperparametros=por defecto,0–4 (promedio),232,9524.6774,7286.0746,0.18,4422.868,0.223,38.1569

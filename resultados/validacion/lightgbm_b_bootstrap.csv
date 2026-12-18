@@ -1,0 +1,3 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla
+lightgbm (b),referencia_por_area (a),-411.26,-2166.58,1416.17,False,0.68,63,2000,2026
+lightgbm (b),lightgbm (a),81.84,-401.42,534.83,False,0.35,63,2000,2026

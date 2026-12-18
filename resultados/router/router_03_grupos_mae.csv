@@ -1,0 +1,19 @@
+configuracion,evaluacion,subgrupo,n_A,mae_pliegue_A_m3,comparador_mae_pliegue_A_m3,n_B,mae_pliegue_B_m3,comparador_mae_pliegue_B_m3,mae_promedio_m3,comparador_mae_promedio_m3,diferencia_vs_comparador_m3,advertencia
+(i) mejor candidato único,cruzada,todos,171,7967.133,7967.133,200,9563.823,9563.823,8765.478,8765.478,0.0,
+(i) mejor candidato único,cruzada,operadora: YPF,107,7861.668,7861.668,122,9331.029,9331.029,8596.349,8596.349,0.0,
+(i) mejor candidato único,cruzada,operadora: resto,64,8143.456,8143.456,78,9927.937,9927.937,9035.697,9035.697,0.0,
+(i) mejor candidato único,cruzada,terminación: Camisas y punzados,6,10309.468,10309.468,6,4452.937,4452.937,7381.203,7381.203,0.0,grupo chico (< 30 pozos en algún pliegue): cifra inestable
+(i) mejor candidato único,cruzada,terminación: Punzado,35,5854.332,5854.332,34,10782.563,10782.563,8318.448,8318.448,0.0,
+(i) mejor candidato único,cruzada,terminación: Tapón disparo,130,8427.856,8427.856,160,9496.499,9496.499,8962.177,8962.177,0.0,
+(e) enrutador por operadora (YPF / resto),cruzada,todos,171,7967.133,7967.133,200,10071.475,9563.823,9019.304,8765.478,253.826,
+(e) enrutador por operadora (YPF / resto),cruzada,operadora: YPF,107,7861.668,7861.668,122,10163.245,9331.029,9012.457,8596.349,416.108,
+(e) enrutador por operadora (YPF / resto),cruzada,operadora: resto,64,8143.456,8143.456,78,9927.937,9927.937,9035.697,9035.697,0.0,
+(e) enrutador por operadora (YPF / resto),cruzada,terminación: Camisas y punzados,6,10309.468,10309.468,6,4452.937,4452.937,7381.203,7381.203,0.0,grupo chico (< 30 pozos en algún pliegue): cifra inestable
+(e) enrutador por operadora (YPF / resto),cruzada,terminación: Punzado,35,5854.332,5854.332,34,10782.563,10782.563,8318.448,8318.448,0.0,
+(e) enrutador por operadora (YPF / resto),cruzada,terminación: Tapón disparo,130,8427.856,8427.856,160,10131.064,9496.499,9279.46,8962.177,317.283,
+(f) enrutador por tipo de terminación (exploración),cruzada,todos,171,7699.493,7967.133,200,9616.956,9563.823,8658.225,8765.478,-107.253,
+(f) enrutador por tipo de terminación (exploración),cruzada,operadora: YPF,107,7861.668,7861.668,122,9331.029,9331.029,8596.349,8596.349,0.0,
+(f) enrutador por tipo de terminación (exploración),cruzada,operadora: resto,64,7428.357,8143.456,78,10064.176,9927.937,8746.267,9035.697,-289.43,
+(f) enrutador por tipo de terminación (exploración),cruzada,terminación: Camisas y punzados,6,10309.468,10309.468,6,4452.937,4452.937,7381.203,7381.203,0.0,grupo chico (< 30 pozos en algún pliegue): cifra inestable
+(f) enrutador por tipo de terminación (exploración),cruzada,terminación: Punzado,35,4546.723,5854.332,34,11095.112,10782.563,7820.918,8318.448,-497.53,
+(f) enrutador por tipo de terminación (exploración),cruzada,terminación: Tapón disparo,130,8427.856,8427.856,160,9496.499,9496.499,8962.177,8962.177,0.0,

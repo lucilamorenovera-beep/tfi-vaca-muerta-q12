@@ -1,0 +1,69 @@
+{
+  "modelo": "tabicl (a)",
+  "forma": "a",
+  "versiones": {
+    "python": "3.13.16",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "colab": true,
+    "tabicl": "2.2.0",
+    "torch": "2.14.1+cu130",
+    "dispositivo": "Tesla T4"
+  },
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+  "entradas": {
+    "numericas": [
+      "x_lon",
+      "y_lat",
+      "rama_m",
+      "etapas",
+      "arena_t",
+      "agua_m3",
+      "presion_psi",
+      "etapas_por_1000m",
+      "arena_t_m",
+      "agua_m3_m",
+      "anio_primera_produccion"
+    ],
+    "categoricas": [
+      "area",
+      "operadora",
+      "tipo_terminacion"
+    ]
+  },
+  "grilla": [
+    {}
+  ],
+  "hiperparametros_elegidos": {},
+  "metricas_validacion_promedio_5_semillas": {
+    "n_pozos": 232,
+    "mae_m3": 9447.02564213734,
+    "mediana_error_absoluto_m3": 7670.726913348844,
+    "mediana_error_relativo": 0.19249759152979787,
+    "sesgo_medio_m3": 2691.01417017222,
+    "r2": 0.2222485647563366,
+    "mae_desvio_semillas_m3": 68.25370835502564
+  },
+  "bootstrap": [
+    {
+      "modelo_a": "tabicl (a)",
+      "modelo_b": "referencia_por_area (a)",
+      "diferencia_mae_m3": -1251.2732802764513,
+      "ic95_inf_m3": -2918.6988869589286,
+      "ic95_sup_m3": 310.0558228552244,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.9375,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    }
+  ],
+  "semillas_significativas_vs_referencia": 0,
+  "sobreajuste": {
+    "entrenamiento_mae_m3": 4502.54594305602,
+    "validacion_mae_m3": 9447.02564213734
+  },
+  "segundos": 25.8
+}

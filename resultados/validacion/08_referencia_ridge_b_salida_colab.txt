@@ -1,0 +1,48 @@
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+[OK] Control: el código de la etapa 8 en forma (a) reproduce Ridge (a) (alpha 100; MAE 11272.06 m³)
+[OK] Referencia (b): mediana general de Q12/rama = 14.947 m³/m; 17 pozos de validación por respaldo
+[Verificación] Pozo 163810 (BAJADA DEL PALO OESTE, rama 3048 m): 55 pozos de entrenamiento en el área; mediana Q12/rama = 19.927 m³/m; predicción = 19.927 × 3048.0 = 60738.13 m³ (observado 70757.22)
+
+--- Ridge (b): alpha con los pliegues 2021 y 2022 ---
+   modelo  configuracion  alpha  mae_pliegue_A_m3  mae_pliegue_B_m3  mae_promedio_m3  desvio_entre_semillas_m3  elegido
+ridge (b)              0    0.1            8622.1           10809.6           9715.9                       0.0    False
+ridge (b)              1    1.0            8087.7           10856.6           9472.1                       0.0    False
+ridge (b)              2   10.0            7682.3           10564.1           9123.2                       0.0    False
+ridge (b)              3  100.0            8011.7           10056.0           9033.8                       0.0     True
+ridge (b)              4 1000.0            9198.1           10174.6           9686.4                       0.0    False
+[OK] Ridge (b): alpha 100; ajuste con 747 pozos; MAE de entrenamiento 8008 m³ (R² 0.554)
+
+--- Validación 2023 ---
+                 modelo  n_pozos    mae_m3  mediana_error_absoluto_m3  mediana_error_relativo  sesgo_medio_m3     r2
+referencia_por_area (a)      232 10698.299                   8978.120                   0.247       -3025.412 -0.033
+referencia_por_area (b)      232 10155.446                   7937.313                   0.188        3874.184  0.088
+              ridge (a)      232 11272.064                   7884.952                   0.197        6604.780 -0.171
+              ridge (b)      232 10209.705                   7073.948                   0.182        4612.451  0.062
+
+--- Bootstrap por PAD (a − b) ---
+               modelo_a                modelo_b  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad  replicas  semilla
+referencia_por_area (b) referencia_por_area (a)             -542.9      -2395.7       1279.7          False                          0.7     63      2000     2026
+              ridge (b) referencia_por_area (a)             -488.6      -2369.4       1473.1          False                          0.7     63      2000     2026
+              ridge (b)               ridge (a)            -1062.4      -1746.4       -406.6           True                          1.0     63      2000     2026
+
+--- Subconjuntos ---
+        subconjunto                  modelo  n_pozos  mae_m3  mae_desvio_semillas_m3  sesgo_medio_m3  mediana_error_relativo
+              todos referencia_por_area (a)      232 10698.3                     0.0         -3025.4                     0.2
+              todos referencia_por_area (b)      232 10155.4                     0.0          3874.2                     0.2
+              todos               ridge (a)      232 11272.1                     0.0          6604.8                     0.2
+              todos               ridge (b)      232 10209.7                     0.0          4612.5                     0.2
+      rama > 3143 m referencia_por_area (a)       36 15916.4                     0.0        -14428.8                     0.3
+      rama > 3143 m referencia_por_area (b)       36  9500.8                     0.0          5954.8                     0.1
+      rama > 3143 m               ridge (a)       36 14849.5                     0.0         13955.9                     0.3
+      rama > 3143 m               ridge (b)       36 10618.7                     0.0          7271.7                     0.2
+                YPF referencia_por_area (a)      130  9768.5                     0.0         -4454.8                     0.2
+                YPF referencia_por_area (b)      130  8499.8                     0.0          4480.3                     0.1
+                YPF               ridge (a)      130  9932.7                     0.0          7097.4                     0.2
+                YPF               ridge (b)      130  8442.0                     0.0          5090.4                     0.1
+resto de operadoras referencia_por_area (a)      102 11883.3                     0.0         -1203.6                     0.3
+resto de operadoras referencia_por_area (b)      102 12265.6                     0.0          3101.6                     0.3
+resto de operadoras               ridge (a)      102 12979.1                     0.0          5976.9                     0.3
+resto de operadoras               ridge (b)      102 12462.7                     0.0          4003.3                     0.2
+
+[OK] Listo. Resultados en /content/vm/resultados/validacion (referencia_b*, ridge_b*, referencia_ridge_b_*)

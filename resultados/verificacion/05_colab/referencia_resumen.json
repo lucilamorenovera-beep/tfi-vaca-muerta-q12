@@ -1,0 +1,38 @@
+{
+  "metricas": {
+    "modelo": "referencia_por_area",
+    "particion_evaluada": "validacion_2023",
+    "n_pozos": 232,
+    "n_pozos_respaldo": 17,
+    "mae_m3": 10698.3,
+    "mediana_error_absoluto_m3": 8978.12,
+    "mediana_error_relativo": 0.247,
+    "sesgo_medio_m3": -3025.41,
+    "r2": -0.0333
+  },
+  "umbral_respaldo_pozos_entrenamiento": 5,
+  "areas_entrenamiento_bajo_umbral": [
+    "AGUADA CÁNEPA",
+    "AL NORTE DE LA DORSAL",
+    "BAJADA DEL PALO ESTE",
+    "BANDURRIA NORTE",
+    "CHIHUIDO DE LA SIERRA NEGRA",
+    "LA ANGOSTURA SUR I",
+    "LA ANGOSTURA SUR II",
+    "LA ESCALONADA",
+    "LAS MANADAS",
+    "LOMA LA LATA - SIERRA BARROSA",
+    "LOS TOLDOS II ESTE",
+    "NARAMBUENA",
+    "PUESTO PARADA",
+    "RINCON DE ARANDA",
+    "SAN ROQUE"
+  ],
+  "areas_validacion_ausentes_en_entrenamiento": [
+    "AGUA DEL CAJON",
+    "AGUILA MORA",
+    "LOMA AMARILLA SUR",
+    "LOMA JARILLOSA ESTE"
+  ],
+  "mediana_general_entrenamiento_m3": 32612.05
+}

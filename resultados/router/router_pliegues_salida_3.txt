@@ -1,0 +1,58 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+[OK] La función de referencia reproduce referencia.csv y referencia_b.csv
+[OK] tabpfn (a): 1855 filas (18 s)
+    modelo pliegue  semilla   mae_m3  mae_etapa8_m3  diferencia_m3
+tabpfn (a)       A        0 7391.578       7391.578           -0.0
+tabpfn (a)       A        1 7324.622       7324.622            0.0
+tabpfn (a)       A        2 7335.018       7335.018            0.0
+tabpfn (a)       A        3 7732.546       7732.546            0.0
+tabpfn (a)       A        4 7381.067       7381.067            0.0
+tabpfn (a)       B        0 9506.833       9506.833           -0.0
+tabpfn (a)       B        1 9569.537       9569.537            0.0
+tabpfn (a)       B        2 9575.401       9575.401           -0.0
+tabpfn (a)       B        3 9546.973       9546.973           -0.0
+tabpfn (a)       B        4 9620.373       9620.373           -0.0
+[OK] tabpfn (b): 1855 filas (8 s)
+    modelo pliegue  semilla   mae_m3  mae_etapa8_m3  diferencia_m3
+tabpfn (b)       A        0 7973.201       7973.201            0.0
+tabpfn (b)       A        1 8022.693       8022.693            0.0
+tabpfn (b)       A        2 7914.479       7914.479            0.0
+tabpfn (b)       A        3 7939.010       7939.010            0.0
+tabpfn (b)       A        4 7986.280       7986.280           -0.0
+tabpfn (b)       B        0 9354.653       9354.653            0.0
+tabpfn (b)       B        1 9388.770       9388.770           -0.0
+tabpfn (b)       B        2 9436.009       9436.009            0.0
+tabpfn (b)       B        3 9420.732       9420.732            0.0
+tabpfn (b)       B        4 9341.862       9341.862           -0.0
+Checkpoint 'tabicl-regressor-v2-20260212.ckpt' not cached.
+ Downloading from Hugging Face Hub (jingang/TabICL).
+
+[OK] tabicl (a): 1855 filas (14 s)
+    modelo pliegue  semilla    mae_m3  mae_etapa8_m3  diferencia_m3
+tabicl (a)       A        0  7972.234       7972.231          0.003
+tabicl (a)       A        1  8054.159       8054.160         -0.001
+tabicl (a)       A        2  8054.459       8054.458          0.001
+tabicl (a)       A        3  8162.239       8162.241         -0.002
+tabicl (a)       A        4  8068.814       8068.817         -0.003
+tabicl (a)       B        0 10020.905      10020.908         -0.003
+tabicl (a)       B        1 10166.735      10166.734          0.001
+tabicl (a)       B        2 10201.768      10201.771         -0.003
+tabicl (a)       B        3 10005.028      10005.032         -0.004
+tabicl (a)       B        4 10097.881      10097.878          0.003
+[OK] tabicl (b): 1855 filas (9 s)
+    modelo pliegue  semilla   mae_m3  mae_etapa8_m3  diferencia_m3
+tabicl (b)       A        0 7977.552       7977.552          0.000
+tabicl (b)       A        1 8032.264       8032.264         -0.000
+tabicl (b)       A        2 8068.192       8068.192         -0.000
+tabicl (b)       A        3 8082.938       8082.938         -0.000
+tabicl (b)       A        4 7877.996       7877.996          0.000
+tabicl (b)       B        0 9689.770       9689.770         -0.000
+tabicl (b)       B        1 9687.694       9687.694         -0.000
+tabicl (b)       B        2 9762.276       9762.277         -0.001
+tabicl (b)       B        3 9702.442       9702.441          0.001
+tabicl (b)       B        4 9628.641       9628.641         -0.000
+[OK] Listo en 48 s. Versiones: {'python': '3.13.16', 'plataforma': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'colab': True}

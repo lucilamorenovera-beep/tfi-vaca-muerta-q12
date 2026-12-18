@@ -1,0 +1,6 @@
+modelo,configuracion,alpha,mae_pliegue_A_m3,mae_pliegue_B_m3,mae_promedio_m3,desvio_entre_semillas_m3,elegido
+ridge (b),0,0.1,8622.13,10809.63,9715.88,0.0,False
+ridge (b),1,1.0,8087.7,10856.56,9472.13,0.0,False
+ridge (b),2,10.0,7682.27,10564.07,9123.17,0.0,False
+ridge (b),3,100.0,8011.65,10056.02,9033.84,0.0,True
+ridge (b),4,1000.0,9198.09,10174.62,9686.36,0.0,False

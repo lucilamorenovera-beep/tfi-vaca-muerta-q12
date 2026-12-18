@@ -1,0 +1,6 @@
+modelo,semilla,entrenamiento_mae_m3,entrenamiento_r2,validacion_mae_m3
+tabpfn (a),0,4931.41,0.801,9530.902
+tabpfn (a),1,4958.83,0.799,9540.387
+tabpfn (a),2,4933.743,0.801,9624.156
+tabpfn (a),3,4905.172,0.803,9406.47
+tabpfn (a),4,4917.453,0.803,9280.83

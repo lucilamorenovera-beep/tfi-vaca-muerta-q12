@@ -1,0 +1,3 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla
+tabicl (b),referencia_por_area (a),-1173.62,-2956.28,555.2,False,0.9,63,2000,2026
+tabicl (b),tabicl (a),77.65,-333.11,497.24,False,0.37,63,2000,2026

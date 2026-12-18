@@ -1,0 +1,3 @@
+modelo,alpha,n_pozos,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2
+referencia_por_area (a),,232,10698.2989,8978.12,0.247,-3025.4122,-0.0333
+ridge (a),100.0,232,11272.064,7884.9518,0.1973,6604.78,-0.1707

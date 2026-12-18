@@ -1,0 +1,13 @@
+configuracion_a,configuracion_b,evaluacion,subgrupo,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,supera,proporcion_replicas_a_mejor,n_pad_A,n_pad_B,replicas,semilla,advertencia
+(e) enrutador por operadora (YPF / resto),(i) mejor candidato único,cruzada,todos,253.826,-199.314,674.724,False,False,0.131,45,57,2000,2026,
+(e) enrutador por operadora (YPF / resto),(i) mejor candidato único,cruzada,operadora: YPF,416.108,-332.465,1111.253,False,False,0.138,24,28,2000,2026,
+(e) enrutador por operadora (YPF / resto),(i) mejor candidato único,cruzada,operadora: resto,0.0,0.0,0.0,False,False,0.0,21,29,2000,2026,
+(e) enrutador por operadora (YPF / resto),(i) mejor candidato único,cruzada,terminación: Camisas y punzados,0.0,0.0,0.0,False,False,0.0,4,3,2000,2026,grupo chico (< 30 pozos en algún pliegue): cifra inestable
+(e) enrutador por operadora (YPF / resto),(i) mejor candidato único,cruzada,terminación: Punzado,0.0,0.0,0.0,False,False,0.0,14,11,2000,2026,
+(e) enrutador por operadora (YPF / resto),(i) mejor candidato único,cruzada,terminación: Tapón disparo,317.283,-260.089,827.906,False,False,0.13,30,43,2000,2026,
+(f) enrutador por tipo de terminación (exploración),(i) mejor candidato único,cruzada,todos,-107.253,-245.409,19.85,False,False,0.952,45,57,2000,2026,
+(f) enrutador por tipo de terminación (exploración),(i) mejor candidato único,cruzada,operadora: YPF,0.0,0.0,0.0,False,False,0.0,24,28,2000,2026,
+(f) enrutador por tipo de terminación (exploración),(i) mejor candidato único,cruzada,operadora: resto,-289.43,-601.125,21.846,False,False,0.965,21,29,2000,2026,
+(f) enrutador por tipo de terminación (exploración),(i) mejor candidato único,cruzada,terminación: Camisas y punzados,0.0,0.0,0.0,False,False,0.0,4,3,2000,2026,grupo chico (< 30 pozos en algún pliegue): cifra inestable
+(f) enrutador por tipo de terminación (exploración),(i) mejor candidato único,cruzada,terminación: Punzado,-497.53,-1108.209,83.865,False,False,0.954,14,11,2000,2026,
+(f) enrutador por tipo de terminación (exploración),(i) mejor candidato único,cruzada,terminación: Tapón disparo,0.0,0.0,0.0,False,False,0.0,30,43,2000,2026,

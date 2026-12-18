@@ -1,0 +1,7 @@
+modelo,configuracion,max_features,min_samples_leaf,mae_pliegue_A_m3,mae_pliegue_B_m3,mae_promedio_m3,desvio_entre_semillas_m3,elegido
+random_forest (b),0,0.33,1,8506.8,10117.19,9312.0,27.41,False
+random_forest (b),1,0.33,5,8433.81,9982.67,9208.24,44.05,True
+random_forest (b),2,0.33,10,8501.04,10034.89,9267.97,33.11,False
+random_forest (b),3,0.6,1,9178.78,10302.38,9740.58,25.9,False
+random_forest (b),4,0.6,5,9209.68,10111.99,9660.84,30.5,False
+random_forest (b),5,0.6,10,9337.75,10142.63,9740.19,50.45,False

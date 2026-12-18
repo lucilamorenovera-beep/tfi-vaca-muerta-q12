@@ -1,0 +1,83 @@
+SHA tabla: ea6b1ec62c65 (oficial ea6b1ec62c65)
+SHA predicciones: d982059c682c (sello d982059c682c)
+
+[Control] MAE referencia (a): 13087.44 m3 (etapa 9: 13087.44)
+
+=== §3  Predicho vs observado: bandas ===
+modelo         anio   dentro25   dentro50     >2x o <1/2
+Referencia     2024        56%        80%            12%
+tabpfn (a)     2024        61%        86%             5%
+Referencia     2025        38%        73%            17%
+tabpfn (a)     2025        52%        79%             9%
+
+=== §3  Compresion por quinto de Q12 observado ===
+quinto mediana Q12    sesgo Ref sesgo TabPFN  sesgo RF(b)
+1           21127        17098        12469        14232
+3           37370        -1599         1544         2709
+5           58326       -25576       -16992       -15427
+
+=== §4  Sesgo medio por anio ===
+modelo                         2023         2024         2025
+referencia_por_area (a)        -3025         -828        -4199
+ridge (a)                      6605         4138         7797
+ridge (b)                      4612         2530         3538
+random_forest (a)              4339          940         -211
+lightgbm (a)                   5132          217        -1827
+tabpfn (a)                     3756          382        -1087
+
+=== §5.2  Rama relativa ===
+pozos: 493 · correlacion: -0.4451 · mediana rel 2024: 1.1550 · 2025: 1.2694
+quintil           sesgo Ref sesgo TabPFN
+(0.223, 1.033]         4765         -613
+(1.033, 1.136]         5260         2622
+(1.136, 1.267]          402          603
+(1.267, 1.462]        -3572          156
+(1.462, 2.318]       -16055        -3347
+
+=== §5.3  9 pozos con rama > 4477 m ===
+  referencia_por_area (a) MAE      30810
+  referencia_por_area (b) MAE      20565
+  ridge (a)              MAE      31295
+  ridge (b)              MAE      20496
+  random_forest (b)      MAE      22153
+  lightgbm (a)           MAE      25580
+  tabpfn (a)             MAE      21748
+
+=== §6  Operadora (n, MAE Ref/Ridge b/RF b/TabPFN, sesgo TabPFN) ===
+  YPF S.A.                 n=374     12586    10147     9165     9120  sesgo    +1800
+  VISTA                    n= 88     13817    10883    10391    11551  sesgo     -608
+  PAN AMERICAN ENERGY      n= 40     12355    10260     9892    11009  sesgo    -4543
+  SHELL ARGENTINA S.A.     n= 34     11935    10599    10094    11019  sesgo    -2135
+  CHEVRON ARGENTINA S.R.L. n= 23     15967    12387    11835    17035  sesgo   -16574
+  PAMPA ENERGIA S.A.       n= 23     11704    11996    12198    13166  sesgo    -3557
+  KILWER S.A.              n= 14     15803     9324    11294    11677  sesgo   -10209
+  TECPETROL S.A.           n= 13     13226    16547    16712    12224  sesgo    +4528
+  RESTO                    n=245     13854    11410    11265    12577  sesgo    -3744
+
+=== §6  Bootstrap TabPFN/RF/Ridge(b) vs referencia ===
+  YPF S.A.  tabpfn (a)      -3465 [   -4841;    -2234] sig=True (80 PAD)
+  YPF S.A.  random_forest (b)    -3420 [   -4904;    -1989] sig=True (80 PAD)
+  YPF S.A.  ridge (b)       -2439 [   -4218;     -774] sig=True (80 PAD)
+  RESTO     tabpfn (a)      -1277 [   -2389;     -150] sig=True (73 PAD)
+  RESTO     random_forest (b)    -2589 [   -3729;    -1473] sig=True (73 PAD)
+  RESTO     ridge (b)       -2444 [   -3709;    -1208] sig=True (73 PAD)
+
+=== §7  Respaldo ===
+  respaldo     n=126  Ref    12281  Ridge(b)     9821  RF(b)    10190  TabPFN    10795
+  5 o mas      n=493  Ref    13293  Ridge(b)    10858  RF(b)     9947  TabPFN    10410
+  sin previos  n=  9  Ref    26847  Ridge(b)    14444  RF(b)    16839  TabPFN    17633
+  bootstrap TabPFN-Ref respaldo:    -1487 [   -3429;     +426] sig=False (38 PAD)
+  bootstrap TabPFN-Ref resto:       -2883 [   -3947;    -1885] sig=True (115 PAD)
+
+=== §8  Meses en cero ===
+  0       n=590  Ref    13053  Ridge(b)    10399  RF(b)     9807  TabPFN    10343
+  1 o 2   n= 23  Ref    11149  Ridge(b)    11520  RF(b)     9873  TabPFN     9842
+  3 o mas n=  6  Ref    23884  Ridge(b)    31643  RF(b)    29075  TabPFN    27261
+
+=== §13  Subgrupo tipico (YPF, rama 2000-4000, area>=5, meses_cero=0) ===
+  referencia_por_area (a) n=254  MAE    11221  dentro25 48%
+  tabpfn (a) n=254  MAE     8815  dentro25 57%
+
+=== §11  P3 referencia (a) ===
+  MAE 2025 sin reentrenar: 14853.49 · reentrenado 2016-2024: 13590.50 · diferencia -1262.99
+  pozos de 2025 por respaldo: 97 (2016-2023) -> 55 (2016-2024)

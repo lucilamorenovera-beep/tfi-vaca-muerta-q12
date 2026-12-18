@@ -1,0 +1,71 @@
+﻿archivo,columna,significado,tipo,unidad,uso_previsto,origen_del_significado,nota
+noconv.csv,idempresa,Código corto de la empresa operadora,texto (categoría),—,no se usa (redundante con empresa),inferido de los datos,Relación 1 a 1 con empresa
+noconv.csv,anio,Año del mes declarado,entero,año,identificador temporal,inferido de los datos,
+noconv.csv,mes,Mes declarado (1 a 12),entero,mes,identificador temporal,inferido de los datos,
+noconv.csv,idpozo,Identificador numérico único del pozo en la base de la Secretaría de Energía,entero,—,clave de unión con fractura,inferido de los datos,Sin duplicados pozo-año-mes
+noconv.csv,prod_pet,Petróleo producido por el pozo en el mes,decimal,m³,calcula el objetivo Q12 (no es variable de entrada),descripción del portal,Hay 1 valor negativo: auditoría
+noconv.csv,prod_gas,Gas producido en el mes,decimal,miles de m³,no se usa; prohibida como entrada (fuga),descripción del portal,Hay 2 valores negativos
+noconv.csv,prod_agua,Agua producida en el mes,decimal,m³,prohibida (fuga: dato posterior a la terminación),descripción del portal,
+noconv.csv,iny_agua,Agua inyectada en el mes (pozos inyectores),decimal,m³ (supuesto),no se usa,inferido del nombre,Unidad no documentada en lo leído
+noconv.csv,iny_gas,Gas inyectado en el mes,decimal,miles de m³ (supuesto),no se usa,inferido del nombre,Unidad no documentada en lo leído
+noconv.csv,iny_co2,CO₂ inyectado en el mes,decimal,sin dato,no se usa,inferido del nombre,Siempre 0 en esta versión
+noconv.csv,iny_otro,Otros fluidos inyectados,decimal,sin dato,no se usa,inferido del nombre,Siempre 0 en esta versión
+noconv.csv,tef,Tiempo efectivo de producción en el mes,decimal,días,prohibida (fuga); solo para auditar meses,inferido de los datos (máx. habitual 31),"15 filas con más de 31 días (máx. 79,3): error a tratar en la auditoría"
+noconv.csv,vida_util,Vida útil declarada,decimal,sin dato,no se usa,a verificar,"97,9 % vacío"
+noconv.csv,tipoextraccion,"Sistema de extracción en el mes (surgencia natural, bombeo mecánico, gas lift, etc.)",texto (categoría),—,prohibida (fuga: se decide después de producir),inferido de los datos,
+noconv.csv,tipoestado,"Estado del pozo en el mes (extracción efectiva, parado transitoriamente, etc.)",texto (categoría),—,prohibida (fuga); útil para auditar meses en cero,inferido de los datos,
+noconv.csv,tipopozo,"Tipo de pozo declarado en el mes: petrolífero, gasífero, otro",texto (categoría),—,filtro de población (pozos de petróleo); regla en la auditoría,inferido de los datos,936 pozos cambian de tipo entre meses: definir qué mes manda
+noconv.csv,observaciones,Comentario libre de la operadora,texto,—,no se usa,inferido de los datos,94 % vacío
+noconv.csv,fechaingreso,Fecha y hora en que se cargó la declaración,fecha y hora,—,no se usa,inferido de los datos,
+noconv.csv,rectificado,"Indica si la declaración fue rectificada (t = sí, f = no)",booleano (t/f),—,auditoría,inferido de los datos,694 filas rectificadas
+noconv.csv,habilitado,Registro habilitado (t/f),booleano (t/f),—,no se usa,inferido de los datos,Siempre t
+noconv.csv,idusuario,Usuario que cargó la declaración,entero,—,no se usa,inferido de los datos,
+noconv.csv,empresa,Razón social de la operadora en ese mes,texto (categoría),—,variable de entrada «operadora» (regla de qué mes se toma),inferido de los datos,1006 pozos cambian de operadora en el tiempo (cesiones)
+noconv.csv,sigla,Nombre oficial del pozo (empresa.provincia.yacimiento-número; «(h)» = horizontal),texto,—,identificador legible,inferido de los datos,Constante por pozo
+noconv.csv,formprod,Código de la formación productiva (VMUT = Vaca Muerta),texto (categoría),—,filtro de población,inferido de los datos,
+noconv.csv,profundidad,Profundidad declarada del pozo,decimal,m (supuesto: profundidad medida total),no se usa por ahora,a verificar,4 pozos con más de 8000 m (máx. 378 939): errores
+noconv.csv,formacion,Nombre de la formación productiva,texto (categoría),—,filtro de población («vaca muerta»),inferido de los datos,Equivale a formprod
+noconv.csv,idareapermisoconcesion,Código del área de concesión,texto (categoría),—,no se usa (redundante),inferido de los datos,1 a 1 con areapermisoconcesion
+noconv.csv,areapermisoconcesion,Área de permiso o concesión del pozo,texto (categoría),—,variable de entrada «área» y base de la referencia,inferido de los datos,Constante por pozo
+noconv.csv,idareayacimiento,Código del yacimiento,texto (categoría),—,no se usa,inferido de los datos,
+noconv.csv,areayacimiento,Yacimiento,texto (categoría),—,posible alternativa a área (decidir en etapa 3),inferido de los datos,
+noconv.csv,cuenca,Cuenca sedimentaria,texto (categoría),—,filtro de población (NEUQUINA),inferido de los datos,
+noconv.csv,provincia,Provincia,texto (categoría),—,descriptiva,inferido de los datos,
+noconv.csv,coordenadax,Longitud de la boca del pozo (superficie),decimal,grados decimales (supuesto EPSG:4326),variable de entrada; también sirve para aproximar el PAD,inferido de los datos,1 pozo con coordenadas invertidas (x > −50)
+noconv.csv,coordenaday,Latitud de la boca del pozo (superficie),decimal,grados decimales (supuesto EPSG:4326),variable de entrada,inferido de los datos,
+noconv.csv,tipo_de_recurso,Tipo de recurso,texto (categoría),—,no se usa,inferido de los datos,Siempre NO CONVENCIONAL
+noconv.csv,proyecto,Programa de promoción (GAS PLUS o sin proyecto),texto (categoría),—,no se usa,inferido de los datos,
+noconv.csv,clasificacion,"Clasificación del pozo: explotación, exploración, servicio",texto (categoría),—,auditoría (población),inferido de los datos,
+noconv.csv,subclasificacion,"Subclasificación: desarrollo, avanzada, extensión, exploración, etc.",texto (categoría),—,auditoría (población),inferido de los datos,
+noconv.csv,sub_tipo_recurso,Subtipo de recurso: SHALE o TIGHT,texto (categoría),—,filtro de población,inferido de los datos,
+noconv.csv,fecha_data,Último día del mes declarado (período de la fila),fecha,—,identificador temporal,inferido de los datos,Coincide siempre con anio/mes
+fractura.csv,id_base_fractura_adjiv,Identificador del registro de fractura,entero,—,identificador del registro,inferido de los datos,Único por fila
+fractura.csv,idpozo,Identificador del pozo (mismo código que en producción),entero,—,clave de unión con producción,inferido de los datos,803 pozos de fractura no aparecen en la tabla no convencional
+fractura.csv,sigla,Nombre oficial del pozo,texto,—,control de la unión,inferido de los datos,
+fractura.csv,cuenca,Cuenca,texto (categoría),—,filtro,inferido de los datos,
+fractura.csv,areapermisoconcesion,Área de concesión,texto (categoría),—,control de la unión,inferido de los datos,
+fractura.csv,yacimiento,Yacimiento,texto (categoría),—,control de la unión,inferido de los datos,
+fractura.csv,formacion_productiva,Formación fracturada,texto (categoría),—,filtro («vaca muerta»),inferido de los datos,
+fractura.csv,tipo_reservorio,Convencional o no convencional,texto (categoría),—,filtro,inferido de los datos,35 vacíos
+fractura.csv,subtipo_reservorio,SHALE o TIGHT,texto (categoría),—,filtro,inferido de los datos,19 % vacío
+fractura.csv,longitud_rama_horizontal_m,Longitud del tramo horizontal (rama),decimal,m,variable de entrada «rama»; denominador de las intensidades,nombre de la columna,0 en pozos verticales
+fractura.csv,cantidad_fracturas,Cantidad de etapas de fractura,entero,etapas,variable de entrada «etapas»,descripción del portal («cantidad de etapas de fractura»),
+fractura.csv,tipo_terminacion,"Técnica de terminación: tapón disparo, punzado, camisas, jetteo",texto (categoría),—,variable de entrada,inferido de los datos,
+fractura.csv,arena_bombeada_nacional_tn,Arena de sostén de origen nacional,decimal,t,se suma con la importada: «arena total»,nombre de la columna,
+fractura.csv,arena_bombeada_importada_tn,Arena de sostén importada,decimal,t,se suma con la nacional: «arena total»,nombre de la columna,
+fractura.csv,agua_inyectada_m3,Agua usada en la fractura,decimal,m³,variable de entrada «agua»,nombre de la columna,
+fractura.csv,co2_inyectado_m3,CO₂ usado en la fractura,decimal,m³,no se usa (casi siempre 0),nombre de la columna,
+fractura.csv,presion_maxima_psi,Presión máxima de bombeo durante la fractura,decimal,psi,variable de entrada,nombre de la columna,13 registros con más de 20 000 psi (máx. 209 641): reglas de plausibilidad
+fractura.csv,potencia_equipos_fractura_hp,Potencia de los equipos de bombeo,decimal,hp,variable de entrada,nombre de la columna,51 vacíos
+fractura.csv,fecha_inicio_fractura,Inicio de la fractura,fecha,—,control temporal (fractura antes de producir),nombre de la columna,
+fractura.csv,fecha_fin_fractura,Fin de la fractura,fecha,—,control temporal,nombre de la columna,Una fecha futura (2026-12-05)
+fractura.csv,fecha_data,Fecha y hora de carga del registro,fecha y hora,—,no se usa,inferido de los datos,
+fractura.csv,anio_if,Año de inicio de la fractura,entero,año,redundante con fecha_inicio_fractura,inferido de los datos,
+fractura.csv,mes_if,Mes de inicio de la fractura,entero,mes,redundante,inferido de los datos,
+fractura.csv,anio_ff,Año de fin de la fractura,entero,año,redundante con fecha_fin_fractura,inferido de los datos,
+fractura.csv,mes_ff,Mes de fin de la fractura,entero,mes,redundante,inferido de los datos,
+fractura.csv,anio_carga,Año de carga del registro,entero,año,no se usa,inferido de los datos,
+fractura.csv,mes_carga,Mes de carga del registro,entero,mes,no se usa,inferido de los datos,
+fractura.csv,empresa_informante,Empresa que informó la fractura,texto (categoría),—,control (comparar con la operadora),inferido de los datos,
+fractura.csv,mes,Mes de inicio de la fractura,entero,mes,redundante,inferido de los datos,Igual a mes_if en todas las filas
+fractura.csv,anio,Año de inicio de la fractura,entero,año,redundante,inferido de los datos,Igual a anio_if en todas las filas

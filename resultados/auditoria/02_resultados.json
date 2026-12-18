@@ -1,0 +1,264 @@
+{
+ "dup_pozo_mes": 0,
+ "vm_filas": 223327,
+ "vm_pozos": 3453,
+ "vm_cuencas": {
+  "NEUQUINA": 223327
+ },
+ "vm_subtipo": {
+  "SHALE": 3448,
+  "TIGHT": 3,
+  "NaN": 2
+ },
+ "pozos_cambia_formacion": 0,
+ "vm_cambia_tipopozo": 659,
+ "vm_cambia_empresa": 296,
+ "vm_cambia_areapermisoconcesion": 0,
+ "vm_cambia_coordenadax": 0,
+ "vm_cambia_coordenaday": 0,
+ "vm_pozos_con_petroleo": 3193,
+ "tipo_primer_mes": {
+  "Petrolífero": 2564,
+  "Gasífero": 624,
+  "Otro tipo": 5
+ },
+ "tipo_resuelto_por_moda": 5,
+ "tipo_vs_moda_discrepa": 10,
+ "empresas_renombradas_pozos": 584,
+ "neg_pet_total": 1,
+ "neg_gas_total": 2,
+ "neg_pet_vm": 0,
+ "tef_mayor31_total": 15,
+ "tef_mayor31_ventanas_vm": 0,
+ "rectificado_vm_filas": 452,
+ "rectificado_ventanas_vm": 171,
+ "hueco_2024_09_pozos": 150,
+ "hueco_2024_09_empresas": {
+  "SHELL ARGENTINA S.A.": 150
+ },
+ "coord_invertidas": [
+  {
+   "idpozo": 162058,
+   "formacion": "agrio"
+  }
+ ],
+ "fr_vm_filas": 3146,
+ "fr_vm_pozos": 3132,
+ "fr_vm_cuencas": {
+  "NEUQUINA": 3146
+ },
+ "fr_vm_multi_pozos": 14,
+ "fr_vm_multi_filas": 28,
+ "F1_eliminadas": 3,
+ "F2_eliminadas": 2,
+ "F3_fecha_futura": [
+  {
+   "idpozo": 167248,
+   "sigla": "VIS.Nq.BPE-2322(h)"
+  },
+  {
+   "idpozo": 167249,
+   "sigla": "VIS.Nq.BPE-2323(h)"
+  }
+ ],
+ "F3_fin_antes_inicio": 33,
+ "F4_registros_posteriores": 15,
+ "F4_refracturas_pozo_con_previa": 4,
+ "F5_pozos_agregados": 4,
+ "F5_detalle": [
+  {
+   "idpozo": "160207",
+   "sigla": " TPT.Nq.FP-1322(h)",
+   "cantidad_fracturas": "22",
+   "fecha_inicio_fractura": "2019-01-16"
+  },
+  {
+   "idpozo": "160307",
+   "sigla": "TPT.Nq.FP-1242(h)",
+   "cantidad_fracturas": "59",
+   "fecha_inicio_fractura": "2019-01-11"
+  },
+  {
+   "idpozo": "160308",
+   "sigla": " TPT.Nq.FP-1243(h)",
+   "cantidad_fracturas": "59",
+   "fecha_inicio_fractura": "2019-01-02"
+  },
+  {
+   "idpozo": "160306",
+   "sigla": "TPT.Nq.FP-1241(h)",
+   "cantidad_fracturas": "59",
+   "fecha_inicio_fractura": "2019-01-02"
+  },
+  {
+   "idpozo": "160207",
+   "sigla": " TPT.Nq.FP-1322(h)",
+   "cantidad_fracturas": "11",
+   "fecha_inicio_fractura": "2018-12-03"
+  },
+  {
+   "idpozo": "160306",
+   "sigla": "TPT.Nq.FP-1241(h)",
+   "cantidad_fracturas": "4",
+   "fecha_inicio_fractura": "2018-12-27"
+  },
+  {
+   "idpozo": "160308",
+   "sigla": " TPT.Nq.FP-1243(h)",
+   "cantidad_fracturas": "4",
+   "fecha_inicio_fractura": "2018-12-27"
+  },
+  {
+   "idpozo": "160307",
+   "sigla": "TPT.Nq.FP-1242(h)",
+   "cantidad_fracturas": "4",
+   "fecha_inicio_fractura": "2018-12-29"
+  }
+ ],
+ "excl_rama_faltante_empresas": {
+  "TECPETROL S.A.": 1
+ },
+ "excl_rama_faltante_anios": {
+  "2021": 1
+ },
+ "excl_posterior": [
+  {
+   "idpozo": 159884,
+   "sigla": "KILW.NqN.MMo x-1001(h)",
+   "anio0": 2018
+  },
+  {
+   "idpozo": 163762,
+   "sigla": "YPF.Nq.LCav-102(h)",
+   "anio0": 2022
+  }
+ ],
+ "excl_rama_corta": [
+  {
+   "idpozo": 156708,
+   "sigla": "YPF.Nq.SOil-265(h)",
+   "anio0": 2016,
+   "rama_m": 284.8
+  },
+  {
+   "idpozo": 164936,
+   "sigla": "SHE.Nq.CASO-18(h)v",
+   "anio0": 2023,
+   "rama_m": 474.0
+  },
+  {
+   "idpozo": 164937,
+   "sigla": "SHE.Nq.CASO-19(h)v",
+   "anio0": 2023,
+   "rama_m": 119.0
+  },
+  {
+   "idpozo": 165776,
+   "sigla": "VIS.Nq.BPE-2133(h)",
+   "anio0": 2024,
+   "rama_m": 120.0
+  }
+ ],
+ "potencia_marcada_empresas": {
+  "SHELL ARGENTINA S.A.": 135,
+  "O&G DEVELOPMENTS LTD S.A.": 11,
+  "PAN AMERICAN ENERGY": 4,
+  "VISTA": 1
+ },
+ "cambia_operadora_en_ventana": 11,
+ "nulos_diseno_poblacion": {
+  "rama_m": 0,
+  "etapas": 0,
+  "arena_t": 0,
+  "agua_m3": 0,
+  "presion_psi": 0,
+  "potencia_hp": 0,
+  "tipo_terminacion": 0
+ },
+ "poblacion_con_registros_agregados": 0,
+ "poblacion_con_refractura_descartada": 4,
+ "coord_fuera_caja": 0,
+ "faltantes_por_mes": {
+  "2024-09": 30,
+  "2019-03": 1
+ },
+ "faltantes_por_particion": {
+  "prueba": 16,
+  "validacion": 14,
+  "entrenamiento": 1
+ },
+ "meses_presentes_dist": {
+  "12": 1575,
+  "11": 31
+ },
+ "ceros_dist": {
+  "0": 1488,
+  "1": 72,
+  "2": 14,
+  "3": 7,
+  "4": 10,
+  "5": 3,
+  "6": 1,
+  "7": 4,
+  "8": 3,
+  "9": 1,
+  "10": 2,
+  "11": 1
+ },
+ "arranque_irregular_por_particion": {
+  "entrenamiento": 8,
+  "prueba": 3,
+  "validacion": 1
+ },
+ "frac24_por_particion": {
+  "prueba": 2
+ },
+ "lag_frac_prod": {
+  "count": 1606.0,
+  "mean": 2.8,
+  "std": 2.8,
+  "min": -1.0,
+  "5%": 1.0,
+  "50%": 2.0,
+  "95%": 8.0,
+  "max": 35.0
+ },
+ "particion": {
+  "entrenamiento": 755,
+  "validacion": 232,
+  "prueba": 619
+ },
+ "ypf_pct": 61.9,
+ "n_operadoras": 16,
+ "n_areas": 41,
+ "operadoras": {
+  "YPF S.A.": 994,
+  "VISTA": 183,
+  "SHELL ARGENTINA S.A.": 135,
+  "PAN AMERICAN ENERGY": 124,
+  "KILWER S.A.": 36,
+  "CHEVRON ARGENTINA S.R.L.": 35,
+  "PAMPA ENERGIA S.A.": 24,
+  "TECPETROL S.A.": 21,
+  "EXXONMOBIL EXPLORATION ARGENTINA S.R.L.": 15,
+  "O&G DEVELOPMENTS LTD S.A.": 11,
+  "WINTERSHALL": 10,
+  "PLUSPETROL": 6,
+  "TOTAL AUSTRAL S.A.": 5,
+  "PETROLERA EL TREBOL S.A.": 5,
+  "AMERICAS PETROGAS ARGENTINA S.A.": 1,
+  "CAPEX S.A.": 1
+ },
+ "tipo_terminacion": {
+  "Tapón disparo": 1267,
+  "Punzado": 271,
+  "Camisas y punzados": 56,
+  "Camisas deslizables": 12
+ },
+ "mes_2025_max": "2025-10",
+ "rama_p95_entrenamiento": 3143.0,
+ "rama_max_entrenamiento": 4477.0,
+ "pct_prueba_rama_mayor_p95": 36.7,
+ "pct_prueba_rama_mayor_max": 1.5,
+ "pct_valid_rama_mayor_p95": 15.5
+}

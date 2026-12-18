@@ -1,0 +1,11 @@
+paso,pozos
+Pozos de Vaca Muerta con producción de petróleo,3193
+– no petrolíferos (R-D2),625
+– primera producción fuera de 2016–2025 (R-D4),826
+– sin 12 meses dentro del rango de datos (R-D5),53
+– sin registro de fractura de Vaca Muerta (R-F0),59
+– fractura solo posterior a la primera producción (R-F4),2
+– rama 0 sin «(h)»: no horizontal (R-P1),17
+– rama 0 con «(h)»: rama faltante (R-P2),1
+– rama menor que 500 m (R-P1),4
+= Población auditada,1606

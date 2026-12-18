@@ -1,0 +1,16 @@
+variante,alpha,mae_promedio_pliegues_m3
+vigente (Adenda 01: sin arranque_irregular en el ajuste),0.1,10261.4
+vigente (Adenda 01: sin arranque_irregular en el ajuste),1.0,9930.12
+vigente (Adenda 01: sin arranque_irregular en el ajuste),10.0,9751.76
+vigente (Adenda 01: sin arranque_irregular en el ajuste),100.0,9386.38
+vigente (Adenda 01: sin arranque_irregular en el ajuste),1000.0,10001.6
+diseño original (todos los pozos en el ajuste),0.1,10776.96
+diseño original (todos los pozos en el ajuste),1.0,10491.03
+diseño original (todos los pozos en el ajuste),10.0,10479.0
+diseño original (todos los pozos en el ajuste),100.0,10030.69
+diseño original (todos los pozos en el ajuste),1000.0,10369.67
+sin los 10 pozos de Q12 más bajo en el ajuste,0.1,9605.73
+sin los 10 pozos de Q12 más bajo en el ajuste,1.0,9385.13
+sin los 10 pozos de Q12 más bajo en el ajuste,10.0,9327.65
+sin los 10 pozos de Q12 más bajo en el ajuste,100.0,9159.41
+sin los 10 pozos de Q12 más bajo en el ajuste,1000.0,9918.5

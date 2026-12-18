@@ -1,0 +1,7 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla
+ridge (a),referencia_por_area (a),573.77,-1501.31,2640.07,False,0.3,63,2000,2026
+random_forest (a),referencia_por_area (a),-704.29,-2234.83,831.71,False,0.81,63,2000,2026
+lightgbm (a),referencia_por_area (a),-493.11,-2268.2,1262.18,False,0.72,63,2000,2026
+random_forest (a),ridge (a),-1278.05,-2479.13,-99.6,True,0.98,63,2000,2026
+lightgbm (a),ridge (a),-1066.87,-2289.05,167.97,False,0.96,63,2000,2026
+lightgbm (a),random_forest (a),211.18,-272.9,716.21,False,0.21,63,2000,2026

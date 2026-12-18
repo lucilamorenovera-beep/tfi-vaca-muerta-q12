@@ -1,0 +1,77 @@
+{
+  "sha256_trayectorias": "83093dc4b7bad3b7ab54449bbfb074264f3b6cb17d675c9494a2336403db3034",
+  "pozos_con_trayectoria": 1125,
+  "cobertura_pct": {
+    "entrenamiento": 93.4,
+    "prueba": 34.6,
+    "validacion": 88.8
+  },
+  "cobertura_prueba_por_operadora": {
+    "YPF": [
+      59,
+      374
+    ],
+    "Pan American": [
+      40,
+      40
+    ],
+    "Shell": [
+      34,
+      34
+    ]
+  },
+  "q12_por_m_por_unidad_2016_2023": {
+    "1": {
+      "mediana": 16.48,
+      "n": 465
+    },
+    "2": {
+      "mediana": 13.2,
+      "n": 417
+    },
+    "3": {
+      "mediana": 11.83,
+      "n": 19
+    },
+    "4": {
+      "mediana": 21.48,
+      "n": 8
+    },
+    "5": {
+      "mediana": 13.14,
+      "n": 2
+    }
+  },
+  "spearman": {
+    "rama vs Q12 (validación)": 0.324,
+    "rama vs Q12/m (validación)": -0.257,
+    "Q12/m del vecino vs Q12/m (validación, sin corte)": 0.206,
+    "Q12/m del vecino vs Q12/m (validación, con corte)": 0.162,
+    "TVD de navegación vs Q12/m (validación)": 0.242,
+    "TVD de navegación vs Q12/m (2016–2023)": 0.187,
+    "pozos previos del PAD vs residuo de la referencia (a)": 0.046
+  },
+  "vecino": {
+    "validacion_n": 232,
+    "prueba_n": 619,
+    "dist_mediana_validacion_m": 972.2,
+    "dist_mediana_prueba_m": 1714.5,
+    "incompletos_validacion": 46
+  },
+  "pad_previos": {
+    "ceros": 210,
+    "n": 232
+  },
+  "piso_pad_validacion": {
+    "estricto": {
+      "n": 4,
+      "mae_piso": 28876.241472875,
+      "mae_referencia": 12809.325000000004
+    },
+    "amplio": {
+      "n": 22,
+      "mae_piso": 13723.007028611815,
+      "mae_referencia": 13040.415227272728
+    }
+  }
+}

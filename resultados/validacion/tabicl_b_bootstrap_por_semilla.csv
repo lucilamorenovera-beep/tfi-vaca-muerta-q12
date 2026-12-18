@@ -1,0 +1,6 @@
+modelo,semilla,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa
+tabicl (b),0,-1203.54,-2954.11,503.16,False
+tabicl (b),1,-1207.89,-2976.05,522.61,False
+tabicl (b),2,-1155.34,-2911.55,575.85,False
+tabicl (b),3,-1185.07,-2989.26,559.62,False
+tabicl (b),4,-1116.27,-2929.66,646.25,False

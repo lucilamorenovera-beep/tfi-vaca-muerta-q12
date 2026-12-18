@@ -1,0 +1,136 @@
+{
+  "fecha": "2026-11-19T17:13:01",
+  "oficial": true,
+  "candidatos": [
+    "referencia_por_area (a)",
+    "referencia_por_area (b)",
+    "ridge (a)",
+    "ridge (b)",
+    "random_forest (a)",
+    "random_forest (b)",
+    "lightgbm (a)",
+    "lightgbm (b)",
+    "tabpfn (a)",
+    "tabpfn (b)",
+    "tabicl (a)",
+    "tabicl (b)"
+  ],
+  "pozos_por_pliegue": {
+    "A": 171,
+    "B": 200
+  },
+  "pozos_rama_larga": {
+    "A": 5,
+    "B": 26
+  },
+  "ganadora_por_mae_cruzado": "(d2) ensamble 3 mejores, inverso del MAE",
+  "elegida": "(b) enrutador por rama",
+  "regla_congelable": "tabpfn (a) para todos los pozos",
+  "detalle_regla": {
+    "tipo": "por_grupo",
+    "largo": "tabpfn (a)",
+    "corto": "tabpfn (a)"
+  },
+  "supera_claramente_a_la_referencia": true,
+  "mae_cruzado_m3": {
+    "(a) referencia global (a)": 13485.57,
+    "(b) enrutador por rama": 8779.13,
+    "(c) cascada": 8779.13,
+    "(d1) ensamble 3 mejores, pesos iguales": 8601.31,
+    "(d2) ensamble 3 mejores, inverso del MAE": 8598.12
+  },
+  "bootstrap_vs_referencia": {
+    "(b) enrutador por rama": {
+      "diferencia_mae_m3": -4706.43,
+      "ic95_inf_m3": -6133.66,
+      "ic95_sup_m3": -3290.24,
+      "significativa": true
+    },
+    "(c) cascada": {
+      "diferencia_mae_m3": -4706.43,
+      "ic95_inf_m3": -6133.66,
+      "ic95_sup_m3": -3290.24,
+      "significativa": true
+    },
+    "(d1) ensamble 3 mejores, pesos iguales": {
+      "diferencia_mae_m3": -4884.25,
+      "ic95_inf_m3": -6308.8,
+      "ic95_sup_m3": -3451.61,
+      "significativa": true
+    },
+    "(d2) ensamble 3 mejores, inverso del MAE": {
+      "diferencia_mae_m3": -4887.44,
+      "ic95_inf_m3": -6311.06,
+      "ic95_sup_m3": -3454.86,
+      "significativa": true
+    },
+    "(i) mejor candidato único (informativa)": {
+      "diferencia_mae_m3": -4720.09,
+      "ic95_inf_m3": -6155.29,
+      "ic95_sup_m3": -3293.79,
+      "significativa": true
+    }
+  },
+  "reglas_por_pliegue": {
+    "(a) referencia global (a)": {
+      "AB": "referencia_por_area (a) para todos los pozos",
+      "A": "referencia_por_area (a) para todos los pozos",
+      "B": "referencia_por_area (a) para todos los pozos"
+    },
+    "(b) enrutador por rama": {
+      "AB": "tabpfn (a) para todos los pozos",
+      "A": "tabpfn (a) para todos los pozos",
+      "B": "si rama > 3143 m -> tabicl (a); si no -> tabpfn (b)"
+    },
+    "(c) cascada": {
+      "AB": "tabpfn (a) para todos los pozos",
+      "A": "tabpfn (a) para todos los pozos",
+      "B": "si rama > 3143 m -> tabicl (a); si no -> tabpfn (b)"
+    },
+    "(d1) ensamble 3 mejores, pesos iguales": {
+      "AB": "0.333·tabpfn (a) + 0.333·tabicl (b) + 0.333·ridge (b)",
+      "A": "0.333·tabpfn (a) + 0.333·ridge (a) + 0.333·tabicl (b)",
+      "B": "0.333·tabpfn (b) + 0.333·tabicl (b) + 0.333·random_forest (a)"
+    },
+    "(d2) ensamble 3 mejores, inverso del MAE": {
+      "AB": "0.345·tabpfn (a) + 0.331·tabicl (b) + 0.324·ridge (b)",
+      "A": "0.349·tabpfn (a) + 0.327·ridge (a) + 0.324·tabicl (b)",
+      "B": "0.343·tabpfn (b) + 0.332·tabicl (b) + 0.325·random_forest (a)"
+    },
+    "(i) mejor candidato único (informativa)": {
+      "AB": "tabpfn (a) para todos los pozos",
+      "A": "tabpfn (a) para todos los pozos",
+      "B": "tabpfn (b) para todos los pozos"
+    }
+  },
+  "informativo_vs_mejor_candidato_unico": {
+    "regla": "tabpfn (a) para todos los pozos",
+    "mae_cruzado_m3": 8765.477966539369,
+    "bootstrap": {
+      "(b) enrutador por rama": {
+        "diferencia_mae_m3": 13.65,
+        "ic95_inf_m3": -115.7,
+        "ic95_sup_m3": 146.44,
+        "significativa": false
+      },
+      "(c) cascada": {
+        "diferencia_mae_m3": 13.65,
+        "ic95_inf_m3": -115.7,
+        "ic95_sup_m3": 146.44,
+        "significativa": false
+      },
+      "(d1) ensamble 3 mejores, pesos iguales": {
+        "diferencia_mae_m3": -164.17,
+        "ic95_inf_m3": -582.48,
+        "ic95_sup_m3": 260.31,
+        "significativa": false
+      },
+      "(d2) ensamble 3 mejores, inverso del MAE": {
+        "diferencia_mae_m3": -167.36,
+        "ic95_inf_m3": -576.67,
+        "ic95_sup_m3": 249.32,
+        "significativa": false
+      }
+    }
+  }
+}

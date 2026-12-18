@@ -1,0 +1,62 @@
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+
+--- Elección de alpha (pliegues 2021 y 2022) ---
+ alpha  mae_pliegue_A_m3  n_eval_A  mae_pliegue_B_m3  n_eval_B  mae_promedio_m3  elegido
+   0.1            9062.5       171           11460.3       200          10261.4    False
+   1.0            8353.6       171           11506.7       200           9930.1    False
+  10.0            7977.2       171           11526.3       200           9751.8    False
+ 100.0            7951.3       171           10821.5       200           9386.4     True
+1000.0            9903.5       171           10099.7       200          10001.6    False
+[OK] alpha elegido = 100.0
+[OK] Ajuste final con 747 pozos (se excluyen 8 con arranque irregular)
+
+--- Bootstrap por PAD: MAE(Ridge) − MAE(referencia) ---
+{'diferencia_mae_m3': 573.765106384024, 'ic95_inf_m3': -1501.3083211851042, 'ic95_sup_m3': 2640.0651720910064, 'significativa': False, 'n_pad': 63, 'replicas': 2000, 'semilla': 2026}
+
+--- Subconjuntos ---
+              subconjunto                  modelo  n_pozos  mae_m3  sesgo_medio_m3  mediana_error_relativo
+                    todos referencia_por_area (a)      232 10698.3         -3025.4                     0.2
+                    todos               ridge (a)      232 11272.1          6604.8                     0.2
+            rama > 3143 m referencia_por_area (a)       36 15916.4        -14428.8                     0.3
+            rama > 3143 m               ridge (a)       36 14849.5         13955.9                     0.3
+           rama <= 3143 m referencia_por_area (a)      196  9739.9          -930.9                     0.2
+           rama <= 3143 m               ridge (a)      196 10615.0          5254.6                     0.2
+                      YPF referencia_por_area (a)      130  9768.5         -4454.8                     0.2
+                      YPF               ridge (a)      130  9932.7          7097.4                     0.2
+      resto de operadoras referencia_por_area (a)      102 11883.3         -1203.6                     0.3
+      resto de operadoras               ridge (a)      102 12979.1          5976.9                     0.3
+   sin arranque_irregular referencia_por_area (a)      231 10654.5         -3128.6                     0.2
+   sin arranque_irregular               ridge (a)      231 11228.0          6540.5                     0.2
+   con arranque_irregular referencia_por_area (a)        1 20811.7         20811.7                     1.8
+   con arranque_irregular               ridge (a)        1 21458.7         21458.7                     1.8
+sin mes_faltante_imputado referencia_por_area (a)      218 10988.2         -3427.7                     0.2
+sin mes_faltante_imputado               ridge (a)      218 11361.9          6574.4                     0.2
+con mes_faltante_imputado referencia_por_area (a)       14  6184.8          3238.2                     0.2
+con mes_faltante_imputado               ridge (a)       14  9873.3          7078.2                     0.3
+
+--- Sensibilidad (informativa) ---
+                                                variante  pozos_excluidos_del_ajuste  alpha_elegido  mae_pliegues_m3  mae_validacion_m3
+vigente (Adenda 01: sin arranque_irregular en el ajuste)                           8          100.0           9386.4            11272.1
+          diseño original (todos los pozos en el ajuste)                           0          100.0          10030.7            11389.3
+           sin los 10 pozos de Q12 más bajo en el ajuste                          10          100.0           9159.4            10935.9
+
+--- Coeficientes más grandes ---
+                                              variable  coeficiente_log  efecto_pct                             tipo
+                                           num__rama_m            0.117      12.410 numérica (por 1 desvío estándar)
+                    cat__operadora_PAN AMERICAN ENERGY           -0.088      -8.440   categoría (frente al promedio)
+                            cat__area_BANDURRIA CENTRO           -0.078      -7.520   categoría (frente al promedio)
+                                            num__x_lon            0.067       6.877 numérica (por 1 desvío estándar)
+                                          num__agua_m3            0.063       6.460 numérica (por 1 desvío estándar)
+                                           num__etapas            0.062       6.395 numérica (por 1 desvío estándar)
+                                       cat__area_otras           -0.060      -5.807   categoría (frente al promedio)
+                                cat__area_LOMA CAMPANA            0.059       6.101   categoría (frente al promedio)
+                                          num__arena_t            0.057       5.835 numérica (por 1 desvío estándar)
+cat__operadora_EXXONMOBIL EXPLORATION ARGENTINA S.R.L.            0.055       5.662   categoría (frente al promedio)
+             cat__area_BAJO DEL CHOIQUE - LA INVERNADA            0.055       5.662   categoría (frente al promedio)
+                               cat__operadora_YPF S.A.            0.054       5.507   categoría (frente al promedio)
+
+[OK] Train MAE 8164.1 · Val MAE 11272.1 · ref 10698.3
+[OK] Peso de los 10 pozos bajos: 44.7% de la suma de residuos² en log, 2.4% del error absoluto en m3
+[OK] Categorías en «otras»: {'area': ['AGUADA CÁNEPA', 'AGUADA DEL CHAÑAR', 'AL NORTE DE LA DORSAL', 'BAJADA DE AÑELO', 'BAJADA DEL PALO ESTE', 'BAJO DEL TORO NORTE', 'BANDURRIA NORTE', 'CHIHUIDO DE LA SIERRA NEGRA', 'EL TRAPIAL ESTE', 'LA ANGOSTURA SUR I', 'LA ANGOSTURA SUR II', 'LA ESCALONADA', 'LAS MANADAS', 'LOMA LA LATA - SIERRA BARROSA', 'LOS TOLDOS II ESTE', 'NARAMBUENA', 'PUESTO PARADA', 'RINCON DE ARANDA', 'SAN ROQUE'], 'operadora': ['AMERICAS PETROGAS ARGENTINA S.A.', 'CHEVRON ARGENTINA S.R.L.', 'PAMPA ENERGIA S.A.', 'TECPETROL S.A.', 'TOTAL AUSTRAL S.A.'], 'tipo_terminacion': []}
+[OK] Pozos de validación en «otras»: {'area': 30, 'operadora': 14, 'tipo_terminacion': 0}

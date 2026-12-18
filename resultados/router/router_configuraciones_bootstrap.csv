@@ -1,0 +1,32 @@
+configuracion_a,configuracion_b,evaluacion,grupo,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,supera_claramente,proporcion_replicas_a_mejor,n_pad_A,n_pad_B,replicas,semilla
+(b) enrutador por rama,(a) referencia global (a),cruzada,todos,-4706.433,-6133.658,-3290.236,True,True,1.0,45,57,2000,2026
+(b) enrutador por rama,(a) referencia global (a),cruzada,rama > 3143 m,-10552.921,-18505.697,-4434.263,True,True,1.0,4,11,2000,2026
+(b) enrutador por rama,(a) referencia global (a),cruzada,rama <= 3143 m,-4149.092,-5431.691,-2895.22,True,True,1.0,45,54,2000,2026
+(c) cascada,(a) referencia global (a),cruzada,todos,-4706.433,-6133.658,-3290.236,True,True,1.0,45,57,2000,2026
+(c) cascada,(a) referencia global (a),cruzada,rama > 3143 m,-10552.921,-18505.697,-4434.263,True,True,1.0,4,11,2000,2026
+(c) cascada,(a) referencia global (a),cruzada,rama <= 3143 m,-4149.092,-5431.691,-2895.22,True,True,1.0,45,54,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales",(a) referencia global (a),cruzada,todos,-4884.253,-6308.8,-3451.614,True,True,1.0,45,57,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales",(a) referencia global (a),cruzada,rama > 3143 m,-10399.758,-18958.767,-3027.318,True,True,0.996,4,11,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales",(a) referencia global (a),cruzada,rama <= 3143 m,-4340.444,-5590.578,-3162.854,True,True,1.0,45,54,2000,2026
+"(d2) ensamble 3 mejores, inverso del MAE",(a) referencia global (a),cruzada,todos,-4887.443,-6311.056,-3454.864,True,True,1.0,45,57,2000,2026
+"(d2) ensamble 3 mejores, inverso del MAE",(a) referencia global (a),cruzada,rama > 3143 m,-10421.292,-18962.115,-3040.553,True,True,0.996,4,11,2000,2026
+"(d2) ensamble 3 mejores, inverso del MAE",(a) referencia global (a),cruzada,rama <= 3143 m,-4342.141,-5597.469,-3157.085,True,True,1.0,45,54,2000,2026
+(i) mejor candidato único (informativa),(a) referencia global (a),cruzada,todos,-4720.087,-6155.288,-3293.79,True,True,1.0,45,57,2000,2026
+(i) mejor candidato único (informativa),(a) referencia global (a),cruzada,rama > 3143 m,-11019.883,-19694.188,-2545.337,True,True,0.993,4,11,2000,2026
+(i) mejor candidato único (informativa),(a) referencia global (a),cruzada,rama <= 3143 m,-4149.092,-5431.691,-2895.22,True,True,1.0,45,54,2000,2026
+(a) referencia global (a),"(d2) ensamble 3 mejores, inverso del MAE",cruzada,todos,4887.443,3454.864,6311.056,True,False,0.0,45,57,2000,2026
+(b) enrutador por rama,"(d2) ensamble 3 mejores, inverso del MAE",cruzada,todos,181.01,-202.773,571.361,False,False,0.184,45,57,2000,2026
+(c) cascada,"(d2) ensamble 3 mejores, inverso del MAE",cruzada,todos,181.01,-202.773,571.361,False,False,0.184,45,57,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales","(d2) ensamble 3 mejores, inverso del MAE",cruzada,todos,3.191,-4.767,11.472,False,False,0.208,45,57,2000,2026
+(b) enrutador por rama,(i) mejor candidato único (informativa),cruzada,todos,13.654,-115.704,146.444,False,False,0.392,45,57,2000,2026
+(b) enrutador por rama,(i) mejor candidato único (informativa),cruzada,rama > 3143 m,466.962,-4540.994,3381.176,False,False,0.419,4,11,2000,2026
+(b) enrutador por rama,(i) mejor candidato único (informativa),cruzada,rama <= 3143 m,0.0,0.0,0.0,False,False,0.0,45,54,2000,2026
+(c) cascada,(i) mejor candidato único (informativa),cruzada,todos,13.654,-115.704,146.444,False,False,0.392,45,57,2000,2026
+(c) cascada,(i) mejor candidato único (informativa),cruzada,rama > 3143 m,466.962,-4540.994,3381.176,False,False,0.419,4,11,2000,2026
+(c) cascada,(i) mejor candidato único (informativa),cruzada,rama <= 3143 m,0.0,0.0,0.0,False,False,0.0,45,54,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales",(i) mejor candidato único (informativa),cruzada,todos,-164.165,-582.483,260.314,False,False,0.772,45,57,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales",(i) mejor candidato único (informativa),cruzada,rama > 3143 m,620.124,-2465.385,2875.076,False,False,0.352,4,11,2000,2026
+"(d1) ensamble 3 mejores, pesos iguales",(i) mejor candidato único (informativa),cruzada,rama <= 3143 m,-191.352,-566.856,193.267,False,False,0.824,45,54,2000,2026
+"(d2) ensamble 3 mejores, inverso del MAE",(i) mejor candidato único (informativa),cruzada,todos,-167.356,-576.673,249.317,False,False,0.778,45,57,2000,2026
+"(d2) ensamble 3 mejores, inverso del MAE",(i) mejor candidato único (informativa),cruzada,rama > 3143 m,598.59,-2439.206,2810.667,False,False,0.354,4,11,2000,2026
+"(d2) ensamble 3 mejores, inverso del MAE",(i) mejor candidato único (informativa),cruzada,rama <= 3143 m,-193.049,-561.5,183.547,False,False,0.833,45,54,2000,2026

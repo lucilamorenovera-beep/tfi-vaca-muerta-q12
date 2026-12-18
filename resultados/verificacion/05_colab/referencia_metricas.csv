@@ -1,0 +1,2 @@
+modelo,particion_evaluada,n_pozos,n_pozos_respaldo,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2
+referencia_por_area,validacion_2023,232,17,10698.3,8978.12,0.247,-3025.41,-0.0333

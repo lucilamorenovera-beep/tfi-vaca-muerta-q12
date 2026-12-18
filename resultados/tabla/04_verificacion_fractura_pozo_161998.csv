@@ -1,0 +1,3 @@
+idpozo,sigla,formacion_productiva,fecha_inicio_fractura,fecha_fin_fractura,longitud_rama_horizontal_m,cantidad_fracturas,arena_bombeada_nacional_tn,arena_bombeada_importada_tn,agua_inyectada_m3,presion_maxima_psi,tipo_terminacion,fecha_data
+161998,VIS.Nq.BPO-2391(h),vaca muerta,2020-12-10,2021-01-08,2708.3,56,13604.49455,0.0,90076.49,12182.73214,Tapón disparo,2021-03-08 11:10:03.533421
+161998,VIS.Nq.BPO-2391(h),vaca muerta,2026-01-24,2026-02-09,1951.0,34,8199.32,0.0,54817.32,11210.0,Tapón disparo,2026-06-03 15:28:02.284050

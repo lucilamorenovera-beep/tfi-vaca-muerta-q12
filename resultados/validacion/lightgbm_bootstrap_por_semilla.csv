@@ -1,0 +1,6 @@
+modelo,semilla,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa
+lightgbm (a),0,-469.51,-2267.47,1273.31,False
+lightgbm (a),1,-452.13,-2205.96,1301.59,False
+lightgbm (a),2,-404.45,-2180.73,1328.77,False
+lightgbm (a),3,-629.82,-2413.32,1133.61,False
+lightgbm (a),4,-509.63,-2231.2,1215.52,False

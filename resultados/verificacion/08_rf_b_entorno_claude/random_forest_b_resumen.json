@@ -1,0 +1,104 @@
+{
+  "modelo": "random_forest (b)",
+  "forma": "b",
+  "versiones": {
+    "python": "3.13.18",
+    "plataforma": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "colab": false
+  },
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+  "entradas": {
+    "numericas": [
+      "x_lon",
+      "y_lat",
+      "rama_m",
+      "etapas",
+      "arena_t",
+      "agua_m3",
+      "presion_psi",
+      "etapas_por_1000m",
+      "arena_t_m",
+      "agua_m3_m",
+      "anio_primera_produccion"
+    ],
+    "categoricas": [
+      "area",
+      "operadora",
+      "tipo_terminacion"
+    ]
+  },
+  "grilla": [
+    {
+      "max_features": 0.33,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_features": 0.33,
+      "min_samples_leaf": 5
+    },
+    {
+      "max_features": 0.33,
+      "min_samples_leaf": 10
+    },
+    {
+      "max_features": 0.6,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_features": 0.6,
+      "min_samples_leaf": 5
+    },
+    {
+      "max_features": 0.6,
+      "min_samples_leaf": 10
+    }
+  ],
+  "hiperparametros_elegidos": {
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+  },
+  "metricas_validacion_promedio_5_semillas": {
+    "n_pozos": 232,
+    "mae_m3": 10024.519980332636,
+    "mediana_error_absoluto_m3": 7610.46608425194,
+    "mediana_error_relativo": 0.1835961451815442,
+    "sesgo_medio_m3": 5391.9592420178205,
+    "r2": 0.1398353668863859,
+    "mae_desvio_semillas_m3": 29.236855085884347
+  },
+  "bootstrap": [
+    {
+      "modelo_a": "random_forest (b)",
+      "modelo_b": "referencia_por_area (a)",
+      "diferencia_mae_m3": -673.778942081155,
+      "ic95_inf_m3": -2442.4692261100554,
+      "ic95_sup_m3": 1156.048425025411,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.767,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    },
+    {
+      "modelo_a": "random_forest (b)",
+      "modelo_b": "random_forest (a)",
+      "diferencia_mae_m3": 30.507305724566322,
+      "ic95_inf_m3": -511.04754378593066,
+      "ic95_sup_m3": 587.3557466805534,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.464,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    }
+  ],
+  "semillas_significativas_vs_referencia": 0,
+  "sobreajuste": {
+    "entrenamiento_mae_m3": 5129.519742401981,
+    "validacion_mae_m3": 10024.519980332636
+  },
+  "segundos": 48.2
+}

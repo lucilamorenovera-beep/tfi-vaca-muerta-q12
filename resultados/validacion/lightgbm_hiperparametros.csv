@@ -1,0 +1,7 @@
+modelo,configuracion,num_leaves,n_estimators,mae_pliegue_A_m3,mae_pliegue_B_m3,mae_promedio_10_m3,desvio_entre_semillas_m3,elegido
+lightgbm (a),0,7,300,8994.93,10399.15,9697.04,57.2,True
+lightgbm (a),1,7,600,9213.08,10607.64,9910.36,26.81,False
+lightgbm (a),2,15,300,9173.62,10622.07,9897.85,94.66,False
+lightgbm (a),3,15,600,9441.3,10915.5,10178.4,115.92,False
+lightgbm (a),4,31,300,9173.62,10550.75,9862.19,71.08,False
+lightgbm (a),5,31,600,9441.3,10770.58,10105.94,99.63,False

@@ -1,0 +1,23 @@
+# Archivo original de producción: pesa 149 MB y supera el límite de GitHub (100 MB).
+# Se descarga del portal (ver README) y se verifica con datos/originales/SHA256SUMS.txt.
+datos/originales/noconv.csv
+
+# Documentos internos de trabajo
+documentacion/bitacora.md
+documentacion/00_guion_3_minutos.md
+documentacion/00_pendientes_verificacion.md
+documentacion/00_propuesta_diplomatura_primera_persona.md
+
+# Claves y credenciales (nunca se suben)
+.env
+*.env
+*credencial*
+*credential*
+*service_account*.json
+*.pem
+*.key
+
+# Archivos generados
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,6 @@
+modelo,semilla,entrenamiento_mae_m3,entrenamiento_r2,validacion_mae_m3
+random_forest (b),0,5122.903,0.796,9996.568
+random_forest (b),1,5136.351,0.793,10005.692
+random_forest (b),2,5144.629,0.794,10040.093
+random_forest (b),3,5127.654,0.795,10016.211
+random_forest (b),4,5117.317,0.794,10071.527

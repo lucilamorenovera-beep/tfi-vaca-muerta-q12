@@ -1,0 +1,133 @@
+subconjunto,modelo,n_pozos,mae_m3,mae_desvio_semillas_m3,sesgo_medio_m3,mediana_error_relativo
+todos,referencia_por_area (a),619,13087.4421,0.0,-2608.5486,0.2798
+todos,referencia_por_area (b),619,13313.9427,0.0,6840.5162,0.272
+todos,ridge (a),619,11914.8094,0.0,6070.9735,0.2416
+todos,ridge (b),619,10646.7048,0.0,3062.4282,0.2089
+todos,random_forest (a),619,10481.0434,48.6896,332.2375,0.2197
+todos,random_forest (b),619,9996.0934,31.039,886.3695,0.2027
+todos,lightgbm (a),619,10407.1185,79.4919,-862.7953,0.2136
+todos,lightgbm (b),619,10258.6469,46.2741,-505.8226,0.2112
+todos,tabpfn (a),619,10488.4048,48.936,-393.9825,0.22
+todos,tabpfn (b),619,10332.4767,95.2431,1351.4787,0.2144
+todos,tabicl (a),619,10592.6967,44.5782,227.521,0.2135
+todos,tabicl (b),619,10703.9603,86.1207,603.6887,0.2248
+rama > 3143 m,referencia_por_area (a),227,15106.8294,0.0,-9992.6197,0.2905
+rama > 3143 m,referencia_por_area (b),227,14667.3231,0.0,9598.5537,0.2628
+rama > 3143 m,ridge (a),227,14100.4222,0.0,10780.6042,0.2411
+rama > 3143 m,ridge (b),227,11184.5718,0.0,4167.7116,0.1815
+rama > 3143 m,random_forest (a),227,10904.9195,75.1392,-1793.6396,0.1943
+rama > 3143 m,random_forest (b),227,10625.2634,81.2028,273.3041,0.1927
+rama > 3143 m,lightgbm (a),227,11260.0473,166.9175,-2530.2675,0.2002
+rama > 3143 m,lightgbm (b),227,11120.7847,56.6339,-1585.3013,0.1864
+rama > 3143 m,tabpfn (a),227,11245.3285,100.957,-2378.1472,0.2116
+rama > 3143 m,tabpfn (b),227,10984.6363,81.8549,709.3048,0.2007
+rama > 3143 m,tabicl (a),227,11356.1264,75.0698,-1218.6799,0.2022
+rama > 3143 m,tabicl (b),227,11145.6858,64.2959,-1499.8253,0.1985
+rama <= 3143 m,referencia_por_area (a),392,11918.0521,0.0,1667.4314,0.2728
+rama <= 3143 m,referencia_por_area (b),392,12530.225,0.0,5243.3874,0.2725
+rama <= 3143 m,ridge (a),392,10649.1612,0.0,3343.7128,0.2421
+rama <= 3143 m,ridge (b),392,10335.2359,0.0,2422.3788,0.2331
+rama <= 3143 m,random_forest (a),392,10235.5846,72.5638,1563.2939,0.24
+rama <= 3143 m,random_forest (b),392,9631.7526,19.7719,1241.3844,0.2142
+rama <= 3143 m,lightgbm (a),392,9913.2032,38.0037,102.8072,0.228
+rama <= 3143 m,lightgbm (b),392,9759.3988,63.6488,119.2837,0.2251
+rama <= 3143 m,tabpfn (a),392,10050.0842,67.1294,755.0109,0.228
+rama <= 3143 m,tabpfn (b),392,9954.823,118.9673,1723.3499,0.2258
+rama <= 3143 m,tabicl (a),392,10150.6085,62.0932,1064.9893,0.2284
+rama <= 3143 m,tabicl (b),392,10448.1651,101.3157,1821.795,0.2424
+YPF,referencia_por_area (a),374,12585.5471,0.0,-952.0876,0.2868
+YPF,referencia_por_area (b),374,12760.8624,0.0,9720.153,0.2567
+YPF,ridge (a),374,11838.3904,0.0,9313.5711,0.2538
+YPF,ridge (b),374,10146.9189,0.0,5666.279,0.2099
+YPF,random_forest (a),374,9399.2796,37.121,2820.7069,0.2035
+YPF,random_forest (b),374,9165.0654,39.7594,3497.6114,0.1999
+YPF,lightgbm (a),374,9355.8842,138.4843,1344.6572,0.2011
+YPF,lightgbm (b),374,9291.727,53.4858,1851.9489,0.2045
+YPF,tabpfn (a),374,9120.232,55.358,1800.3111,0.21
+YPF,tabpfn (b),374,8999.2869,122.4255,3319.5887,0.2048
+YPF,tabicl (a),374,9058.1076,44.0712,2536.9116,0.1946
+YPF,tabicl (b),374,9300.6309,25.2143,2914.5424,0.211
+resto de operadoras,referencia_por_area (a),245,13853.6002,0.0,-5137.187,0.2688
+resto de operadoras,referencia_por_area (b),245,14158.2368,0.0,2444.6626,0.2783
+resto de operadoras,ridge (a),245,12031.4653,0.0,1121.049,0.2105
+resto de operadoras,ridge (b),245,11409.6432,0.0,-912.4298,0.2089
+resto de operadoras,random_forest (a),245,12132.3891,85.0353,-3466.4872,0.2391
+resto de operadoras,random_forest (b),245,11264.6831,52.3182,-3099.7713,0.2118
+resto de operadoras,lightgbm (a),245,12011.86,56.0995,-4232.5391,0.2296
+resto de operadoras,lightgbm (b),245,11734.6798,105.2024,-4105.033,0.2167
+resto de operadoras,tabpfn (a),245,12576.9624,39.3583,-3743.6388,0.2394
+resto de operadoras,tabpfn (b),245,12367.6316,89.5992,-1652.9014,0.2309
+resto de operadoras,tabicl (a),245,12935.2938,104.5322,-3297.8346,0.2493
+resto de operadoras,tabicl (b),245,12846.1856,193.2414,-2923.9003,0.2459
+sin arranque_irregular,referencia_por_area (a),616,13046.2503,0.0,-2726.182,0.2789
+sin arranque_irregular,referencia_por_area (b),616,13193.4918,0.0,6688.5389,0.27
+sin arranque_irregular,ridge (a),616,11757.064,0.0,5884.7678,0.241
+sin arranque_irregular,ridge (b),616,10508.6517,0.0,2887.4387,0.2081
+sin arranque_irregular,random_forest (a),616,10340.2777,49.233,142.0457,0.2181
+sin arranque_irregular,random_forest (b),616,9862.2539,31.4601,708.1645,0.2015
+sin arranque_irregular,lightgbm (a),616,10290.1619,80.8072,-1034.6379,0.2122
+sin arranque_irregular,lightgbm (b),616,10146.9428,47.1041,-669.9511,0.2095
+sin arranque_irregular,tabpfn (a),616,10353.5528,48.0338,-581.8331,0.2191
+sin arranque_irregular,tabpfn (b),616,10186.9297,96.1979,1162.1932,0.2134
+sin arranque_irregular,tabicl (a),616,10451.293,43.236,35.6375,0.2124
+sin arranque_irregular,tabicl (b),616,10569.0688,86.2192,419.6076,0.224
+con arranque_irregular,referencia_por_area (a),3,21545.5,0.0,21545.5,3.6893
+con arranque_irregular,referencia_por_area (b),3,38046.5365,0.0,38046.5365,5.679
+con arranque_irregular,ridge (a),3,44305.2007,0.0,44305.2007,6.3696
+con arranque_irregular,ridge (b),3,38993.6007,0.0,38993.6007,6.2292
+con arranque_irregular,random_forest (a),3,39384.9533,132.4124,39384.9533,6.8424
+con arranque_irregular,random_forest (b),3,37477.7987,101.4846,37477.7987,6.2808
+con arranque_irregular,lightgbm (a),3,34422.2132,720.6162,34422.2132,5.5023
+con arranque_irregular,lightgbm (b),3,33195.2306,677.3523,33195.2306,4.9143
+con arranque_irregular,tabpfn (a),3,38178.0222,439.3564,38178.0222,5.8173
+con arranque_irregular,tabpfn (b),3,40218.1106,526.5707,40218.1106,6.7447
+con arranque_irregular,tabicl (a),3,39627.583,685.0742,39627.583,6.5621
+con arranque_irregular,tabicl (b),3,38401.6756,510.2269,38401.6756,6.7099
+sin mes_faltante_imputado,referencia_por_area (a),603,13089.3402,0.0,-2474.0746,0.2825
+sin mes_faltante_imputado,referencia_por_area (b),603,13218.3106,0.0,6941.5728,0.2694
+sin mes_faltante_imputado,ridge (a),603,11874.6289,0.0,6301.4545,0.2416
+sin mes_faltante_imputado,ridge (b),603,10583.2903,0.0,3219.3398,0.2089
+sin mes_faltante_imputado,random_forest (a),603,10412.5459,53.43,520.372,0.2195
+sin mes_faltante_imputado,random_forest (b),603,9940.4726,31.9239,1028.6187,0.2042
+sin mes_faltante_imputado,lightgbm (a),603,10326.5333,83.4429,-718.9116,0.2144
+sin mes_faltante_imputado,lightgbm (b),603,10198.7983,41.2301,-398.1629,0.2122
+sin mes_faltante_imputado,tabpfn (a),603,10423.9328,49.539,-289.2686,0.22
+sin mes_faltante_imputado,tabpfn (b),603,10219.3471,99.1932,1407.4225,0.2131
+sin mes_faltante_imputado,tabicl (a),603,10506.3555,46.3051,373.4985,0.2124
+sin mes_faltante_imputado,tabicl (b),603,10644.7192,84.3536,746.9,0.2242
+con mes_faltante_imputado,referencia_por_area (a),16,13015.9091,0.0,-7676.5366,0.2062
+con mes_faltante_imputado,referencia_por_area (b),16,16918.0772,0.0,3031.9477,0.4082
+con mes_faltante_imputado,ridge (a),16,13429.1129,0.0,-2615.2797,0.2233
+con mes_faltante_imputado,ridge (b),16,13036.6383,0.0,-2851.1804,0.2077
+con mes_faltante_imputado,random_forest (a),16,13062.5435,167.8002,-6758.0804,0.2177
+con mes_faltante_imputado,random_forest (b),16,12092.3037,153.7669,-4474.6473,0.164
+con mes_faltante_imputado,lightgbm (a),16,13444.1764,234.6924,-6285.4122,0.2011
+con mes_faltante_imputado,lightgbm (b),16,12514.1941,259.314,-4563.2492,0.1663
+con mes_faltante_imputado,tabpfn (a),16,12918.1939,214.2824,-4340.3884,0.2172
+con mes_faltante_imputado,tabpfn (b),16,14596.047,389.4162,-756.9027,0.3013
+con mes_faltante_imputado,tabicl (a),16,13846.678,272.7888,-5274.0061,0.2674
+con mes_faltante_imputado,tabicl (b),16,12936.6099,165.2415,-4793.5879,0.2434
+año 2024,referencia_por_area (a),292,11109.7101,0.0,-827.8536,0.2209
+año 2024,referencia_por_area (b),292,12204.4438,0.0,5901.7695,0.2725
+año 2024,ridge (a),292,10281.2869,0.0,4138.0564,0.2259
+año 2024,ridge (b),292,9532.7297,0.0,2529.5926,0.1951
+año 2024,random_forest (a),292,9379.2204,32.7526,940.4333,0.2036
+año 2024,random_forest (b),292,8989.1376,25.5927,954.7009,0.1887
+año 2024,lightgbm (a),292,9298.2072,30.3902,217.1678,0.196
+año 2024,lightgbm (b),292,9188.767,33.5295,52.4505,0.1841
+año 2024,tabpfn (a),292,9456.6806,83.8453,382.3524,0.1978
+año 2024,tabpfn (b),292,9662.3842,89.3804,1545.9669,0.204
+año 2024,tabicl (a),292,9571.2401,63.5129,380.6368,0.1969
+año 2024,tabicl (b),292,9814.8816,112.2478,1099.8838,0.2042
+año 2025,referencia_por_area (a),327,14853.4903,0.0,-4198.6493,0.3432
+año 2025,referencia_por_area (b),327,14304.6879,0.0,7678.7855,0.2694
+año 2025,ridge (a),327,13373.49,0.0,7797.0035,0.2587
+año 2025,ridge (b),327,11641.4471,0.0,3538.2324,0.23
+año 2025,random_forest (a),327,11464.9344,75.2294,-210.8608,0.2339
+año 2025,random_forest (b),327,10895.271,69.1226,825.3518,0.2231
+año 2025,lightgbm (a),327,11397.3391,142.5436,-1827.166,0.2265
+año 2025,lightgbm (b),327,11214.0138,70.5581,-1004.3417,0.2317
+año 2025,tabpfn (a),327,11409.6998,41.5142,-1087.2234,0.2378
+año 2025,tabpfn (b),327,10930.8467,113.8439,1177.8074,0.2218
+año 2025,tabicl (a),327,11504.8231,31.6305,90.7937,0.2351
+año 2025,tabicl (b),327,11497.8776,81.5856,160.6031,0.2411

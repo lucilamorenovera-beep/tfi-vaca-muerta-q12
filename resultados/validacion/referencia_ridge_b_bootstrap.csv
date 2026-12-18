@@ -1,0 +1,4 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla
+referencia_por_area (b),referencia_por_area (a),-542.85,-2395.65,1279.71,False,0.7,63,2000,2026
+ridge (b),referencia_por_area (a),-488.59,-2369.39,1473.07,False,0.7,63,2000,2026
+ridge (b),ridge (a),-1062.36,-1746.36,-406.55,True,1.0,63,2000,2026

@@ -1,0 +1,111 @@
+{
+ "coord_fuera_caja": 0,
+ "imputados_por_particion": {
+  "prueba": 16,
+  "validacion": 14,
+  "entrenamiento": 1
+ },
+ "meses_imputados": {
+  "2024-09": 30,
+  "2019-03": 1
+ },
+ "q12_no_nulo_por_particion": {
+  "entrenamiento": 755,
+  "prueba": 619,
+  "validacion": 232
+ },
+ "registros_agregados": 0,
+ "refractura_descartada": 4,
+ "faltantes_por_variable": {
+  "etapas": 2,
+  "arena_t": 3,
+  "agua_m3": 3,
+  "presion_psi": 3,
+  "potencia_hp": 151,
+  "tipo_terminacion": 0
+ },
+ "pad_total": 450,
+ "pad_por_particion": {
+  "entrenamiento": 245,
+  "validacion": 63,
+  "prueba": 153
+ },
+ "pad_tamanio_dist": {
+  "1": 44,
+  "2": 85,
+  "3": 57,
+  "4": 172,
+  "5": 31,
+  "6": 54,
+  "7": 4,
+  "8": 1,
+  "9": 2
+ },
+ "pad_en_mas_de_una_particion": 10,
+ "pozos_en_pad_mixto": 57,
+ "pozos_val_con_vecino_en_entrenamiento": 6,
+ "pozos_prueba_con_vecino_en_entrenamiento_o_val": 22,
+ "pozos_por_particion": {
+  "entrenamiento": 755,
+  "validacion": 232,
+  "prueba": 619
+ },
+ "pozos_por_anio": {
+  "2016": 64,
+  "2017": 59,
+  "2018": 82,
+  "2019": 108,
+  "2020": 71,
+  "2021": 171,
+  "2022": 200,
+  "2023": 232,
+  "2024": 292,
+  "2025": 327
+ },
+ "verificacion_pozos": [
+  161998,
+  164010
+ ],
+ "preliminar_reconstruido": 1550,
+ "preliminar_por_particion": {
+  "entrenamiento": 734,
+  "validacion": 217,
+  "prueba": 599
+ },
+ "reconciliacion": {
+  "en_ambos": 1542,
+  "solo_tfi": 64,
+  "solo_preliminar": 8,
+  "motivos": [
+   {
+    "en": "solo TFI",
+    "motivo": "tipo de pozo: la propuesta usaba el último mes; el TFI usa el primer mes con petróleo (R-D2)",
+    "pozos": 33
+   },
+   {
+    "en": "solo TFI",
+    "motivo": "un mes sin declarar: la propuesta exigía 12 filas; el TFI lo imputa (R-D6)",
+    "pozos": 31
+   },
+   {
+    "en": "solo preliminar",
+    "motivo": "excluido por la auditoría: fractura posterior",
+    "pozos": 2
+   },
+   {
+    "en": "solo preliminar",
+    "motivo": "excluido por la auditoría: no petrolifero",
+    "pozos": 4
+   },
+   {
+    "en": "solo preliminar",
+    "motivo": "excluido por la auditoría: rama < 500 m",
+    "pozos": 2
+   }
+  ],
+  "distinto_anio": 0
+ },
+ "tabla_sha256": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+ "tabla_filas": 1606,
+ "tabla_columnas": 33
+}

@@ -1,0 +1,8 @@
+# Mismas versiones que la prueba de la etapa 9 en Colab (Python 3.13)
+tabpfn==10.2.0
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.4.6
+# Servicio web
+fastapi>=0.115
+uvicorn>=0.30

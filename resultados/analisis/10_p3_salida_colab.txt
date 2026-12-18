@@ -1,0 +1,6 @@
+[OK] Verificado · 2025: 327 pozos · ajustes: sin reentrenar (2016–2023) 987, reentrenado (2016–2024) 1279
+  TabPFN (a)         listo (7.7 s, 5 semillas)
+  TabPFN (a)         listo (8.7 s, 5 semillas)
+[OK] TabPFN (a) sin reentrenar 11,411.0 m³ · etapa 9 (2025) 11,409.7 m³
+       modelo  n_pozos_2025  semillas  mae_sin_reentrenar_m3  mae_reentrenado_m3  sesgo_sin_reentrenar_m3  sesgo_reentrenado_m3  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad
+0  tabpfn (a)           327         5                11411.0             10596.0                  -1086.6               -1513.4             -814.9      -1517.2       -209.7           True                          1.0     82

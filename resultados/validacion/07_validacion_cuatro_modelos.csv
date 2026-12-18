@@ -1,0 +1,5 @@
+modelo,hiperparametros,semillas,n_pozos,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2,mae_desvio_semillas_m3
+referencia_por_area (a),,—,232,10698.2989,8978.12,0.247,-3025.4122,-0.0333,0.0
+ridge (a),alpha=100,—,232,11272.064,7884.9518,0.1973,6604.78,-0.1707,0.0
+random_forest (a),"max_features=0.33, min_samples_leaf=1",0–4 (promedio),232,9994.0127,8411.917,0.2194,4339.4443,0.1712,27.1374
+lightgbm (a),"num_leaves=7, n_estimators=300",0–4 (promedio),232,10205.1903,7948.5457,0.2005,5132.2732,0.1127,85.2317

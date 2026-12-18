@@ -1,0 +1,7 @@
+modelo,mae_etapa8_m3,mae_ensayo_m3,diferencia_m3,estado
+referencia_por_area (a),10698.2989,10698.2989,0.0,coincide
+referencia_por_area (b),10155.4456,10155.4456,-0.0,coincide
+ridge (a),11272.064,11272.064,0.0,coincide
+ridge (b),10209.705,10209.705,0.0,coincide
+random_forest (a),9994.0127,10006.9356,12.9229,dentro de la tolerancia
+random_forest (b),10026.0181,10024.52,-1.4981,dentro de la tolerancia

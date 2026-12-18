@@ -1,0 +1,213 @@
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+  lightgbm (a) config 0 {'num_leaves': 7, 'n_estimators': 300}: listo (1 s)
+  lightgbm (a) config 1 {'num_leaves': 7, 'n_estimators': 600}: listo (2 s)
+  lightgbm (a) config 2 {'num_leaves': 15, 'n_estimators': 300}: listo (3 s)
+  lightgbm (a) config 3 {'num_leaves': 15, 'n_estimators': 600}: listo (5 s)
+  lightgbm (a) config 4 {'num_leaves': 31, 'n_estimators': 300}: listo (6 s)
+  lightgbm (a) config 5 {'num_leaves': 31, 'n_estimators': 600}: listo (7 s)
+
+--- Hiperparámetros (promedio de 2 pliegues × 5 semillas) ---
+      modelo  configuracion  num_leaves  n_estimators  mae_pliegue_A_m3  mae_pliegue_B_m3  mae_promedio_10_m3  desvio_entre_semillas_m3  elegido
+lightgbm (a)              0           7           300            8994.9           10399.1              9697.0                      57.2     True
+lightgbm (a)              1           7           600            9213.1           10607.6              9910.4                      26.8    False
+lightgbm (a)              2          15           300            9173.6           10622.1              9897.8                      94.7    False
+lightgbm (a)              3          15           600            9441.3           10915.5             10178.4                     115.9    False
+lightgbm (a)              4          31           300            9173.6           10550.8              9862.2                      71.1    False
+lightgbm (a)              5          31           600            9441.3           10770.6             10105.9                      99.6    False
+[OK] Elegido: {'num_leaves': 7, 'n_estimators': 300}
+[OK] Ajuste final con 747 pozos (sin 8 con arranque irregular)
+
+--- Validación 2023 ---
+                 modelo                hiperparametros       semillas  n_pozos    mae_m3  mediana_error_absoluto_m3  mediana_error_relativo  sesgo_medio_m3     r2  mae_desvio_semillas_m3
+referencia_por_area (a)                                             —      232 10698.299                   8978.120                   0.247       -3025.412 -0.033                   0.000
+              ridge (a)                      alpha=100              —      232 11272.064                   7884.952                   0.197        6604.780 -0.171                   0.000
+           lightgbm (a) num_leaves=7, n_estimators=300 0–4 (promedio)      232 10205.190                   7948.546                   0.201        5132.273  0.113                  85.232
+
+--- Bootstrap por PAD (MAE promedio de 5 semillas; a − b) ---
+    modelo_a                modelo_b  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad  replicas  semilla
+lightgbm (a) referencia_por_area (a)             -493.1      -2268.2       1262.2          False                          0.7     63      2000     2026
+lightgbm (a)               ridge (a)            -1066.9      -2289.0        168.0          False                          1.0     63      2000     2026
+
+--- Subconjuntos ---
+              subconjunto                  modelo  n_pozos  mae_m3  mae_desvio_semillas_m3  sesgo_medio_m3  mediana_error_relativo
+                    todos referencia_por_area (a)      232 10698.3                     0.0         -3025.4                     0.2
+                    todos               ridge (a)      232 11272.1                     0.0          6604.8                     0.2
+                    todos            lightgbm (a)      232 10205.2                    85.2          5132.3                     0.2
+            rama > 3143 m referencia_por_area (a)       36 15916.4                     0.0        -14428.8                     0.3
+            rama > 3143 m               ridge (a)       36 14849.5                     0.0         13955.9                     0.3
+            rama > 3143 m            lightgbm (a)       36 11747.6                   351.7          5349.1                     0.2
+           rama <= 3143 m referencia_por_area (a)      196  9739.9                     0.0          -930.9                     0.2
+           rama <= 3143 m               ridge (a)      196 10615.0                     0.0          5254.6                     0.2
+           rama <= 3143 m            lightgbm (a)      196  9921.9                    67.2          5092.4                     0.2
+                      YPF referencia_por_area (a)      130  9768.5                     0.0         -4454.8                     0.2
+                      YPF               ridge (a)      130  9932.7                     0.0          7097.4                     0.2
+                      YPF            lightgbm (a)      130  8459.2                    98.7          5751.7                     0.2
+      resto de operadoras referencia_por_area (a)      102 11883.3                     0.0         -1203.6                     0.3
+      resto de operadoras               ridge (a)      102 12979.1                     0.0          5976.9                     0.3
+      resto de operadoras            lightgbm (a)      102 12430.4                   147.6          4342.9                     0.3
+   sin arranque_irregular referencia_por_area (a)      231 10654.5                     0.0         -3128.6                     0.2
+   sin arranque_irregular               ridge (a)      231 11228.0                     0.0          6540.5                     0.2
+   sin arranque_irregular            lightgbm (a)      231 10118.4                    83.5          5023.5                     0.2
+   con arranque_irregular referencia_por_area (a)        1 20811.7                     0.0         20811.7                     1.8
+   con arranque_irregular               ridge (a)        1 21458.7                     0.0         21458.7                     1.8
+   con arranque_irregular            lightgbm (a)        1 30259.9                   527.1         30259.9                     2.6
+sin mes_faltante_imputado referencia_por_area (a)      218 10988.2                     0.0         -3427.7                     0.2
+sin mes_faltante_imputado               ridge (a)      218 11361.9                     0.0          6574.4                     0.2
+sin mes_faltante_imputado            lightgbm (a)      218 10238.4                    86.5          4956.4                     0.2
+con mes_faltante_imputado referencia_por_area (a)       14  6184.8                     0.0          3238.2                     0.2
+con mes_faltante_imputado               ridge (a)       14  9873.3                     0.0          7078.2                     0.3
+con mes_faltante_imputado            lightgbm (a)       14  9687.7                   638.6          7870.6                     0.3
+
+[OK] Versiones: {'python': '3.13.18', 'plataforma': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'colab': True, 'lightgbm': '4.6.0'}
+[OK] Listo en 9 s. Resultados en /content/vm/resultados/validacion (prefijo «lightgbm»)

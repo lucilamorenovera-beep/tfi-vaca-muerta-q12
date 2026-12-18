@@ -1,0 +1,101 @@
+[OK] 12 candidatos: ['referencia_por_area (a)', 'referencia_por_area (b)', 'ridge (a)', 'ridge (b)', 'random_forest (a)', 'random_forest (b)', 'lightgbm (a)', 'lightgbm (b)', 'tabpfn (a)', 'tabpfn (b)', 'tabicl (a)', 'tabicl (b)']
+[OK] Pozos evaluados: {'A': 171, 'B': 200}; con rama > 3143 m: {'A': 5, 'B': 26}
+
+--- Reglas ---
+                           configuracion aprendida_con                                                         regla
+               (a) referencia global (a)            AB                  referencia_por_area (a) para todos los pozos
+               (a) referencia global (a)             A                  referencia_por_area (a) para todos los pozos
+               (a) referencia global (a)             B                  referencia_por_area (a) para todos los pozos
+                  (b) enrutador por rama            AB                               tabpfn (a) para todos los pozos
+                  (b) enrutador por rama             A                               tabpfn (a) para todos los pozos
+                  (b) enrutador por rama             B           si rama > 3143 m -> tabicl (a); si no -> tabpfn (b)
+                             (c) cascada            AB                               tabpfn (a) para todos los pozos
+                             (c) cascada             A                               tabpfn (a) para todos los pozos
+                             (c) cascada             B           si rama > 3143 m -> tabicl (a); si no -> tabpfn (b)
+  (d1) ensamble 3 mejores, pesos iguales            AB         0.333·tabpfn (a) + 0.333·tabicl (b) + 0.333·ridge (b)
+  (d1) ensamble 3 mejores, pesos iguales             A         0.333·tabpfn (a) + 0.333·ridge (a) + 0.333·tabicl (b)
+  (d1) ensamble 3 mejores, pesos iguales             B 0.333·tabpfn (b) + 0.333·tabicl (b) + 0.333·random_forest (a)
+(d2) ensamble 3 mejores, inverso del MAE            AB         0.345·tabpfn (a) + 0.331·tabicl (b) + 0.324·ridge (b)
+(d2) ensamble 3 mejores, inverso del MAE             A         0.349·tabpfn (a) + 0.327·ridge (a) + 0.324·tabicl (b)
+(d2) ensamble 3 mejores, inverso del MAE             B 0.343·tabpfn (b) + 0.332·tabicl (b) + 0.325·random_forest (a)
+ (i) mejor candidato único (informativa)            AB                               tabpfn (a) para todos los pozos
+ (i) mejor candidato único (informativa)             A                               tabpfn (a) para todos los pozos
+ (i) mejor candidato único (informativa)             B                               tabpfn (b) para todos los pozos
+
+--- MAE (promedio de los pliegues 2021 y 2022) ---
+                           configuracion evaluacion          grupo  n_A  n_B  mae_promedio_m3  ref_mae_promedio_m3  diferencia_vs_ref_m3
+               (a) referencia global (a)    cruzada          todos  171  200          13486.0              13486.0                   0.0
+               (a) referencia global (a)    cruzada  rama > 3143 m    5   26          20713.0              20713.0                   0.0
+               (a) referencia global (a)    cruzada rama <= 3143 m  166  174          12778.0              12778.0                   0.0
+               (a) referencia global (a)   aparente          todos  171  200          13486.0              13486.0                   0.0
+               (a) referencia global (a)   aparente  rama > 3143 m    5   26          20713.0              20713.0                   0.0
+               (a) referencia global (a)   aparente rama <= 3143 m  166  174          12778.0              12778.0                   0.0
+                  (b) enrutador por rama    cruzada          todos  171  200           8779.0              13486.0               -4706.0
+                  (b) enrutador por rama    cruzada  rama > 3143 m    5   26          10160.0              20713.0              -10553.0
+                  (b) enrutador por rama    cruzada rama <= 3143 m  166  174           8629.0              12778.0               -4149.0
+                  (b) enrutador por rama   aparente          todos  171  200           8498.0              13486.0               -4987.0
+                  (b) enrutador por rama   aparente  rama > 3143 m    5   26           8430.0              20713.0              -12284.0
+                  (b) enrutador por rama   aparente rama <= 3143 m  166  174           8392.0              12778.0               -4386.0
+                             (c) cascada    cruzada          todos  171  200           8779.0              13486.0               -4706.0
+                             (c) cascada    cruzada  rama > 3143 m    5   26          10160.0              20713.0              -10553.0
+                             (c) cascada    cruzada rama <= 3143 m  166  174           8629.0              12778.0               -4149.0
+                             (c) cascada   aparente          todos  171  200           8498.0              13486.0               -4987.0
+                             (c) cascada   aparente  rama > 3143 m    5   26           8430.0              20713.0              -12284.0
+                             (c) cascada   aparente rama <= 3143 m  166  174           8392.0              12778.0               -4386.0
+  (d1) ensamble 3 mejores, pesos iguales    cruzada          todos  171  200           8601.0              13486.0               -4884.0
+  (d1) ensamble 3 mejores, pesos iguales    cruzada  rama > 3143 m    5   26          10313.0              20713.0              -10400.0
+  (d1) ensamble 3 mejores, pesos iguales    cruzada rama <= 3143 m  166  174           8437.0              12778.0               -4340.0
+  (d1) ensamble 3 mejores, pesos iguales   aparente          todos  171  200           8381.0              13486.0               -5105.0
+  (d1) ensamble 3 mejores, pesos iguales   aparente  rama > 3143 m    5   26           8769.0              20713.0              -11944.0
+  (d1) ensamble 3 mejores, pesos iguales   aparente rama <= 3143 m  166  174           8244.0              12778.0               -4534.0
+(d2) ensamble 3 mejores, inverso del MAE    cruzada          todos  171  200           8598.0              13486.0               -4887.0
+(d2) ensamble 3 mejores, inverso del MAE    cruzada  rama > 3143 m    5   26          10292.0              20713.0              -10421.0
+(d2) ensamble 3 mejores, inverso del MAE    cruzada rama <= 3143 m  166  174           8436.0              12778.0               -4342.0
+(d2) ensamble 3 mejores, inverso del MAE   aparente          todos  171  200           8376.0              13486.0               -5110.0
+(d2) ensamble 3 mejores, inverso del MAE   aparente  rama > 3143 m    5   26           8769.0              20713.0              -11944.0
+(d2) ensamble 3 mejores, inverso del MAE   aparente rama <= 3143 m  166  174           8239.0              12778.0               -4539.0
+ (i) mejor candidato único (informativa)    cruzada          todos  171  200           8765.0              13486.0               -4720.0
+ (i) mejor candidato único (informativa)    cruzada  rama > 3143 m    5   26           9693.0              20713.0              -11020.0
+ (i) mejor candidato único (informativa)    cruzada rama <= 3143 m  166  174           8629.0              12778.0               -4149.0
+ (i) mejor candidato único (informativa)   aparente          todos  171  200           8498.0              13486.0               -4987.0
+ (i) mejor candidato único (informativa)   aparente  rama > 3143 m    5   26           8430.0              20713.0              -12284.0
+ (i) mejor candidato único (informativa)   aparente rama <= 3143 m  166  174           8392.0              12778.0               -4386.0
+
+--- Bootstrap (cruzada) ---
+                         configuracion_a                          configuracion_b          grupo  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor
+                  (b) enrutador por rama                (a) referencia global (a)          todos            -4706.4      -6133.7      -3290.2           True                          1.0
+                  (b) enrutador por rama                (a) referencia global (a)  rama > 3143 m           -10552.9     -18505.7      -4434.3           True                          1.0
+                  (b) enrutador por rama                (a) referencia global (a) rama <= 3143 m            -4149.1      -5431.7      -2895.2           True                          1.0
+                             (c) cascada                (a) referencia global (a)          todos            -4706.4      -6133.7      -3290.2           True                          1.0
+                             (c) cascada                (a) referencia global (a)  rama > 3143 m           -10552.9     -18505.7      -4434.3           True                          1.0
+                             (c) cascada                (a) referencia global (a) rama <= 3143 m            -4149.1      -5431.7      -2895.2           True                          1.0
+  (d1) ensamble 3 mejores, pesos iguales                (a) referencia global (a)          todos            -4884.3      -6308.8      -3451.6           True                          1.0
+  (d1) ensamble 3 mejores, pesos iguales                (a) referencia global (a)  rama > 3143 m           -10399.8     -18958.8      -3027.3           True                          1.0
+  (d1) ensamble 3 mejores, pesos iguales                (a) referencia global (a) rama <= 3143 m            -4340.4      -5590.6      -3162.9           True                          1.0
+(d2) ensamble 3 mejores, inverso del MAE                (a) referencia global (a)          todos            -4887.4      -6311.1      -3454.9           True                          1.0
+(d2) ensamble 3 mejores, inverso del MAE                (a) referencia global (a)  rama > 3143 m           -10421.3     -18962.1      -3040.6           True                          1.0
+(d2) ensamble 3 mejores, inverso del MAE                (a) referencia global (a) rama <= 3143 m            -4342.1      -5597.5      -3157.1           True                          1.0
+ (i) mejor candidato único (informativa)                (a) referencia global (a)          todos            -4720.1      -6155.3      -3293.8           True                          1.0
+ (i) mejor candidato único (informativa)                (a) referencia global (a)  rama > 3143 m           -11019.9     -19694.2      -2545.3           True                          1.0
+ (i) mejor candidato único (informativa)                (a) referencia global (a) rama <= 3143 m            -4149.1      -5431.7      -2895.2           True                          1.0
+               (a) referencia global (a) (d2) ensamble 3 mejores, inverso del MAE          todos             4887.4       3454.9       6311.1           True                          0.0
+                  (b) enrutador por rama (d2) ensamble 3 mejores, inverso del MAE          todos              181.0       -202.8        571.4          False                          0.2
+                             (c) cascada (d2) ensamble 3 mejores, inverso del MAE          todos              181.0       -202.8        571.4          False                          0.2
+  (d1) ensamble 3 mejores, pesos iguales (d2) ensamble 3 mejores, inverso del MAE          todos                3.2         -4.8         11.5          False                          0.2
+                  (b) enrutador por rama  (i) mejor candidato único (informativa)          todos               13.7       -115.7        146.4          False                          0.4
+                  (b) enrutador por rama  (i) mejor candidato único (informativa)  rama > 3143 m              467.0      -4541.0       3381.2          False                          0.4
+                  (b) enrutador por rama  (i) mejor candidato único (informativa) rama <= 3143 m                0.0          0.0          0.0          False                          0.0
+                             (c) cascada  (i) mejor candidato único (informativa)          todos               13.7       -115.7        146.4          False                          0.4
+                             (c) cascada  (i) mejor candidato único (informativa)  rama > 3143 m              467.0      -4541.0       3381.2          False                          0.4
+                             (c) cascada  (i) mejor candidato único (informativa) rama <= 3143 m                0.0          0.0          0.0          False                          0.0
+  (d1) ensamble 3 mejores, pesos iguales  (i) mejor candidato único (informativa)          todos             -164.2       -582.5        260.3          False                          0.8
+  (d1) ensamble 3 mejores, pesos iguales  (i) mejor candidato único (informativa)  rama > 3143 m              620.1      -2465.4       2875.1          False                          0.4
+  (d1) ensamble 3 mejores, pesos iguales  (i) mejor candidato único (informativa) rama <= 3143 m             -191.4       -566.9        193.3          False                          0.8
+(d2) ensamble 3 mejores, inverso del MAE  (i) mejor candidato único (informativa)          todos             -167.4       -576.7        249.3          False                          0.8
+(d2) ensamble 3 mejores, inverso del MAE  (i) mejor candidato único (informativa)  rama > 3143 m              598.6      -2439.2       2810.7          False                          0.4
+(d2) ensamble 3 mejores, inverso del MAE  (i) mejor candidato único (informativa) rama <= 3143 m             -193.0       -561.5        183.5          False                          0.8
+
+Ganadora por MAE cruzado: (d2) ensamble 3 mejores, inverso del MAE
+Elegida: (b) enrutador por rama
+Regla: tabpfn (a) para todos los pozos
+Supera claramente a la referencia (a): True

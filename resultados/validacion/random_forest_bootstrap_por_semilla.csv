@@ -1,0 +1,6 @@
+modelo,semilla,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa
+random_forest (a),0,-713.1,-2270.82,829.75,False
+random_forest (a),1,-698.61,-2239.61,874.89,False
+random_forest (a),2,-746.64,-2275.93,799.12,False
+random_forest (a),3,-683.4,-2197.87,806.93,False
+random_forest (a),4,-679.67,-2256.76,920.86,False

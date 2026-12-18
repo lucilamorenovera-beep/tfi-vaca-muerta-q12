@@ -1,0 +1,11 @@
+anio_primera_produccion,particion,pozos,pad,operadoras,areas,imputados,arranque_irregular
+2016,entrenamiento,64,31,3,6,0,0
+2017,entrenamiento,59,26,6,11,0,0
+2018,entrenamiento,82,38,6,12,1,0
+2019,entrenamiento,108,43,8,21,0,6
+2020,entrenamiento,71,23,6,13,0,0
+2021,entrenamiento,171,45,6,12,0,0
+2022,entrenamiento,200,57,7,19,0,2
+2023,validacion,232,63,11,23,14,1
+2024,prueba,292,73,11,23,16,2
+2025,prueba,327,82,9,23,0,1

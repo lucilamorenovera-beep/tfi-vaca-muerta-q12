@@ -1,0 +1,97 @@
+[OK] Configuración verificada: SHA-256 c13a7173550e… · principal referencia_por_area (a) · secundario tabpfn (a)
+[OK] Tabla verificada: SHA-256 ea6b1ec62c65… · ajuste 755 pozos (2016–2022) · a predecir 232 pozos ([2023])
+
+[Ensayo] Entrena con 2016–2022 y evalúa en 2023 (12 modelos)
+  Referencia (a)     listo (0.0 s, 1 corrida)
+  Referencia (b)     listo (0.0 s, 1 corrida)
+  Ridge (a)          listo (0.1 s, 1 corrida)
+  Ridge (b)          listo (0.0 s, 1 corrida)
+  Random Forest (a)  listo (10.6 s, 5 semillas)
+  Random Forest (b)  listo (9.0 s, 5 semillas)
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+  LightGBM (a)       listo (0.5 s, 5 semillas)
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+  LightGBM (b)       listo (0.5 s, 5 semillas)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  TabPFN (a)         listo (9.6 s, 5 semillas)
+  TabPFN (b)         listo (5.7 s, 5 semillas)
+Checkpoint 'tabicl-regressor-v2-20260212.ckpt' not cached.
+ Downloading from Hugging Face Hub (jingang/TabICL).
+
+  TabICL (a)         listo (7.2 s, 5 semillas)
+  TabICL (b)         listo (5.6 s, 5 semillas)
+
+MAE por modelo (m³; promedio de semillas ± desvío):
+  Referencia (a)       10,698.3         sesgo     -3,025   R² -0.033
+  Referencia (b)       10,155.4         sesgo     +3,874   R² 0.088
+  Ridge (a)            11,272.1         sesgo     +6,605   R² -0.171
+  Ridge (b)            10,209.7         sesgo     +4,612   R² 0.062
+  Random Forest (a)     9,994.0 ± 27    sesgo     +4,339   R² 0.171
+  Random Forest (b)    10,026.0 ± 30    sesgo     +5,396   R² 0.140
+  LightGBM (a)         10,205.2 ± 85    sesgo     +5,132   R² 0.113
+  LightGBM (b)         10,287.0 ± 90    sesgo     +5,742   R² 0.128
+  TabPFN (a)            9,476.5 ± 134   sesgo     +3,756   R² 0.243
+  TabPFN (b)            9,630.6 ± 111   sesgo     +4,443   R² 0.217
+  TabICL (a)            9,447.0 ± 68    sesgo     +2,691   R² 0.222
+  TabICL (b)            9,524.7 ± 38    sesgo     +4,423   R² 0.223
+
+P1 — MAE(candidato) − MAE(referencia (a)), IC 95 % bootstrap por PAD (total):
+  Referencia (b)          -543 [   -2,396;    +1,280]
+  Ridge (a)               +574 [   -1,501;    +2,640]
+  Ridge (b)               -489 [   -2,369;    +1,473]
+  Random Forest (a)       -704 [   -2,235;      +832]  (0/5 semillas)
+  Random Forest (b)       -672 [   -2,443;    +1,159]  (0/5 semillas)
+  LightGBM (a)            -493 [   -2,268;    +1,262]  (0/5 semillas)
+  LightGBM (b)            -411 [   -2,167;    +1,416]  (0/5 semillas)
+  TabPFN (a)            -1,222 [   -2,949;      +411]  (0/5 semillas)
+  TabPFN (b)            -1,068 [   -2,860;      +630]  (0/5 semillas)
+  TabICL (a)            -1,251 [   -2,919;      +310]  (0/5 semillas)
+  TabICL (b)            -1,174 [   -2,956;      +555]  (0/5 semillas)
+
+P2 — forma (b) frente a (a):
+  todos           Referencia      (a)    10,698  (b)    10,155  [  -2,396;   +1,280]
+  todos           Ridge           (a)    11,272  (b)    10,210  [  -1,746;     -407]  *
+  todos           Random Forest   (a)     9,994  (b)    10,026  [    -510;     +591]
+  todos           LightGBM        (a)    10,205  (b)    10,287  [    -401;     +535]
+  todos           TabPFN          (a)     9,477  (b)     9,631  [    -210;     +543]
+  todos           TabICL          (a)     9,447  (b)     9,525  [    -333;     +497]
+  rama > 3143 m   Referencia      (a)    15,916  (b)     9,501  [ -13,174;     +873]
+  rama > 3143 m   Ridge           (a)    14,849  (b)    10,619  [  -7,598;     -781]  *
+  rama > 3143 m   Random Forest   (a)    10,446  (b)    11,468  [  -1,511;   +3,148]
+  rama > 3143 m   LightGBM        (a)    11,748  (b)    11,739  [  -2,210;   +1,722]
+  rama > 3143 m   TabPFN          (a)    10,443  (b)    10,411  [  -1,143;     +842]
+  rama > 3143 m   TabICL          (a)    10,815  (b)    10,482  [  -1,647;     +940]
+
+Comparación con la validación de la etapa 8 (MAE, m³):
+  Referencia (a)     etapa 8  10,698.30 · ensayo  10,698.30 · dif    +0.00  coincide
+  Referencia (b)     etapa 8  10,155.45 · ensayo  10,155.45 · dif    -0.00  coincide
+  Ridge (a)          etapa 8  11,272.06 · ensayo  11,272.06 · dif    +0.00  coincide
+  Ridge (b)          etapa 8  10,209.70 · ensayo  10,209.71 · dif    +0.00  coincide
+  Random Forest (a)  etapa 8   9,994.01 · ensayo   9,994.01 · dif    -0.00  coincide
+  Random Forest (b)  etapa 8  10,026.02 · ensayo  10,026.02 · dif    -0.00  coincide
+  LightGBM (a)       etapa 8  10,205.19 · ensayo  10,205.19 · dif    -0.00  coincide
+  LightGBM (b)       etapa 8  10,287.03 · ensayo  10,287.03 · dif    -0.00  coincide
+  TabPFN (a)         etapa 8   9,476.55 · ensayo   9,476.55 · dif    -0.00  coincide
+  TabPFN (b)         etapa 8   9,630.55 · ensayo   9,630.55 · dif    +0.00  coincide
+  TabICL (a)         etapa 8   9,447.03 · ensayo   9,447.03 · dif    +0.00  coincide
+  TabICL (b)         etapa 8   9,524.68 · ensayo   9,524.68 · dif    -0.00  coincide
+
+[OK] Ensayo aprobado · resultados en /content/vm/resultados/prueba_ensayo

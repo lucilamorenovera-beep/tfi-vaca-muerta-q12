@@ -1,0 +1,127 @@
+{
+  "versiones": {
+    "python_sklearn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+  "entradas": {
+    "numericas": [
+      "x_lon",
+      "y_lat",
+      "rama_m",
+      "etapas",
+      "arena_t",
+      "agua_m3",
+      "presion_psi",
+      "etapas_por_1000m",
+      "arena_t_m",
+      "agua_m3_m",
+      "anio_primera_produccion"
+    ],
+    "categoricas": [
+      "area",
+      "operadora",
+      "tipo_terminacion"
+    ]
+  },
+  "alpha_elegido": 100.0,
+  "metricas_validacion": {
+    "ridge (a)": {
+      "n_pozos": 232,
+      "mae_m3": 11272.064028797815,
+      "mediana_error_absoluto_m3": 7884.951752609708,
+      "mediana_error_relativo": 0.19726135582245075,
+      "sesgo_medio_m3": 6604.780031324024,
+      "r2": -0.17065632676527964
+    },
+    "referencia_por_area (a)": {
+      "n_pozos": 232,
+      "mae_m3": 10698.298922413791,
+      "mediana_error_absoluto_m3": 8978.119999999999,
+      "mediana_error_relativo": 0.24698067968009618,
+      "sesgo_medio_m3": -3025.4121982758616,
+      "r2": -0.03332086891421571
+    }
+  },
+  "metricas_entrenamiento_ridge": {
+    "n_pozos": 747,
+    "mae_m3": 8164.13724722802,
+    "mediana_error_absoluto_m3": 6289.06678929452,
+    "mediana_error_relativo": 0.20671592168374275,
+    "sesgo_medio_m3": -1825.0798349225634,
+    "r2": 0.5410340464925478
+  },
+  "bootstrap_ridge_menos_referencia": {
+    "diferencia_mae_m3": 573.765106384024,
+    "ic95_inf_m3": -1501.3083211851042,
+    "ic95_sup_m3": 2640.0651720910064,
+    "significativa": false,
+    "n_pad": 63,
+    "replicas": 2000,
+    "semilla": 2026
+  },
+  "categorias_en_otras_entrenamiento": {
+    "area": [
+      "AGUADA CÁNEPA",
+      "AGUADA DEL CHAÑAR",
+      "AL NORTE DE LA DORSAL",
+      "BAJADA DE AÑELO",
+      "BAJADA DEL PALO ESTE",
+      "BAJO DEL TORO NORTE",
+      "BANDURRIA NORTE",
+      "CHIHUIDO DE LA SIERRA NEGRA",
+      "EL TRAPIAL ESTE",
+      "LA ANGOSTURA SUR I",
+      "LA ANGOSTURA SUR II",
+      "LA ESCALONADA",
+      "LAS MANADAS",
+      "LOMA LA LATA - SIERRA BARROSA",
+      "LOS TOLDOS II ESTE",
+      "NARAMBUENA",
+      "PUESTO PARADA",
+      "RINCON DE ARANDA",
+      "SAN ROQUE"
+    ],
+    "operadora": [
+      "AMERICAS PETROGAS ARGENTINA S.A.",
+      "CHEVRON ARGENTINA S.R.L.",
+      "PAMPA ENERGIA S.A.",
+      "TECPETROL S.A.",
+      "TOTAL AUSTRAL S.A."
+    ],
+    "tipo_terminacion": []
+  },
+  "pozos_validacion_en_otras": {
+    "area": 30,
+    "operadora": 14,
+    "tipo_terminacion": 0
+  },
+  "revision_log": {
+    "peso_10_bajos_en_suma_residuos2_log": 0.44731824932460323,
+    "peso_10_bajos_en_suma_error_abs_m3": 0.024010905430071994,
+    "sensibilidad": [
+      {
+        "variante": "vigente (Adenda 01: sin arranque_irregular en el ajuste)",
+        "pozos_excluidos_del_ajuste": 8,
+        "alpha_elegido": 100.0,
+        "mae_pliegues_m3": 9386.38031650892,
+        "mae_validacion_m3": 11272.064028797815
+      },
+      {
+        "variante": "diseño original (todos los pozos en el ajuste)",
+        "pozos_excluidos_del_ajuste": 0,
+        "alpha_elegido": 100.0,
+        "mae_pliegues_m3": 10030.68707096585,
+        "mae_validacion_m3": 11389.264437449645
+      },
+      {
+        "variante": "sin los 10 pozos de Q12 más bajo en el ajuste",
+        "pozos_excluidos_del_ajuste": 10,
+        "alpha_elegido": 100.0,
+        "mae_pliegues_m3": 9159.41266905825,
+        "mae_validacion_m3": 10935.856337333214
+      }
+    ]
+  }
+}

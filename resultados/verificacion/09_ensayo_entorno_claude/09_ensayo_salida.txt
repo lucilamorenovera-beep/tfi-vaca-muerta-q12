@@ -1,0 +1,45 @@
+[OK] Configuración verificada: SHA-256 c13a7173550e… · principal referencia_por_area (a) · secundario tabpfn (a)
+[OK] Tabla verificada: SHA-256 ea6b1ec62c65… · ajuste 755 pozos (2016–2022) · a predecir 232 pozos ([2023])
+
+[Ensayo] Entrena con 2016–2022 y evalúa en 2023 (6 modelos)
+  Referencia (a)     listo (0.0 s, 1 corrida)
+  Referencia (b)     listo (0.0 s, 1 corrida)
+  Ridge (a)          listo (0.0 s, 1 corrida)
+  Ridge (b)          listo (0.0 s, 1 corrida)
+  Random Forest (a)  listo (4.7 s, 5 semillas)
+  Random Forest (b)  listo (4.1 s, 5 semillas)
+
+MAE por modelo (m³; promedio de semillas ± desvío):
+  Referencia (a)       10,698.3         sesgo     -3,025   R² -0.033
+  Referencia (b)       10,155.4         sesgo     +3,874   R² 0.088
+  Ridge (a)            11,272.1         sesgo     +6,605   R² -0.171
+  Ridge (b)            10,209.7         sesgo     +4,612   R² 0.062
+  Random Forest (a)    10,006.9 ± 34    sesgo     +4,361   R² 0.170
+  Random Forest (b)    10,024.5 ± 29    sesgo     +5,392   R² 0.140
+
+P1 — MAE(candidato) − MAE(referencia (a)), IC 95 % bootstrap por PAD (total):
+  Referencia (b)          -543 [   -2,396;    +1,280]
+  Ridge (a)               +574 [   -1,501;    +2,640]
+  Ridge (b)               -489 [   -2,369;    +1,473]
+  Random Forest (a)       -691 [   -2,232;      +854]  (0/5 semillas)
+  Random Forest (b)       -674 [   -2,442;    +1,156]  (0/5 semillas)
+
+P2 — forma (b) frente a (a):
+  todos           Referencia      (a)    10,698  (b)    10,155  [  -2,396;   +1,280]
+  todos           Ridge           (a)    11,272  (b)    10,210  [  -1,746;     -407]  *
+  todos           Random Forest   (a)    10,007  (b)    10,025  [    -513;     +567]
+  rama > 3143 m   Referencia      (a)    15,916  (b)     9,501  [ -13,174;     +873]
+  rama > 3143 m   Ridge           (a)    14,849  (b)    10,619  [  -7,598;     -781]  *
+  rama > 3143 m   Random Forest   (a)    10,450  (b)    11,465  [  -1,448;   +3,041]
+
+Comparación con la validación de la etapa 8 (MAE, m³):
+  Referencia (a)     etapa 8  10,698.30 · ensayo  10,698.30 · dif    +0.00  coincide
+  Referencia (b)     etapa 8  10,155.45 · ensayo  10,155.45 · dif    -0.00  coincide
+  Ridge (a)          etapa 8  11,272.06 · ensayo  11,272.06 · dif    +0.00  coincide
+  Ridge (b)          etapa 8  10,209.70 · ensayo  10,209.71 · dif    +0.00  coincide
+  Random Forest (a)  etapa 8   9,994.01 · ensayo  10,006.94 · dif   +12.92  dentro de la tolerancia
+  Random Forest (b)  etapa 8  10,026.02 · ensayo  10,024.52 · dif    -1.50  dentro de la tolerancia
+
+[AVISO] Versiones distintas de las de la etapa 8: {'scikit-learn': {'ahora': '1.9.1', 'etapa8': '1.6.1'}}
+
+[OK] Ensayo aprobado · resultados en /home/claude/work/vm/resultados/prueba_ensayo

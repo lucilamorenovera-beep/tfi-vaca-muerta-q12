@@ -1,0 +1,115 @@
+{
+  "fecha": "2026-11-19T12:31:30",
+  "definitiva": true,
+  "modelo_elegido": "referencia_por_area (a)",
+  "modelo": "referencia_por_area",
+  "forma_objetivo": "a",
+  "objetivo": "log(Q12)",
+  "hiperparametros": {},
+  "semillas": null,
+  "ganador_por_mae": "tabicl (a)",
+  "con_los_ocho_originales": {
+    "ganador_por_mae": "random_forest (a)",
+    "elegido": "referencia_por_area (a)"
+  },
+  "mae_validacion_2023_m3": 10698.298922413791,
+  "entradas": {
+    "numericas": [
+      "x_lon",
+      "y_lat",
+      "rama_m",
+      "etapas",
+      "arena_t",
+      "agua_m3",
+      "presion_psi",
+      "etapas_por_1000m",
+      "arena_t_m",
+      "agua_m3_m",
+      "anio_primera_produccion"
+    ],
+    "categoricas": [
+      "area",
+      "operadora",
+      "tipo_terminacion"
+    ]
+  },
+  "pipeline": {
+    "otras_menos_de_pozos": 10,
+    "imputacion": "mediana",
+    "standard_scaler": false,
+    "onehot": "handle_unknown=ignore",
+    "excluir_del_ajuste": "arranque_irregular",
+    "respaldo_referencia_menos_de_pozos": 5
+  },
+  "candidatos_para_informar_en_prueba": {
+    "referencia_por_area (a)": {},
+    "referencia_por_area (b)": {},
+    "ridge (a)": {
+      "alpha": 100.0
+    },
+    "ridge (b)": {
+      "alpha": 100.0
+    },
+    "random_forest (a)": {
+      "max_features": 0.33,
+      "min_samples_leaf": 1
+    },
+    "random_forest (b)": {
+      "max_features": 0.33,
+      "min_samples_leaf": 5
+    },
+    "lightgbm (a)": {
+      "num_leaves": 7,
+      "n_estimators": 300
+    },
+    "lightgbm (b)": {
+      "num_leaves": 7,
+      "n_estimators": 300
+    },
+    "tabpfn (a)": {
+      "pesos": "v2",
+      "hiperparametros": "por defecto"
+    },
+    "tabpfn (b)": {
+      "pesos": "v2",
+      "hiperparametros": "por defecto"
+    },
+    "tabicl (a)": {
+      "hiperparametros": "por defecto"
+    },
+    "tabicl (b)": {
+      "hiperparametros": "por defecto"
+    }
+  },
+  "prueba_etapa_9": {
+    "entrenamiento": "2016-2023 (entrenamiento + validación)",
+    "evaluacion": "2024-2025, una sola vez",
+    "modelo_principal": "referencia_por_area (a)",
+    "modelo_secundario": "tabpfn (a)",
+    "resultado_principal": "MAE(candidato) − MAE(referencia_por_area (a)) para cada candidato de candidatos_para_informar_en_prueba, bootstrap por PAD; el principal (referencia (a)) se informa con su MAE y el secundario (tabpfn (a)) se destaca. Ninguna diferencia cambia la elección.",
+    "metricas": [
+      "mae_m3",
+      "mediana_error_absoluto_m3",
+      "mediana_error_relativo",
+      "sesgo_medio_m3",
+      "r2"
+    ],
+    "subconjuntos": [
+      "2024",
+      "2025",
+      "rama > 3143 m",
+      "YPF",
+      "resto de operadoras",
+      "arranque_irregular",
+      "mes_faltante_imputado"
+    ],
+    "bootstrap": {
+      "replicas": 2000,
+      "semilla": 2026,
+      "pad": "enlace simple < 50 m"
+    },
+    "comando": "python src/09_prueba.py --config config/08_modelo_final.json",
+    "nota": "09_prueba.py se escribe en la etapa 9 y solo lee esta configuración: no elige nada."
+  },
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f"
+}

@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-11-19T14:31:13",
+  "datos": "solo pliegues internos 2021 (A) y 2022 (B); sin validación 2023 ni prueba 2024-2025",
+  "comparador": {
+    "configuracion": "(i) mejor candidato único",
+    "mae_cruzado_m3": 8765.48,
+    "regla_con_los_dos_pliegues": "tabpfn (a) para todos los pozos"
+  },
+  "configuraciones_probadas": {
+    "router_02 (rama)": [
+      "(a) referencia global (a)",
+      "(b) enrutador por rama",
+      "(c) cascada",
+      "(d1) ensamble 3 mejores, pesos iguales",
+      "(d2) ensamble 3 mejores, inverso del MAE"
+    ],
+    "router_03 (este script)": [
+      "(e) enrutador por operadora (YPF / resto)",
+      "(f) enrutador por tipo de terminación (exploración)"
+    ],
+    "total_configuraciones_de_router": 7,
+    "comparador_informativo_no_cuenta": "(i) mejor candidato único"
+  },
+  "resultado_principal": {
+    "(e) enrutador por operadora (YPF / resto)": {
+      "diferencia_mae_m3": 253.83,
+      "ic95_inf_m3": -199.31,
+      "ic95_sup_m3": 674.72,
+      "significativa": false,
+      "supera": false,
+      "proporcion_replicas_a_mejor": 0.13
+    },
+    "(f) enrutador por tipo de terminación (exploración)": {
+      "diferencia_mae_m3": -107.25,
+      "ic95_inf_m3": -245.41,
+      "ic95_sup_m3": 19.85,
+      "significativa": false,
+      "supera": false,
+      "proporcion_replicas_a_mejor": 0.95
+    }
+  },
+  "mae_cruzado_m3": {
+    "(i) mejor candidato único": 8765.48,
+    "(e) enrutador por operadora (YPF / resto)": 9019.3,
+    "(f) enrutador por tipo de terminación (exploración)": 8658.22
+  },
+  "reglas": {
+    "(i) mejor candidato único": {
+      "AB": "tabpfn (a) para todos los pozos",
+      "A": "tabpfn (a) para todos los pozos",
+      "B": "tabpfn (b) para todos los pozos"
+    },
+    "(e) enrutador por operadora (YPF / resto)": {
+      "AB": "YPF -> random_forest (a); resto -> tabpfn (a); otros grupos (chicos o no vistos) -> tabpfn (a)",
+      "A": "YPF -> ridge (a); resto -> tabpfn (a); otros grupos (chicos o no vistos) -> tabpfn (a)",
+      "B": "tabpfn (b) para todos los pozos"
+    },
+    "(f) enrutador por tipo de terminación (exploración)": {
+      "AB": "Camisas y punzados -> tabicl (b); Punzado -> tabicl (b); Tapón disparo -> tabpfn (a); otros grupos (chicos o no vistos) -> tabpfn (a)",
+      "A": "Punzado -> tabicl (b); Tapón disparo -> tabpfn (a); otros grupos (chicos o no vistos) -> tabpfn (a)",
+      "B": "Punzado -> tabpfn (a); Tapón disparo -> tabpfn (b); otros grupos (chicos o no vistos) -> tabpfn (b)"
+    }
+  },
+  "algun_router_supera_al_mejor_unico": false,
+  "decision": "no hay router útil; se congela el mejor candidato único: tabpfn (a) para todos los pozos",
+  "modelo_congelado": "tabpfn (a)"
+}

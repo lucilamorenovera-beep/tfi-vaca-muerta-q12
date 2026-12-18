@@ -1,0 +1,13 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla,subconjunto,n_pozos,mae_a_m3,mae_b_m3
+referencia_por_area (b),referencia_por_area (a),-542.85,-2395.65,1279.71,False,0.7,63,2000,2026,todos,232,10698.3,10155.45
+referencia_por_area (b),referencia_por_area (a),-6415.63,-13173.57,873.16,False,0.95,14,2000,2026,rama > 3143 m,36,15916.44,9500.82
+ridge (b),ridge (a),-1062.36,-1746.36,-406.55,True,1.0,63,2000,2026,todos,232,11272.06,10209.71
+ridge (b),ridge (a),-4230.8,-7598.1,-780.85,True,0.99,14,2000,2026,rama > 3143 m,36,14849.48,10618.68
+random_forest (b),random_forest (a),32.01,-510.45,590.64,False,0.46,63,2000,2026,todos,232,9994.01,10026.02
+random_forest (b),random_forest (a),1021.6,-1511.37,3147.84,False,0.19,14,2000,2026,rama > 3143 m,36,10446.03,11467.63
+lightgbm (b),lightgbm (a),81.84,-401.42,534.83,False,0.35,63,2000,2026,todos,232,10205.19,10287.03
+lightgbm (b),lightgbm (a),-8.84,-2209.71,1722.05,False,0.47,14,2000,2026,rama > 3143 m,36,11747.63,11738.79
+tabpfn (b),tabpfn (a),154.0,-210.39,542.95,False,0.2,63,2000,2026,todos,232,9476.55,9630.55
+tabpfn (b),tabpfn (a),-31.93,-1143.0,841.87,False,0.52,14,2000,2026,rama > 3143 m,36,10443.25,10411.32
+tabicl (b),tabicl (a),77.65,-333.11,497.24,False,0.37,63,2000,2026,todos,232,9447.03,9524.68
+tabicl (b),tabicl (a),-332.63,-1646.86,939.95,False,0.68,14,2000,2026,rama > 3143 m,36,10814.53,10481.91

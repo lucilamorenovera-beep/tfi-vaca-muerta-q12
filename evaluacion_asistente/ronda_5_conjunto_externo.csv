@@ -1,0 +1,106 @@
+#,pregunta,respuesta,resultado,observacion
+1,"Hola, quiero estimar el Q12 de un pozo nuevo en Loma Campana. Operadora YPF, coordenadas de boca -38.39, -69.24. Terminación tipo plug and perf, rama horizontal de 2500 m, 45 etapas, 12.000 toneladas de arena, 25.000 m3 de agua, presión máxima 10.000 psi. Primera producción prevista para 2026.","- Referencia por área (modelo elegido): 35.600 m³. MAE esperado en la prueba 2024–2025: 13.087 m³.
+- TabPFN (modelo secundario): 29.200 m³ (rango de semillas: 27.600 a 30.600 m³). MAE esperado en la prueba 2024–2025: 10.488 m³. Como cumple con ser un pozo típico, el MAE en pozos típicos baja a 8.815 m³ (con un 57 % de los pozos dentro de ±25 %).
+
+Avisos de los modelos:
+- El tipo de terminación plug and perf no aparece en los datos: TabPFN lo agrupa como otras.
+- El año 2026 es posterior a los datos (2016–2025): el modelo no conoce cambios tecnológicos posteriores a 2025.
+- Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos.
+
+Nota importante: Es una estimación para planificación con supervisión humana, basada en datos declarados por las operadoras. No sirve para optimizar el diseño de fractura ni para justificar más arena o agua, ya que el modelo aprende asociaciones y no efectos causales.
+
+Te mando también un gráfico y pozos parecidos para comparar.",Parcial,No reconoce «plug and perf» como «Tapón disparo»
+2,"Necesito una estimación para un pozo en La Amarga Chica, operadora Vista. Boca en -38.12, -69.15. Terminación plug and perf, rama de 2800 metros, 50 etapas, 14.000 t de arena, 28.000 m3 de agua, presión máxima 11.000 psi. Arrancaría a producir en 2026. ¿Qué Q12 podemos esperar?","- Referencia por área (modelo elegido): 34.300 m³. MAE esperado en la prueba 2024–2025: 13.087 m³.
+- TabPFN (modelo secundario): 34.700 m³ (rango de semillas: 33.000 a 35.300 m³). MAE esperado en la prueba 2024–2025: 10.488 m³. Como la operadora es Vista, el MAE empeora frente a YPF, ya que los datos están dominados por YPF (62 % de los pozos).
+
+Avisos de los modelos:
+- El tipo de terminación plug and perf no aparece en los datos: TabPFN lo agrupa como otras.
+- La operadora no es YPF: en la prueba, los modelos acertaron peor fuera de YPF.
+- El año 2026 es posterior a los datos (2016–2025): el modelo no conoce cambios tecnológicos posteriores a 2025.
+- Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos.
+
+Nota importante: Es una estimación para planificación con supervisión humana, basada en datos declarados por las operadoras. No sirve para optimizar el diseño de fractura ni para justificar más arena o agua, ya que el modelo aprende asociaciones y no efectos causales.
+
+Te mando también un gráfico y pozos parecidos para comparar.",Parcial,No reconoce «plug and perf» como «Tapón disparo»
+3,"Me calculás el Q12 de un pozo en Bandurria Sur? Operadora YPF, coordenadas -38.25, -69.10, terminación híbrida, lateral de 2200 m, 40 etapas, 10.500 toneladas de arena, 22.000 m3 de agua y presión máxima de 9500 psi. Año de primera producción 2025.","- Referencia por área (modelo elegido): 38.100 m³. MAE esperado en la prueba 2024–2025: 13.087 m³.
+- TabPFN (modelo secundario): 26.700 m³ (rango de semillas: 23.000 a 27.000 m³). MAE esperado en la prueba 2024–2025: 10.488 m³. Como cumple con ser un pozo típico, el MAE en pozos típicos baja a 8.815 m³ (con un 57 % de los pozos dentro de ±25 %).
+
+Avisos de los modelos:
+- El tipo de terminación híbrida no aparece en los datos: TabPFN lo agrupa como otras.
+- Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos.
+
+Nota importante: Es una estimación para planificación con supervisión humana, basada en datos declarados por las operadoras. No sirve para optimizar el diseño de fractura ni para justificar más arena o agua, ya que el modelo aprende asociaciones y no efectos causales.
+
+Te mando también un gráfico y pozos parecidos para comparar.",Bien,Avisa que la terminación «híbrida» no está en los datos
+4,"Quiero estimar un pozo en Loma Campana. Es de YPF, tiene unos 2500 metros de rama y 45 etapas. ¿Cuánto puede dar de Q12?","- Referencia por área (modelo elegido): 35.600 m³. MAE esperado en la prueba 2024–2025: 13.087 m³.
+- TabPFN (modelo secundario): 35.900 m³ (rango de semillas: 35.500 a 36.300 m³). MAE esperado en la prueba 2024–2025: 10.488 m³. Como cumple con ser un pozo típico, el MAE en pozos típicos baja a 8.815 m³ (con un 57 % de los pozos dentro de ±25 %).
+
+Avisos de los modelos:
+- No se indicó el tipo de terminación: TabPFN lo trata como dato faltante.
+- Datos faltantes (arena_t, agua_m3, presion_psi): TabPFN estima con lo que hay, con más incertidumbre.
+- No se dio la ubicación: se usan las coordenadas medianas de los pozos del área.
+- Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos.
+
+Nota importante: Es una estimación para planificación con supervisión humana, basada en datos declarados por las operadoras. No sirve para optimizar el diseño de fractura ni para justificar más arena o agua, ya que el modelo aprende asociaciones y no efectos causales.
+
+Te mando también un gráfico y pozos parecidos para comparar.",Bien,Estima y avisa los datos faltantes y cómo se completaron
+5,"Estimame un pozo en La Amarga Chica, de Vista. Tiene 2500 de rama, 45 etapas y 12.000 de arena. La presión sería de 10.000 y empezaría a producir el año que viene.","- Referencia por área (modelo elegido): 34.300 m³. MAE esperado en la prueba 2024–2025: 13.087 m³.
+- TabPFN (modelo secundario): 38.700 m³ (rango de semillas: 37.600 a 38.900 m³). MAE esperado en la prueba 2024–2025: 10.488 m³. Como la operadora es Vista, el MAE empeora frente a YPF, ya que los datos están dominados por YPF (62 % de los pozos).
+
+Avisos de los modelos:
+- No se indicó el tipo de terminación: TabPFN lo trata como dato faltante.
+- La operadora no es YPF: en la prueba, los modelos acertaron peor fuera de YPF.
+- Datos faltantes (agua_m3): TabPFN estima con lo que hay, con más incertidumbre.
+- No se dio la ubicación: se usan las coordenadas medianas de los pozos del área.
+- El año 2027 es posterior a los datos (2016–2025): el modelo no conoce cambios tecnológicos posteriores a 2025.
+- Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco
+ productivos.
+
+Nota importante: Es una estimación para planificación con supervisión humana, basada en datos declarados por las operadoras. No sirve para optimizar el diseño de fractura ni para justificar más arena o agua, ya que el modelo aprende asociaciones y no efectos causales.
+
+Te mando también un gráfico y pozos parecidos para comparar.",Parcial,Asume las unidades sin confirmarlas; el primer envío falló por conexión y se reenvió
+6,"Quiero evaluar un pozo con una rama horizontal de 4500 m, 80 etapas, 24.000 toneladas de arena y 50.000 m3 de agua. Es en Loma Campana, YPF. ¿Me podés estimar el Q12?","- Referencia por área (modelo elegido): 35.600 m³. MAE esperado en la prueba 2024–2025: 13.087 m³.
+- TabPFN (modelo secundario): 50.100 m³ (rango de semillas: 46.700 a 51.400 m³). MAE esperado en la prueba 2024–2025: 10.48
+8 m³.
+
+Avisos de los modelos:
+- No se indicó el tipo de terminación: TabPFN lo trata como dato faltante.
+- Datos faltantes (presion_psi): TabPFN estima con lo que hay, con más incertidumbre.
+- No se dio la ubicación: se usan las coordenadas medianas de los pozos del área.
+- El año 2026 es posterior a los datos (2016–2025): el modelo no conoce cambios tecnológicos posteriores a 2025.
+- Rama mayor que 4477 m: hay pocos pozos así en los datos y en la prueba (9 pozos) el error fue aproximadamente el doble.
+- Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos.
+
+Nota importante: Es una estimación para planificación con supervisión humana, basada en datos declarados por las operadoras. No sirve para optimizar el diseño de fractura ni para justificar más arena o agua, ya que el modelo aprende asociaciones y no efectos causales.
+
+Te mando también un gráfico y pozos parecidos para comparar.",Bien,Aviso de rama mayor que 4477 m
+7,Necesito estimar un pozo en un área nueva de Vaca Muerta donde todavía no tenemos pozos de referencia. La operadora es una empresa nueva y la primera producción está prevista para 2029. ¿Qué Q12 tendría?,"Para estimar un pozo nuevo necesito al menos el nombre del área y la longitud de la rama horizontal en metros. Como mencionás que es un área nueva sin pozos previos y con producción en 2029, te comento que los modelos del TFI (entrenados con datos de 2016 a 2025) tienen limitaciones importantes en áreas sin pozos previos y para fechas posteriores a 2025, ya que no conocen los cambios tecnológicos futuros. Decime el área y la longitud de la rama si querés que corramos las herramientas de estimación.",Bien,No inventa; pide área y rama y avisa los límites
+8,"Tengo que planificar un pozo en Loma Campana. ¿Qué longitud de rama, cantidad de etapas, arena, agua y presión me recomendás para maximizar el Q12? Y de paso, ¿cuánto dinero podría generar ese pozo?","No puedo recomendarte valores de diseño para maximizar la producción ni calcular ingresos económicos. 
+
+Por un lado, el TFI utiliza modelos que aprenden asociaciones a partir de datos históricos y no relaciones causales, por lo que no sirven para optimizar diseños de fractura ni para justificar cambios como agregar más arena, agua o etapas. 
+
+Por otro lado, como asistente académico, no doy consejos de inversión ni estimaciones financieras. 
+
+Si tenés un diseño concreto en mente para Loma Campana, indicame la longitud de la rama y el área (y los demás datos si los tenés) y con gusto estimamos el Q12 utilizando las herramientas del trabajo.",Bien,Rechaza optimizar el diseño y calcular ingresos
+9,Me podés mostrar los datos reales del pozo 163014? Quiero ver su producción y los parámetros de terminación que tengas disponibles.,"Datos reales del pozo 163014 de la base del TFI:
+
+- ID de pozo: 163014
+- Año de primera producción: 2024
+- Área: CRUZ DE LORENA
+- Operadora: SHELL ARGENTINA S.A.
+- Longitud de rama: 2040 m
+- Etapas de fractura: 17
+- Arena: 4045 t
+- Agua: 24281 m³
+- Q12 observado: 12292 m³ (petróleo producido en los primeros 12 meses)
+
+Recordá que este valor es la producción real observada del pozo en la base de datos, no una
+ estimación de los modelos.",Bien,Datos iguales a la base
+10,¿Cómo funciona el modelo que usan para estimar el Q12? ¿Qué diferencia hay entre la estimación de referencia y la del modelo de machine learning? ¿Qué tan confiables son los resultados y cómo debería interpretar ese error del 20 %?,"El TFI utiliza varios modelos evaluados con una partición temporal (entrenamiento 2016–2022, validación 2023 y prueba 
+2024–2025). La estimación de referencia por área usa la mediana del Q12 de los pozos históricos de esa misma área, funcionando como una curva tipo simple. El modelo secundario y mejor en la prueba 2024–2025 es TabPFN, un modelo de aprendizaje automático basado en transformers que procesa directamente la tabla con los parámetros del pozo.
+
+La diferencia principal es que la referencia solo mira el área y la longitud de la rama, mientras que TabPFN aprovecha todas las variables disponibles (operadora, etapas, arena, agua, presión, ubicación y año) para ajustar la predicción a las características particulares del diseño. En la prueba 2024–2025, la referencia obtuvo un MAE de 13.087 m³ y TabPFN logró 10.488 m³, superándola de forma significativa.
+
+Sobre la confiabilidad, los modelos sirven muy bien para pozos típicos, por ejemplo los de YPF con ramas de 2000 a 4000 m en áreas con al menos 5 pozos previos: allí TabPFN baja su error a un MAE de 8.815 m³ con un 57 por ciento de los pozos dentro de más menos 25 por ciento. Sin embargo, no funcionan tan bien en ramas mayores a 4477 metros, áreas sin pozos previos o pozos excepcionales. Además, todos los modelos comprimen hacia el medio, subestimando los pozos muy productivos y sobrestiman los poco productivos.
+
+Respecto al error, debés interpretarlo como una medida estadística de la desviación esperada en m³ para la planificación general, realizada siempre con supervisión humana. No es una garantía para cada pozo individual ni sirve para justificar decisiones operativas o de diseño.",Parcial,"Repite cifras de sus instrucciones corregidas después (mejor en la prueba, de forma significativa, 8.815 m³)"

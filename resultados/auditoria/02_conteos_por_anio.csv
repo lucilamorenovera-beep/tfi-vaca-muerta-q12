@@ -1,0 +1,11 @@
+anio0,pozos,operadoras,areas,ypf,rama_mediana,etapas_mediana,arena_mediana,particion
+2016,64,3,6,95.3,1411.0,18.0,4259.8,entrenamiento
+2017,59,6,11,67.8,1476.3,19.0,3901.0,entrenamiento
+2018,82,6,12,72.0,2000.0,25.5,5914.1,entrenamiento
+2019,108,8,21,60.2,2217.6,32.0,7701.0,entrenamiento
+2020,71,6,13,50.7,2207.0,34.0,7796.5,entrenamiento
+2021,171,6,12,62.6,2536.0,37.0,8248.9,entrenamiento
+2022,200,7,19,61.0,2581.0,40.0,9307.5,entrenamiento
+2023,232,11,23,56.0,2700.2,44.0,10226.1,validacion
+2024,292,11,23,59.2,2880.0,46.0,10865.9,prueba
+2025,327,9,23,61.5,3051.0,50.0,11761.0,prueba

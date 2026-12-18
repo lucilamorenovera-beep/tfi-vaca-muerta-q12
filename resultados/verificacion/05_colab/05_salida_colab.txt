@@ -1,0 +1,30 @@
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento: 755 pozos · Validación: 232 pozos
+[OK] Áreas en entrenamiento: 32
+[OK] Mediana general de entrenamiento (respaldo): 32612.05 m3
+[OK] Áreas con menos de 5 pozos de entrenamiento (van a respaldo): ['AGUADA CÁNEPA', 'AL NORTE DE LA DORSAL', 'BAJADA DEL PALO ESTE', 'BANDURRIA NORTE', 'CHIHUIDO DE LA SIERRA NEGRA', 'LA ANGOSTURA SUR I', 'LA ANGOSTURA SUR II', 'LA ESCALONADA', 'LAS MANADAS', 'LOMA LA LATA - SIERRA BARROSA', 'LOS TOLDOS II ESTE', 'NARAMBUENA', 'PUESTO PARADA', 'RINCON DE ARANDA', 'SAN ROQUE']
+[OK] Pozos de validación resueltos por respaldo (área chica o nueva): 17 de 232
+[OK] Áreas de validación que no existen en entrenamiento: ['AGUA DEL CAJON', 'AGUILA MORA', 'LOMA AMARILLA SUR', 'LOMA JARILLOSA ESTE']
+
+--- Métricas en validación 2023 ---
+  modelo: referencia_por_area
+  particion_evaluada: validacion_2023
+  n_pozos: 232
+  n_pozos_respaldo: 17
+  mae_m3: 10698.3
+  mediana_error_absoluto_m3: 8978.12
+  mediana_error_relativo: 0.247
+  sesgo_medio_m3: -3025.41
+  r2: -0.0333
+
+[OK] Guardado en /content/vm/resultados/validacion
+
+--- Verificación manual ---
+Pozo idpozo=163524 (XOM.Nq.BdC-47(h)), área = BAJO DEL CHOIQUE - LA INVERNADA
+Pozos de entrenamiento en esa área: 12
+  -> Q12 (m3) de esos pozos, ordenados: [6593.53, 24976.53, 52787.72, 62110.52, 63324.84, 64613.1, 66624.04, 69369.22, 72670.56, 90247.9, 94675.52, 125136.15]
+  -> mediana = 65618.57 m3
+Predicción registrada en la tabla: 65618.57 m3
+Observado: 73709.83 m3
+Error: -8091.26 m3 (11.0 % relativo)
+[OK] Gráfico guardado: /content/vm/resultados/validacion/05_predicho_vs_observado.png

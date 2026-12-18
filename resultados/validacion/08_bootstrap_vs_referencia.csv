@@ -1,0 +1,12 @@
+modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla,semillas_significativas
+referencia_por_area (b),referencia_por_area (a),-542.85,-2395.65,1279.71,False,0.7,63,2000,2026,
+ridge (a),referencia_por_area (a),573.77,-1501.31,2640.07,False,0.3,63,2000,2026,
+ridge (b),referencia_por_area (a),-488.59,-2369.39,1473.07,False,0.7,63,2000,2026,
+random_forest (a),referencia_por_area (a),-704.29,-2234.83,831.71,False,0.81,63,2000,2026,0.0
+random_forest (b),referencia_por_area (a),-672.28,-2442.83,1158.53,False,0.77,63,2000,2026,0.0
+lightgbm (a),referencia_por_area (a),-493.11,-2268.2,1262.18,False,0.72,63,2000,2026,0.0
+lightgbm (b),referencia_por_area (a),-411.26,-2166.58,1416.17,False,0.68,63,2000,2026,0.0
+tabpfn (a),referencia_por_area (a),-1221.75,-2949.09,411.13,False,0.93,63,2000,2026,0.0
+tabpfn (b),referencia_por_area (a),-1067.75,-2859.92,629.78,False,0.89,63,2000,2026,0.0
+tabicl (a),referencia_por_area (a),-1251.27,-2918.7,310.06,False,0.94,63,2000,2026,0.0
+tabicl (b),referencia_por_area (a),-1173.62,-2956.28,555.2,False,0.9,63,2000,2026,0.0

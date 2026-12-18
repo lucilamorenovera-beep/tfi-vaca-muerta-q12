@@ -1,0 +1,2 @@
+modelo,n_pozos_2025,semillas,mae_sin_reentrenar_m3,mae_reentrenado_m3,sesgo_sin_reentrenar_m3,sesgo_reentrenado_m3,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad
+tabpfn (a),327,5,11410.958383861502,10596.045827654778,-1086.5689992715884,-1513.4019119369943,-814.9125562067238,-1517.216648656239,-209.72660684445526,True,0.995,82

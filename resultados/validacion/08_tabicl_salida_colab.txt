@@ -1,0 +1,84 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[OK] tabicl 2.2.0 · dispositivo: Tesla T4
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+
+================ TabICL (a) ================
+Checkpoint 'tabicl-regressor-v2-20260212.ckpt' not cached.
+ Downloading from Hugging Face Hub (jingang/TabICL).
+
+  tabicl (a) config 0 {}: listo (15 s)
+
+--- Hiperparámetros, forma (a) (promedio de 2 pliegues × 5 semillas) ---
+    modelo  configuracion  mae_pliegue_A_m3  mae_pliegue_B_m3  mae_promedio_m3  desvio_entre_semillas_m3  elegido
+tabicl (a)              0            8062.4           10098.5           9080.4                      50.6     True
+[OK] Elegido: {}
+[OK] Ajuste final con 747 pozos (sin 8 con arranque irregular)
+
+--- Validación 2023, tabicl (a) (promedio de 5 semillas) ---
+n_pozos                       232.000
+mae_m3                       9447.026
+mediana_error_absoluto_m3    7670.727
+mediana_error_relativo          0.192
+sesgo_medio_m3               2691.014
+r2                              0.222
+mae_desvio_semillas_m3         68.254
+
+--- Bootstrap por PAD (MAE promedio de 5 semillas; a − b) ---
+  modelo_a                modelo_b  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad  replicas  semilla
+tabicl (a) referencia_por_area (a)            -1251.3      -2918.7        310.1          False                          0.9     63      2000     2026
+
+--- Subconjuntos ---
+        subconjunto                  modelo  n_pozos  mae_m3  mae_desvio_semillas_m3  sesgo_medio_m3  mediana_error_relativo
+              todos referencia_por_area (a)      232 10698.3                     0.0         -3025.4                     0.2
+              todos              tabicl (a)      232  9447.0                    68.3          2691.0                     0.2
+      rama > 3143 m referencia_por_area (a)       36 15916.4                     0.0        -14428.8                     0.3
+      rama > 3143 m              tabicl (a)       36 10814.5                   395.4          7205.9                     0.2
+                YPF referencia_por_area (a)      130  9768.5                     0.0         -4454.8                     0.2
+                YPF              tabicl (a)      130  8012.5                   125.5          3503.5                     0.2
+resto de operadoras referencia_por_area (a)      102 11883.3                     0.0         -1203.6                     0.3
+resto de operadoras              tabicl (a)      102 11275.4                    67.2          1655.4                     0.3
+
+[OK] Versiones: {'python': '3.13.16', 'plataforma': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'colab': True, 'tabicl': '2.2.0', 'torch': '2.14.1+cu130', 'dispositivo': 'Tesla T4'}
+[OK] Listo en 26 s. Resultados en /content/vm/resultados/validacion (prefijo «tabicl_a»)
+
+================ TabICL (b) ================
+  tabicl (b) config 0 {}: listo (9 s)
+
+--- Hiperparámetros, forma (b) (promedio de 2 pliegues × 5 semillas) ---
+    modelo  configuracion  mae_pliegue_A_m3  mae_pliegue_B_m3  mae_promedio_m3  desvio_entre_semillas_m3  elegido
+tabicl (b)              0            8007.8            9694.2           8851.0                      62.8     True
+[OK] Elegido: {}
+[OK] Ajuste final con 747 pozos (sin 8 con arranque irregular)
+
+--- Validación 2023, tabicl (b) (promedio de 5 semillas) ---
+n_pozos                       232.000
+mae_m3                       9524.677
+mediana_error_absoluto_m3    7286.075
+mediana_error_relativo          0.180
+sesgo_medio_m3               4422.868
+r2                              0.223
+mae_desvio_semillas_m3         38.157
+
+--- Bootstrap por PAD (MAE promedio de 5 semillas; a − b) ---
+  modelo_a                modelo_b  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad  replicas  semilla
+tabicl (b) referencia_por_area (a)            -1173.6      -2956.3        555.2          False                          0.9     63      2000     2026
+tabicl (b)              tabicl (a)               77.7       -333.1        497.2          False                          0.4     63      2000     2026
+
+--- Subconjuntos ---
+        subconjunto                  modelo  n_pozos  mae_m3  mae_desvio_semillas_m3  sesgo_medio_m3  mediana_error_relativo
+              todos referencia_por_area (a)      232 10698.3                     0.0         -3025.4                     0.2
+              todos              tabicl (b)      232  9524.7                    38.2          4422.9                     0.2
+              todos              tabicl (a)      232  9447.0                    68.3          2691.0                     0.2
+      rama > 3143 m referencia_por_area (a)       36 15916.4                     0.0        -14428.8                     0.3
+      rama > 3143 m              tabicl (b)       36 10481.9                    56.3          7659.5                     0.2
+      rama > 3143 m              tabicl (a)       36 10814.5                   395.4          7205.9                     0.2
+                YPF referencia_por_area (a)      130  9768.5                     0.0         -4454.8                     0.2
+                YPF              tabicl (b)      130  7885.4                    52.7          5080.9                     0.1
+                YPF              tabicl (a)      130  8012.5                   125.5          3503.5                     0.2
+resto de operadoras referencia_por_area (a)      102 11883.3                     0.0         -1203.6                     0.3
+resto de operadoras              tabicl (b)      102 11613.9                    62.3          3584.2                     0.2
+resto de operadoras              tabicl (a)      102 11275.4                    67.2          1655.4                     0.3
+
+[OK] Versiones: {'python': '3.13.16', 'plataforma': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'colab': True, 'tabicl': '2.2.0', 'torch': '2.14.1+cu130', 'dispositivo': 'Tesla T4'}
+[OK] Listo en 21 s. Resultados en /content/vm/resultados/validacion (prefijo «tabicl_b»)

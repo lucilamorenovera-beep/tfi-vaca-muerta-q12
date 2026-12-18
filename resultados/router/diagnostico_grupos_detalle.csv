@@ -1,0 +1,133 @@
+variable,grupo,n_pozos,n_pad,modelo,puesto,mae_m3,mae_desvio_semillas_m3,sesgo_medio_m3
+rama (principal),rama > 3143 m,36,14,referencia_por_area (b),1,9500.82,0.0,5954.75
+rama (principal),rama > 3143 m,36,14,tabpfn (b),2,10411.32,207.77,8049.35
+rama (principal),rama > 3143 m,36,14,tabpfn (a),3,10443.25,211.59,8403.41
+rama (principal),rama > 3143 m,36,14,random_forest (a),4,10446.03,184.36,3177.64
+rama (principal),rama > 3143 m,36,14,tabicl (b),5,10481.91,56.3,7659.52
+rama (principal),rama > 3143 m,36,14,ridge (b),6,10618.68,0.0,7271.68
+rama (principal),rama > 3143 m,36,14,tabicl (a),7,10814.53,395.44,7205.91
+rama (principal),rama > 3143 m,36,14,random_forest (b),8,11467.63,128.89,7509.7
+rama (principal),rama > 3143 m,36,14,lightgbm (b),9,11738.79,173.06,7585.39
+rama (principal),rama > 3143 m,36,14,lightgbm (a),10,11747.63,351.65,5349.09
+rama (principal),rama > 3143 m,36,14,ridge (a),11,14849.48,0.0,13955.85
+rama (principal),rama > 3143 m,36,14,referencia_por_area (a),12,15916.44,0.0,-14428.84
+rama (principal),rama <= 3143 m,196,61,tabicl (a),1,9195.85,36.98,1861.75
+rama (principal),rama <= 3143 m,196,61,tabpfn (a),2,9298.99,125.92,2902.52
+rama (principal),rama <= 3143 m,196,61,tabicl (b),3,9348.86,47.12,3828.38
+rama (principal),rama <= 3143 m,196,61,tabpfn (b),4,9487.15,94.32,3780.91
+rama (principal),rama <= 3143 m,196,61,referencia_por_area (a),5,9739.86,0.0,-930.9
+rama (principal),rama <= 3143 m,196,61,random_forest (b),6,9761.23,33.13,5007.21
+rama (principal),rama <= 3143 m,196,61,random_forest (a),7,9910.99,46.73,4552.84
+rama (principal),rama <= 3143 m,196,61,lightgbm (a),8,9921.88,67.24,5092.45
+rama (principal),rama <= 3143 m,196,61,lightgbm (b),9,10020.38,109.12,5403.33
+rama (principal),rama <= 3143 m,196,61,ridge (b),10,10134.59,0.0,4124.02
+rama (principal),rama <= 3143 m,196,61,referencia_por_area (b),11,10275.68,0.0,3492.04
+rama (principal),rama <= 3143 m,196,61,ridge (a),12,10614.99,0.0,5254.58
+operadora,YPF,130,30,tabicl (b),1,7885.41,52.71,5080.93
+operadora,YPF,130,30,tabicl (a),2,8012.45,125.54,3503.55
+operadora,YPF,130,30,tabpfn (b),3,8042.66,139.73,4745.78
+operadora,YPF,130,30,tabpfn (a),4,8162.87,176.33,4231.38
+operadora,YPF,130,30,random_forest (a),5,8319.26,15.96,5010.16
+operadora,YPF,130,30,ridge (b),6,8442.0,0.0,5090.41
+operadora,YPF,130,30,lightgbm (a),7,8459.25,98.71,5751.65
+operadora,YPF,130,30,referencia_por_area (b),8,8499.78,0.0,4480.33
+operadora,YPF,130,30,random_forest (b),9,8530.34,43.04,6151.78
+operadora,YPF,130,30,lightgbm (b),10,9129.86,109.89,6763.31
+operadora,YPF,130,30,referencia_por_area (a),11,9768.5,0.0,-4454.82
+operadora,YPF,130,30,ridge (a),12,9932.68,0.0,7097.44
+operadora,resto de operadoras,102,33,tabpfn (a),1,11150.85,100.85,3150.36
+operadora,resto de operadoras,102,33,tabicl (a),2,11275.4,67.2,1655.43
+operadora,resto de operadoras,102,33,tabicl (b),3,11613.94,62.34,3584.17
+operadora,resto de operadoras,102,33,tabpfn (b),4,11654.34,85.82,4057.68
+operadora,resto de operadoras,102,33,lightgbm (b),5,11761.86,69.86,4440.15
+operadora,resto de operadoras,102,33,referencia_por_area (a),6,11883.34,0.0,-1203.62
+operadora,resto de operadoras,102,33,random_forest (b),7,11932.27,16.92,4431.68
+operadora,resto de operadoras,102,33,random_forest (a),8,12128.5,61.81,3484.61
+operadora,resto de operadoras,102,33,referencia_por_area (b),9,12265.61,0.0,3101.65
+operadora,resto de operadoras,102,33,lightgbm (a),10,12430.41,147.63,4342.87
+operadora,resto de operadoras,102,33,ridge (b),11,12462.66,0.0,4003.28
+operadora,resto de operadoras,102,33,ridge (a),12,12979.12,0.0,5976.88
+tipo de terminación,Camisas y punzados,10,4,random_forest (b),1,7443.71,96.29,6823.78
+tipo de terminación,Camisas y punzados,10,4,tabpfn (a),2,8360.07,233.75,7460.12
+tipo de terminación,Camisas y punzados,10,4,tabpfn (b),3,8449.94,213.95,6462.77
+tipo de terminación,Camisas y punzados,10,4,lightgbm (b),4,8937.68,325.87,8798.21
+tipo de terminación,Camisas y punzados,10,4,tabicl (a),5,9350.53,202.2,5896.4
+tipo de terminación,Camisas y punzados,10,4,random_forest (a),6,9450.34,403.42,9450.34
+tipo de terminación,Camisas y punzados,10,4,tabicl (b),7,9821.35,150.85,5553.21
+tipo de terminación,Camisas y punzados,10,4,ridge (b),8,10165.04,0.0,10165.04
+tipo de terminación,Camisas y punzados,10,4,lightgbm (a),9,10587.72,371.43,10587.72
+tipo de terminación,Camisas y punzados,10,4,referencia_por_area (a),10,10622.33,0.0,723.36
+tipo de terminación,Camisas y punzados,10,4,referencia_por_area (b),11,10894.59,0.0,3498.99
+tipo de terminación,Camisas y punzados,10,4,ridge (a),12,12091.94,0.0,12091.94
+tipo de terminación,Punzado,40,14,tabpfn (a),1,8266.85,161.91,4044.33
+tipo de terminación,Punzado,40,14,tabicl (a),2,8464.89,208.44,3446.02
+tipo de terminación,Punzado,40,14,tabpfn (b),3,9065.68,131.81,4557.26
+tipo de terminación,Punzado,40,14,tabicl (b),4,9360.2,86.18,5597.61
+tipo de terminación,Punzado,40,14,ridge (a),5,9965.45,0.0,4728.82
+tipo de terminación,Punzado,40,14,referencia_por_area (b),6,10100.42,0.0,3555.59
+tipo de terminación,Punzado,40,14,ridge (b),7,10109.41,0.0,2332.63
+tipo de terminación,Punzado,40,14,referencia_por_area (a),8,10264.52,0.0,-1787.05
+tipo de terminación,Punzado,40,14,random_forest (b),9,10413.17,70.25,4880.04
+tipo de terminación,Punzado,40,14,lightgbm (b),10,10606.03,157.71,5070.71
+tipo de terminación,Punzado,40,14,random_forest (a),11,11071.38,91.47,3200.74
+tipo de terminación,Punzado,40,14,lightgbm (a),12,11911.5,339.57,4740.09
+tipo de terminación,Tapón disparo,182,47,tabicl (b),1,9544.53,46.51,4102.58
+tipo de terminación,Tapón disparo,182,47,tabicl (a),2,9668.18,95.63,2348.96
+tipo de terminación,Tapón disparo,182,47,random_forest (a),3,9787.1,27.45,4308.89
+tipo de terminación,Tapón disparo,182,47,tabpfn (a),4,9803.76,146.52,3489.24
+tipo de terminación,Tapón disparo,182,47,lightgbm (a),5,9809.16,71.99,4918.72
+tipo de terminación,Tapón disparo,182,47,tabpfn (b),6,9819.57,143.06,4307.24
+tipo de terminación,Tapón disparo,182,47,random_forest (b),7,10082.82,41.23,5430.35
+tipo de terminación,Tapón disparo,182,47,referencia_por_area (b),8,10126.93,0.0,3964.82
+tipo de terminación,Tapón disparo,182,47,ridge (b),9,10234.2,0.0,4808.42
+tipo de terminación,Tapón disparo,182,47,lightgbm (b),10,10291.07,103.33,5721.51
+tipo de terminación,Tapón disparo,182,47,referencia_por_area (a),11,10797.81,0.0,-3503.56
+tipo de terminación,Tapón disparo,182,47,ridge (a),12,11514.18,0.0,6715.59
+mes imputado,con mes imputado,14,4,referencia_por_area (a),1,6184.77,0.0,3238.15
+mes imputado,con mes imputado,14,4,tabpfn (a),2,7369.27,226.83,5857.72
+mes imputado,con mes imputado,14,4,tabicl (a),3,7381.62,518.81,6481.88
+mes imputado,con mes imputado,14,4,referencia_por_area (b),4,7970.68,0.0,3141.39
+mes imputado,con mes imputado,14,4,tabpfn (b),5,8212.37,318.45,4847.23
+mes imputado,con mes imputado,14,4,random_forest (a),6,8771.0,239.39,6541.68
+mes imputado,con mes imputado,14,4,ridge (b),7,8817.84,0.0,4492.5
+mes imputado,con mes imputado,14,4,tabicl (b),8,9561.71,300.67,7858.6
+mes imputado,con mes imputado,14,4,lightgbm (b),9,9614.65,315.77,7657.93
+mes imputado,con mes imputado,14,4,lightgbm (a),10,9687.67,638.56,7870.61
+mes imputado,con mes imputado,14,4,ridge (a),11,9873.31,0.0,7078.18
+mes imputado,con mes imputado,14,4,random_forest (b),12,10375.42,120.38,7827.54
+mes imputado,sin mes imputado,218,60,tabicl (b),1,9522.3,47.62,4202.22
+mes imputado,sin mes imputado,218,60,tabicl (a),2,9579.67,57.69,2447.56
+mes imputado,sin mes imputado,218,60,tabpfn (a),3,9611.88,135.48,3621.14
+mes imputado,sin mes imputado,218,60,tabpfn (b),4,9721.63,112.61,4417.31
+mes imputado,sin mes imputado,218,60,random_forest (b),5,10003.58,34.95,5239.34
+mes imputado,sin mes imputado,218,60,random_forest (a),6,10072.56,29.16,4198.02
+mes imputado,sin mes imputado,218,60,lightgbm (a),7,10238.43,86.47,4956.42
+mes imputado,sin mes imputado,218,60,referencia_por_area (b),8,10295.75,0.0,3921.24
+mes imputado,sin mes imputado,218,60,ridge (b),9,10299.09,0.0,4620.15
+mes imputado,sin mes imputado,218,60,lightgbm (b),10,10330.21,96.27,5618.88
+mes imputado,sin mes imputado,218,60,referencia_por_area (a),11,10988.16,0.0,-3427.66
+mes imputado,sin mes imputado,218,60,ridge (a),12,11361.89,0.0,6574.38
+arranque irregular,con arranque irregular,1,1,tabicl (a),1,16434.64,834.31,16434.64
+arranque irregular,con arranque irregular,1,1,tabpfn (a),2,16472.95,572.06,16472.95
+arranque irregular,con arranque irregular,1,1,tabpfn (b),3,19787.97,387.45,19787.97
+arranque irregular,con arranque irregular,1,1,tabicl (b),4,19990.41,337.08,19990.41
+arranque irregular,con arranque irregular,1,1,referencia_por_area (b),5,20605.17,0.0,20605.17
+arranque irregular,con arranque irregular,1,1,referencia_por_area (a),6,20811.74,0.0,20811.74
+arranque irregular,con arranque irregular,1,1,ridge (b),7,21056.17,0.0,21056.17
+arranque irregular,con arranque irregular,1,1,ridge (a),8,21458.69,0.0,21458.69
+arranque irregular,con arranque irregular,1,1,random_forest (a),9,24227.86,636.77,24227.86
+arranque irregular,con arranque irregular,1,1,random_forest (b),10,24563.67,345.21,24563.67
+arranque irregular,con arranque irregular,1,1,lightgbm (b),11,26435.38,1241.44,26435.38
+arranque irregular,con arranque irregular,1,1,lightgbm (a),12,30259.88,527.12,30259.88
+arranque irregular,sin arranque irregular,231,63,tabicl (a),1,9416.78,67.12,2631.52
+arranque irregular,sin arranque irregular,231,63,tabpfn (a),2,9446.26,134.26,3701.05
+arranque irregular,sin arranque irregular,231,63,tabicl (b),3,9479.37,38.2,4355.48
+arranque irregular,sin arranque irregular,231,63,tabpfn (b),4,9586.58,111.78,4376.83
+arranque irregular,sin arranque irregular,231,63,random_forest (a),5,9932.39,29.26,4253.35
+arranque irregular,sin arranque irregular,231,63,random_forest (b),6,9963.08,29.24,5312.55
+arranque irregular,sin arranque irregular,231,63,referencia_por_area (b),7,10110.21,0.0,3801.76
+arranque irregular,sin arranque irregular,231,63,lightgbm (a),8,10118.37,83.47,5023.5
+arranque irregular,sin arranque irregular,231,63,ridge (b),9,10162.75,0.0,4541.27
+arranque irregular,sin arranque irregular,231,63,lightgbm (b),10,10217.13,96.14,5652.34
+arranque irregular,sin arranque irregular,231,63,referencia_por_area (a),11,10654.52,0.0,-3128.6
+arranque irregular,sin arranque irregular,231,63,ridge (a),12,11227.97,0.0,6540.48

@@ -1,0 +1,19 @@
+subconjunto,modelo,n_pozos,mae_m3,mae_desvio_semillas_m3,sesgo_medio_m3,mediana_error_relativo
+todos,referencia_por_area (a),232,10698.2989,0.0,-3025.4122,0.247
+todos,tabicl (a),232,9447.0256,68.2537,2691.0142,0.1925
+rama > 3143 m,referencia_por_area (a),36,15916.4429,0.0,-14428.8449,0.3196
+rama > 3143 m,tabicl (a),36,10814.5343,395.4382,7205.9082,0.1784
+rama <= 3143 m,referencia_por_area (a),196,9739.8643,0.0,-930.9042,0.2238
+rama <= 3143 m,tabicl (a),196,9195.8506,36.9802,1861.7479,0.1953
+YPF,referencia_por_area (a),130,9768.5008,0.0,-4454.8158,0.2142
+YPF,tabicl (a),130,8012.4549,125.5396,3503.5481,0.1527
+resto de operadoras,referencia_por_area (a),102,11883.3358,0.0,-1203.6232,0.2863
+resto de operadoras,tabicl (a),102,11275.4001,67.1965,1655.4317,0.269
+sin arranque_irregular,referencia_por_area (a),231,10654.5178,0.0,-3128.6033,0.2456
+sin arranque_irregular,tabicl (a),231,9416.7762,67.1247,2631.5179,0.1908
+con arranque_irregular,referencia_por_area (a),1,20811.74,0.0,20811.74,1.7637
+con arranque_irregular,tabicl (a),1,16434.6426,834.3125,16434.6426,1.3927
+sin mes_faltante_imputado,referencia_por_area (a),218,10988.1587,0.0,-3427.6596,0.2487
+sin mes_faltante_imputado,tabicl (a),218,9579.6663,57.6922,2447.5638,0.1939
+con mes_faltante_imputado,referencia_por_area (a),14,6184.7679,0.0,3238.155,0.1668
+con mes_faltante_imputado,tabicl (a),14,7381.6218,518.8098,6481.8837,0.1672

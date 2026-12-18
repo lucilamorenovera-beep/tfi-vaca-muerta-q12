@@ -1,0 +1,63 @@
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+  random_forest (a) config 0 {'max_features': 0.33, 'min_samples_leaf': 1}: listo (17 s)
+  random_forest (a) config 1 {'max_features': 0.33, 'min_samples_leaf': 5}: listo (31 s)
+  random_forest (a) config 2 {'max_features': 0.33, 'min_samples_leaf': 10}: listo (44 s)
+  random_forest (a) config 3 {'max_features': 0.6, 'min_samples_leaf': 1}: listo (67 s)
+  random_forest (a) config 4 {'max_features': 0.6, 'min_samples_leaf': 5}: listo (83 s)
+  random_forest (a) config 5 {'max_features': 0.6, 'min_samples_leaf': 10}: listo (98 s)
+
+--- Hiperparámetros (promedio de 2 pliegues × 5 semillas) ---
+           modelo  configuracion  max_features  min_samples_leaf  mae_pliegue_A_m3  mae_pliegue_B_m3  mae_promedio_10_m3  desvio_entre_semillas_m3  elegido
+random_forest (a)              0           0.3                 1            8171.8            9924.8              9048.3                      28.8     True
+random_forest (a)              1           0.3                 5            8283.1            9977.9              9130.5                      33.0    False
+random_forest (a)              2           0.3                10            8481.3           10020.5              9250.9                      21.9    False
+random_forest (a)              3           0.6                 1            8326.4           10010.2              9168.3                      15.9    False
+random_forest (a)              4           0.6                 5            8373.0           10165.5              9269.3                      28.9    False
+random_forest (a)              5           0.6                10            8511.4           10257.1              9384.2                      19.5    False
+[OK] Elegido: {'max_features': 0.33, 'min_samples_leaf': 1}
+[OK] Ajuste final con 747 pozos (sin 8 con arranque irregular)
+
+--- Validación 2023 ---
+                 modelo                       hiperparametros       semillas  n_pozos    mae_m3  mediana_error_absoluto_m3  mediana_error_relativo  sesgo_medio_m3     r2  mae_desvio_semillas_m3
+referencia_por_area (a)                                                    —      232 10698.299                   8978.120                   0.247       -3025.412 -0.033                   0.000
+              ridge (a)                             alpha=100              —      232 11272.064                   7884.952                   0.197        6604.780 -0.171                   0.000
+      random_forest (a) max_features=0.33, min_samples_leaf=1 0–4 (promedio)      232  9994.013                   8411.917                   0.219        4339.444  0.171                  27.137
+
+--- Bootstrap por PAD (MAE promedio de 5 semillas; a − b) ---
+         modelo_a                modelo_b  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad  replicas  semilla
+random_forest (a) referencia_por_area (a)             -704.3      -2234.8        831.7          False                          0.8     63      2000     2026
+random_forest (a)               ridge (a)            -1278.1      -2479.1        -99.6           True                          1.0     63      2000     2026
+
+--- Subconjuntos ---
+              subconjunto                  modelo  n_pozos  mae_m3  mae_desvio_semillas_m3  sesgo_medio_m3  mediana_error_relativo
+                    todos referencia_por_area (a)      232 10698.3                     0.0         -3025.4                     0.2
+                    todos               ridge (a)      232 11272.1                     0.0          6604.8                     0.2
+                    todos       random_forest (a)      232  9994.0                    27.1          4339.4                     0.2
+            rama > 3143 m referencia_por_area (a)       36 15916.4                     0.0        -14428.8                     0.3
+            rama > 3143 m               ridge (a)       36 14849.5                     0.0         13955.9                     0.3
+            rama > 3143 m       random_forest (a)       36 10446.0                   184.4          3177.6                     0.2
+           rama <= 3143 m referencia_por_area (a)      196  9739.9                     0.0          -930.9                     0.2
+           rama <= 3143 m               ridge (a)      196 10615.0                     0.0          5254.6                     0.2
+           rama <= 3143 m       random_forest (a)      196  9911.0                    46.7          4552.8                     0.2
+                      YPF referencia_por_area (a)      130  9768.5                     0.0         -4454.8                     0.2
+                      YPF               ridge (a)      130  9932.7                     0.0          7097.4                     0.2
+                      YPF       random_forest (a)      130  8319.3                    16.0          5010.2                     0.2
+      resto de operadoras referencia_por_area (a)      102 11883.3                     0.0         -1203.6                     0.3
+      resto de operadoras               ridge (a)      102 12979.1                     0.0          5976.9                     0.3
+      resto de operadoras       random_forest (a)      102 12128.5                    61.8          3484.6                     0.3
+   sin arranque_irregular referencia_por_area (a)      231 10654.5                     0.0         -3128.6                     0.2
+   sin arranque_irregular               ridge (a)      231 11228.0                     0.0          6540.5                     0.2
+   sin arranque_irregular       random_forest (a)      231  9932.4                    29.3          4253.3                     0.2
+   con arranque_irregular referencia_por_area (a)        1 20811.7                     0.0         20811.7                     1.8
+   con arranque_irregular               ridge (a)        1 21458.7                     0.0         21458.7                     1.8
+   con arranque_irregular       random_forest (a)        1 24227.9                   636.8         24227.9                     2.1
+sin mes_faltante_imputado referencia_por_area (a)      218 10988.2                     0.0         -3427.7                     0.2
+sin mes_faltante_imputado               ridge (a)      218 11361.9                     0.0          6574.4                     0.2
+sin mes_faltante_imputado       random_forest (a)      218 10072.6                    29.2          4198.0                     0.2
+con mes_faltante_imputado referencia_por_area (a)       14  6184.8                     0.0          3238.2                     0.2
+con mes_faltante_imputado               ridge (a)       14  9873.3                     0.0          7078.2                     0.3
+con mes_faltante_imputado       random_forest (a)       14  8771.0                   239.4          6541.7                     0.2
+
+[OK] Versiones: {'python': '3.13.18', 'plataforma': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'colab': True}
+[OK] Listo en 112 s. Resultados en /content/vm/resultados/validacion (prefijo «random_forest»)

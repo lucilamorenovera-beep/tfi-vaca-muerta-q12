@@ -1,0 +1,6 @@
+modelo,semilla,entrenamiento_mae_m3,entrenamiento_r2,validacion_mae_m3
+tabicl (b),0,4930.432,0.806,9494.762
+tabicl (b),1,4823.786,0.814,9490.409
+tabicl (b),2,4822.047,0.814,9542.96
+tabicl (b),3,4665.587,0.826,9513.227
+tabicl (b),4,4707.888,0.825,9582.029

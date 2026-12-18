@@ -1,0 +1,13 @@
+modelo,periodo,n_pozos,semillas,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2,mae_desvio_semillas_m3
+referencia_por_area (a),total,232,—,10698.2989,8978.12,0.247,-3025.4122,-0.0333,0.0
+referencia_por_area (b),total,232,—,10155.4456,7937.3132,0.1881,3874.1841,0.0877,0.0
+ridge (a),total,232,—,11272.064,7884.9518,0.1973,6604.78,-0.1707,0.0
+ridge (b),total,232,—,10209.705,7073.948,0.1816,4612.4506,0.0621,0.0
+random_forest (a),total,232,0–4 (promedio),9994.0127,8411.917,0.2194,4339.4443,0.1712,27.1374
+random_forest (b),total,232,0–4 (promedio),10026.0181,7606.5238,0.1837,5395.5285,0.1396,30.1902
+lightgbm (a),total,232,0–4 (promedio),10205.1903,7948.5457,0.2005,5132.2732,0.1127,85.2317
+lightgbm (b),total,232,0–4 (promedio),10287.0343,8229.747,0.1953,5741.9217,0.128,90.435
+tabpfn (a),total,232,0–4 (promedio),9476.5489,7486.9158,0.1937,3756.1042,0.2428,134.1962
+tabpfn (b),total,232,0–4 (promedio),9630.5536,7944.2129,0.1873,4443.2574,0.2165,111.2457
+tabicl (a),total,232,0–4 (promedio),9447.0256,7670.7269,0.1925,2691.0142,0.2222,68.2537
+tabicl (b),total,232,0–4 (promedio),9524.6774,7286.0746,0.18,4422.868,0.223,38.1569

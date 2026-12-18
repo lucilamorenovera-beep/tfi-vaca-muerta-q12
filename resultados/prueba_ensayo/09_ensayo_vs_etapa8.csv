@@ -1,0 +1,13 @@
+modelo,mae_etapa8_m3,mae_ensayo_m3,diferencia_m3,estado
+referencia_por_area (a),10698.2989,10698.2989,0.0,coincide
+referencia_por_area (b),10155.4456,10155.4456,-0.0,coincide
+ridge (a),11272.064,11272.064,0.0,coincide
+ridge (b),10209.705,10209.705,0.0,coincide
+random_forest (a),9994.0127,9994.0127,-0.0,coincide
+random_forest (b),10026.0181,10026.0181,-0.0,coincide
+lightgbm (a),10205.1903,10205.1903,-0.0,coincide
+lightgbm (b),10287.0343,10287.0343,-0.0,coincide
+tabpfn (a),9476.5489,9476.5489,-0.0,coincide
+tabpfn (b),9630.5536,9630.5536,0.0,coincide
+tabicl (a),9447.0256,9447.0256,0.0,coincide
+tabicl (b),9524.6774,9524.6774,-0.0,coincide

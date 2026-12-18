@@ -1,0 +1,25 @@
+{
+  "fecha_apertura": "2026-11-20T15:26:21+00:00",
+  "sha256_config": "c13a7173550e0225fce4d3403dcd333f31466fa2428dbb1ed2d1e5c19173aeb0",
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+  "versiones": {
+    "python": "3.13.16",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "colab": true,
+    "lightgbm": "4.6.0",
+    "tabpfn": "10.2.0",
+    "tabicl": "2.2.0",
+    "torch": "2.14.1+cu130",
+    "dispositivo": "Tesla T4"
+  },
+  "versiones_distintas_de_etapa8": {},
+  "ensayo": "2026-11-20T15:19:31+00:00",
+  "reejecucion": null,
+  "apertura_anterior": null,
+  "estado": "completada",
+  "fecha_fin": "2026-11-20T15:26:23+00:00",
+  "sha256_predicciones": "d982059c682c860a5120ae20ad05cee952eddcdcbdb3850a657a86a8c4093404"
+}

@@ -1,0 +1,6 @@
+modelo,semilla,n_pozos,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2
+random_forest (b),0,232,9996.5677,7552.6388,0.1808,5330.7388,0.1446
+random_forest (b),1,232,10005.692,7513.0207,0.1899,5344.2009,0.1464
+random_forest (b),2,232,10040.0931,7552.9239,0.1837,5497.2889,0.1364
+random_forest (b),3,232,10016.211,7497.7365,0.1797,5407.9011,0.1375
+random_forest (b),4,232,10071.5266,7916.2992,0.1844,5397.5127,0.1328

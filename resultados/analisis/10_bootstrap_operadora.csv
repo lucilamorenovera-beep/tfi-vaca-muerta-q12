@@ -1,0 +1,7 @@
+grupo,modelo_a,modelo_b,diferencia_mae_m3,ic95_inf_m3,ic95_sup_m3,significativa,proporcion_replicas_a_mejor,n_pad,replicas,semilla
+YPF S.A.,tabpfn (a),referencia_por_area (a),-3465.315096564358,-4841.135037818729,-2234.1644369309984,True,1.0,80,2000,2026
+YPF S.A.,random_forest (b),referencia_por_area (a),-3420.481725748332,-4904.334206352401,-1989.4854930900246,True,1.0,80,2000,2026
+YPF S.A.,ridge (b),referencia_por_area (a),-2438.6282471471604,-4218.2789933403,-774.1325156620727,True,0.999,80,2000,2026
+resto de operadoras,tabpfn (a),referencia_por_area (a),-1276.637834040528,-2389.021784229215,-149.8253954088624,True,0.986,73,2000,2026
+resto de operadoras,random_forest (b),referencia_por_area (a),-2588.917126235654,-3728.7337245063222,-1472.53297194831,True,1.0,73,2000,2026
+resto de operadoras,ridge (b),referencia_por_area (a),-2443.9570209434496,-3709.045391681798,-1208.011674256489,True,1.0,73,2000,2026

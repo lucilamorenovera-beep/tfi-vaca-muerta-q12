@@ -1,0 +1,71 @@
+archivo,columna,tipo_pandas,nulos,pct_nulos,distintos,minimo,maximo,ejemplo
+noconv.csv,idempresa,str,0,0.0,55,,,YSUR
+noconv.csv,anio,int64,0,0.0,21,2006,2026,2018
+noconv.csv,mes,int64,0,0.0,12,1,12,1
+noconv.csv,idpozo,int64,0,0.0,5164,3640,167626,133085
+noconv.csv,prod_pet,float64,0,0.0,150985,-0.001,26593.261,5.6
+noconv.csv,prod_gas,float64,0,0.0,196325,-12.267,40086.8,240.967
+noconv.csv,prod_agua,float64,0,0.0,138665,0.0,34792.95,0.0
+noconv.csv,iny_agua,float64,0,0.0,659,0.0,70278.85,0.0
+noconv.csv,iny_gas,float64,0,0.0,590,0.0,3569000.0,0.0
+noconv.csv,iny_co2,float64,0,0.0,1,0.0,0.0,0.0
+noconv.csv,iny_otro,float64,0,0.0,1,0.0,0.0,0.0
+noconv.csv,tef,float64,0,0.0,20859,0.0,79.34,31.0
+noconv.csv,vida_util,float64,422129,97.87,466,0.0,11415.21,0.0
+noconv.csv,tipoextraccion,str,621,0.14,11,,,Plunger Lift
+noconv.csv,tipoestado,str,621,0.14,16,,,Extracción Efectiva
+noconv.csv,tipopozo,str,621,0.14,7,,,Gasífero
+noconv.csv,observaciones,str,406676,94.29,220,,,Cargado automáticamente como [Sin movimientos]
+noconv.csv,fechaingreso,str,0,0.0,10222,,,2018-02-10 08:37:14.717426
+noconv.csv,rectificado,str,0,0.0,2,,,f
+noconv.csv,habilitado,str,0,0.0,1,,,t
+noconv.csv,idusuario,int64,0,0.0,55,3,498,444
+noconv.csv,empresa,str,0,0.0,55,,,YSUR ENERGÍA ARGENTINA S.R.L.
+noconv.csv,sigla,str,0,0.0,4979,,,AEA.NQ.RCo-1038
+noconv.csv,formprod,str,0,0.0,29,,,PREC
+noconv.csv,profundidad,float64,0,0.0,2946,0.0,378939.0,2680.0
+noconv.csv,formacion,str,0,0.0,29,,,precuyo
+noconv.csv,idareapermisoconcesion,str,0,0.0,117,,,SDD
+noconv.csv,areapermisoconcesion,str,0,0.0,117,,,AL SUR DE LA DORSAL
+noconv.csv,idareayacimiento,str,0,0.0,157,,,RQC
+noconv.csv,areayacimiento,str,0,0.0,156,,,RANQUIL CO
+noconv.csv,cuenca,str,0,0.0,4,,,NEUQUINA
+noconv.csv,provincia,str,0,0.0,6,,,Neuquén
+noconv.csv,coordenadax,float64,0,0.0,4922,-71.99831,-38.59007,-69.1872815
+noconv.csv,coordenaday,float64,0,0.0,4625,-69.41577,-24.11656,-39.08384076
+noconv.csv,tipo_de_recurso,str,0,0.0,1,,,NO CONVENCIONAL
+noconv.csv,proyecto,str,0,0.0,2,,,GAS PLUS
+noconv.csv,clasificacion,str,930,0.22,3,,,EXPLOTACION
+noconv.csv,subclasificacion,str,930,0.22,8,,,DESARROLLO
+noconv.csv,sub_tipo_recurso,str,460,0.11,2,,,TIGHT
+noconv.csv,fecha_data,str,0,0.0,249,,,2018-01-31
+fractura.csv,id_base_fractura_adjiv,int64,0,0.0,5062,30,5921,30
+fractura.csv,idpozo,int64,0,0.0,4818,458,167635,159910
+fractura.csv,sigla,str,0,0.0,4776,,,APS.Nq.ADC.xp-1033
+fractura.csv,cuenca,str,0,0.0,3,,,NEUQUINA
+fractura.csv,areapermisoconcesion,str,0,0.0,105,,,AGUA DEL CAJON
+fractura.csv,yacimiento,str,0,0.0,140,,,AGUA DEL CAJON
+fractura.csv,formacion_productiva,str,0,0.0,28,,,los molles
+fractura.csv,tipo_reservorio,str,35,0.69,3,,,NO CONVENCIONAL
+fractura.csv,subtipo_reservorio,str,973,19.22,2,,,SHALE
+fractura.csv,longitud_rama_horizontal_m,float64,0,0.0,2025,0.0,5114.11,0.0
+fractura.csv,cantidad_fracturas,int64,0,0.0,98,1,105,3
+fractura.csv,tipo_terminacion,str,0,0.0,5,,,Punzado
+fractura.csv,arena_bombeada_nacional_tn,float64,0,0.0,3407,0.0,20834.0,0.0
+fractura.csv,arena_bombeada_importada_tn,float64,0,0.0,2167,0.0,80652.0,0.0
+fractura.csv,agua_inyectada_m3,float64,0,0.0,4427,0.0,537184.6,2718.2
+fractura.csv,co2_inyectado_m3,float64,0,0.0,132,0.0,560.0,0.0
+fractura.csv,presion_maxima_psi,float64,0,0.0,3579,0.0,209640.559333927,10190.0
+fractura.csv,potencia_equipos_fractura_hp,float64,51,1.01,1925,0.0,236451.0,10897.0
+fractura.csv,fecha_inicio_fractura,str,0,0.0,2827,,,2019-04-20
+fractura.csv,fecha_fin_fractura,str,0,0.0,2743,,,2019-04-30
+fractura.csv,fecha_data,str,0,0.0,982,,,2019-06-14 17:13:03.68279
+fractura.csv,anio_if,int64,0,0.0,19,2006,2026,2019
+fractura.csv,mes_if,int64,0,0.0,12,1,12,4
+fractura.csv,anio_ff,int64,0,0.0,19,2006,2026,2019
+fractura.csv,mes_ff,int64,0,0.0,12,1,12,4
+fractura.csv,anio_carga,int64,0,0.0,8,2019,2026,2019
+fractura.csv,mes_carga,int64,0,0.0,12,1,12,6
+fractura.csv,empresa_informante,str,0,0.0,23,,,CAPEX S.A.
+fractura.csv,mes,int64,0,0.0,12,1,12,4
+fractura.csv,anio,int64,0,0.0,19,2006,2026,2019

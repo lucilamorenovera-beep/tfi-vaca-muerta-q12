@@ -1,0 +1,51 @@
+[OK] SHA-256 verificado: ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+[OK] Entrenamiento 755 · validación 232 · prueba descartada al leer
+  random_forest (b) config 0 {'max_features': 0.33, 'min_samples_leaf': 1}: listo (14 s)
+  random_forest (b) config 1 {'max_features': 0.33, 'min_samples_leaf': 5}: listo (26 s)
+  random_forest (b) config 2 {'max_features': 0.33, 'min_samples_leaf': 10}: listo (36 s)
+  random_forest (b) config 3 {'max_features': 0.6, 'min_samples_leaf': 1}: listo (53 s)
+  random_forest (b) config 4 {'max_features': 0.6, 'min_samples_leaf': 5}: listo (66 s)
+  random_forest (b) config 5 {'max_features': 0.6, 'min_samples_leaf': 10}: listo (77 s)
+
+--- Hiperparámetros, forma (b) (promedio de 2 pliegues × 5 semillas) ---
+           modelo  configuracion  max_features  min_samples_leaf  mae_pliegue_A_m3  mae_pliegue_B_m3  mae_promedio_m3  desvio_entre_semillas_m3  elegido
+random_forest (b)              0           0.3                 1            8506.8           10117.2           9312.0                      27.4    False
+random_forest (b)              1           0.3                 5            8433.8            9982.7           9208.2                      44.0     True
+random_forest (b)              2           0.3                10            8501.0           10034.9           9268.0                      33.1    False
+random_forest (b)              3           0.6                 1            9178.8           10302.4           9740.6                      25.9    False
+random_forest (b)              4           0.6                 5            9209.7           10112.0           9660.8                      30.5    False
+random_forest (b)              5           0.6                10            9337.8           10142.6           9740.2                      50.5    False
+[OK] Elegido: {'max_features': 0.33, 'min_samples_leaf': 5}
+[OK] Ajuste final con 747 pozos (sin 8 con arranque irregular)
+
+--- Validación 2023, random_forest (b) (promedio de 5 semillas) ---
+n_pozos                        232.000
+mae_m3                       10026.018
+mediana_error_absoluto_m3     7606.524
+mediana_error_relativo           0.184
+sesgo_medio_m3                5395.528
+r2                               0.140
+mae_desvio_semillas_m3          30.190
+
+--- Bootstrap por PAD (MAE promedio de 5 semillas; a − b) ---
+         modelo_a                modelo_b  diferencia_mae_m3  ic95_inf_m3  ic95_sup_m3  significativa  proporcion_replicas_a_mejor  n_pad  replicas  semilla
+random_forest (b) referencia_por_area (a)             -672.3      -2442.8       1158.5          False                          0.8     63      2000     2026
+random_forest (b)       random_forest (a)               32.0       -510.5        590.6          False                          0.5     63      2000     2026
+
+--- Subconjuntos ---
+        subconjunto                  modelo  n_pozos  mae_m3  mae_desvio_semillas_m3  sesgo_medio_m3  mediana_error_relativo
+              todos referencia_por_area (a)      232 10698.3                     0.0         -3025.4                     0.2
+              todos       random_forest (b)      232 10026.0                    30.2          5395.5                     0.2
+              todos       random_forest (a)      232  9994.0                    27.1          4339.4                     0.2
+      rama > 3143 m referencia_por_area (a)       36 15916.4                     0.0        -14428.8                     0.3
+      rama > 3143 m       random_forest (b)       36 11467.6                   128.9          7509.7                     0.2
+      rama > 3143 m       random_forest (a)       36 10446.0                   184.4          3177.6                     0.2
+                YPF referencia_por_area (a)      130  9768.5                     0.0         -4454.8                     0.2
+                YPF       random_forest (b)      130  8530.3                    43.0          6151.8                     0.2
+                YPF       random_forest (a)      130  8319.3                    16.0          5010.2                     0.2
+resto de operadoras referencia_por_area (a)      102 11883.3                     0.0         -1203.6                     0.3
+resto de operadoras       random_forest (b)      102 11932.3                    16.9          4431.7                     0.2
+resto de operadoras       random_forest (a)      102 12128.5                    61.8          3484.6                     0.3
+
+[OK] Versiones: {'python': '3.13.18', 'plataforma': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'colab': True}
+[OK] Listo en 85 s. Resultados en /content/vm/resultados/validacion (prefijo «random_forest_b»)

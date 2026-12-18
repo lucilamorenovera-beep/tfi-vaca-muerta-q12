@@ -1,0 +1,9 @@
+,valor
+python,3.13.16
+plataforma,Linux-6.6.159+-x86_64-with-glibc2.39
+scikit-learn,1.6.1
+pandas,2.2.3
+numpy,2.4.6
+colab,True
+sha256_tabla,ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f
+modelos,tabpfn tabicl

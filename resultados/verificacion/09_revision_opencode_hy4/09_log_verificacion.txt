@@ -1,0 +1,65 @@
+SHA-256 predicciones.csv: d982059c682c860a5120ae20ad05cee952eddcdcbdb3850a657a86a8c4093404
+SHA-256 registrado en 09_apertura.json: d982059c682c860a5120ae20ad05cee952eddcdcbdb3850a657a86a8c4093404
+Coincide: True
+
+Filas: 27236 · modelos: 12 · pozos: 619
+Particiones: ['prueba']
+Anios: [2024, 2025]
+Semillas por modelo:
+                            n                    valores
+modelo                                                  
+lightgbm (a)             3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+lightgbm (b)             3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+random_forest (a)        3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+random_forest (b)        3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+referencia_por_area (a)     0                         []
+referencia_por_area (b)     0                         []
+ridge (a)                   0                         []
+ridge (b)                   0                         []
+tabicl (a)               3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+tabicl (b)               3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+tabpfn (a)               3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+tabpfn (b)               3095  [0.0, 1.0, 2.0, 3.0, 4.0]
+
+Observados: 619 pozos en comun, diferencia maxima con tabla_pozos.csv = 0 m3
+
+=== MAE recalculado (m3) ===
+MAE total (recalculado | oficial | diferencia):
+  lightgbm (a)                   10407.12 |     10407.12 | +4.62092e-05
+  lightgbm (b)                   10258.65 |     10258.65 | +3.25334e-05
+  random_forest (a)              10481.04 |     10481.04 | +4.5334e-05
+  random_forest (b)               9996.09 |      9996.09 | +6.53051e-06
+  referencia_por_area (a)        13087.44 |     13087.44 | +3.24717e-05
+  referencia_por_area (b)        13313.94 |     13313.94 | +1.82058e-05
+  ridge (a)                      11914.81 |     11914.81 | +1.58165e-05
+  ridge (b)                      10646.70 |     10646.70 | -4.16223e-05
+  tabicl (a)                     10592.70 |     10592.70 | -3.60264e-05
+  tabicl (b)                     10703.96 |     10703.96 | -2.5031e-05
+  tabpfn (a)                     10488.40 |     10488.40 | -1.07512e-05
+  tabpfn (b)                     10332.48 |     10332.48 | -4.13286e-05
+Diferencia maxima en todas las filas (total + por anio): 4.95105e-05 m3
+
+=== P1: diferencia con la referencia (a), bootstrap por PAD ===
+PAD: 153 · replicas: 2000 · semilla: 2026
+modelo                       diferencia       IC inf       IC sup  signif.
+  lightgbm (a)                   -2680.32     -3620.09     -1723.50  True   oficial  -2680.32 [ -3620.09;  -1723.50] True  OK
+  lightgbm (b)                   -2828.80     -3819.12     -1826.32  True   oficial  -2828.80 [ -3819.12;  -1826.32] True  OK
+  random_forest (a)              -2606.40     -3514.07     -1674.78  True   oficial  -2606.40 [ -3514.07;  -1674.78] True  OK
+  random_forest (b)              -3091.35     -4115.29     -2080.73  True   oficial  -3091.35 [ -4115.29;  -2080.73] True  OK
+  referencia_por_area (b)          226.50     -1261.44      1698.39  False  oficial   +226.50 [ -1261.44;  +1698.39] False OK
+  ridge (a)                      -1172.63     -2534.86       187.64  False  oficial  -1172.63 [ -2534.86;   +187.64] False OK
+  ridge (b)                      -2440.74     -3620.79     -1260.24  True   oficial  -2440.74 [ -3620.79;  -1260.24] True  OK
+  tabicl (a)                     -2494.75     -3536.94     -1509.70  True   oficial  -2494.75 [ -3536.94;  -1509.70] True  OK
+  tabicl (b)                     -2383.48     -3354.15     -1412.94  True   oficial  -2383.48 [ -3354.15;  -1412.94] True  OK
+  tabpfn (a)                     -2599.04     -3590.90     -1682.68  True   oficial  -2599.04 [ -3590.90;  -1682.68] True  OK
+  tabpfn (b)                     -2754.97     -3833.28     -1687.10  True   oficial  -2754.97 [ -3833.28;  -1687.10] True  OK
+
+=== Pozo 164860 (referencia (a)) ===
+prediccion en predicciones.csv: 23362.71 m3
+area: EL TRAPIAL ESTE · pozos 2016-2023: 12 · mediana Q12: 23362.71 m3
+Coincide: True
+
+=== Referencia (a): respaldo ===
+mediana general 2016-2023: 33822.83 m3 (resumen.json: 33822.83)
+pozos de prueba con respaldo: 126 (resumen.json: 126)
+diferencia maxima entre prediccion esperada y guardada: 0 m3

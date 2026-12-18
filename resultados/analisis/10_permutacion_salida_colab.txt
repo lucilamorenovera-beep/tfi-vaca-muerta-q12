@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[OK] Tabla y configuración verificadas · ajuste 2016–2023 (987) · prueba (619)
+  TabPFN (a) semilla 0: MAE sin permutar 10,471.4 m³ (113 s)
+  TabPFN (a) semilla 1: MAE sin permutar 10,551.3 m³ (220 s)
+  TabPFN (a) semilla 2: MAE sin permutar 10,502.6 m³ (327 s)
+  TabPFN (a) semilla 3: MAE sin permutar 10,417.6 m³ (435 s)
+  TabPFN (a) semilla 4: MAE sin permutar 10,499.1 m³ (542 s)
+[OK] TabPFN (a): MAE sin permutar 10,488.4 m³ · etapa 9 10,488.4 m³ (-0.00%)
+[OK] Listo. Resultados en /content/vm/resultados/analisis

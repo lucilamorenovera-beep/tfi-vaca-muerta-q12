@@ -1,0 +1,7 @@
+modelo,periodo,n_pozos,semillas,mae_m3,mediana_error_absoluto_m3,mediana_error_relativo,sesgo_medio_m3,r2,mae_desvio_semillas_m3
+referencia_por_area (a),total,232,—,10698.2989,8978.12,0.247,-3025.4122,-0.0333,0.0
+referencia_por_area (b),total,232,—,10155.4456,7937.3132,0.1881,3874.1841,0.0877,0.0
+ridge (a),total,232,—,11272.064,7884.9518,0.1973,6604.78,-0.1707,0.0
+ridge (b),total,232,—,10209.705,7073.948,0.1816,4612.4506,0.0621,0.0
+random_forest (a),total,232,0–4 (promedio),10006.9356,8439.568,0.2179,4360.9336,0.17,33.9805
+random_forest (b),total,232,0–4 (promedio),10024.52,7610.4661,0.1836,5391.9592,0.1398,29.2369

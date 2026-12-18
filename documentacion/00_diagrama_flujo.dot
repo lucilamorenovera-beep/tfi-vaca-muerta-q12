@@ -1,0 +1,21 @@
+digraph flujo {
+  rankdir=TB; nodesep=0.4; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#EEF2F7", color="#5B6B7F"];
+  edge [color="#5B6B7F", arrowsize=0.7];
+  A [label="Datos públicos\nproducción mensual + fractura (Adjunto IV)"];
+  B [label="Auditoría de datos\nreglas escritas antes de modelar"];
+  C [label="Tabla pozo × variables\ncon Q12"];
+  D [label="Partición por año de primera producción"];
+  E1 [label="Entrenamiento\n2016–2022"];
+  E2 [label="Validación\n2023"];
+  E3 [label="Prueba\n2024–2025\n(cerrada hasta la evaluación final)", fillcolor="#FBEFE6", color="#B5743D"];
+  F [label="Modelos candidatos\nreferencia por área · Ridge · Random Forest · LightGBM\n× Q12 directo / Q12 por metro de rama"];
+  G [label="Selección en validación\n(regla fijada antes de entrenar)"];
+  H [label="Reentrenamiento 2016–2023\ny prueba única"];
+  I [label="Análisis de errores\npor año · operadora · longitud de rama"];
+  J [label="Prototipo de estimación de Q12"];
+  K [label="Informe y defensa"];
+  A->B->C->D; D->E1; D->E2; D->E3;
+  {rank=same; E1; E2; E3;}
+  E1->F; F->G; E2->G; G->H; E3->H; H->I->J->K;
+}

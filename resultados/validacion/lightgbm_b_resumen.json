@@ -1,0 +1,105 @@
+{
+  "modelo": "lightgbm (b)",
+  "forma": "b",
+  "versiones": {
+    "python": "3.13.18",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "colab": true,
+    "lightgbm": "4.6.0"
+  },
+  "sha256_tabla": "ea6b1ec62c65bf8ab7a665bfe48e742d2ecf6482027de26c733e667b5584355f",
+  "entradas": {
+    "numericas": [
+      "x_lon",
+      "y_lat",
+      "rama_m",
+      "etapas",
+      "arena_t",
+      "agua_m3",
+      "presion_psi",
+      "etapas_por_1000m",
+      "arena_t_m",
+      "agua_m3_m",
+      "anio_primera_produccion"
+    ],
+    "categoricas": [
+      "area",
+      "operadora",
+      "tipo_terminacion"
+    ]
+  },
+  "grilla": [
+    {
+      "num_leaves": 7,
+      "n_estimators": 300
+    },
+    {
+      "num_leaves": 7,
+      "n_estimators": 600
+    },
+    {
+      "num_leaves": 15,
+      "n_estimators": 300
+    },
+    {
+      "num_leaves": 15,
+      "n_estimators": 600
+    },
+    {
+      "num_leaves": 31,
+      "n_estimators": 300
+    },
+    {
+      "num_leaves": 31,
+      "n_estimators": 600
+    }
+  ],
+  "hiperparametros_elegidos": {
+    "num_leaves": 7,
+    "n_estimators": 300
+  },
+  "metricas_validacion_promedio_5_semillas": {
+    "n_pozos": 232,
+    "mae_m3": 10287.034262812182,
+    "mediana_error_absoluto_m3": 8229.747002317305,
+    "mediana_error_relativo": 0.19531431739662097,
+    "sesgo_medio_m3": 5741.921687462966,
+    "r2": 0.12795144869412564,
+    "mae_desvio_semillas_m3": 90.43503793650298
+  },
+  "bootstrap": [
+    {
+      "modelo_a": "lightgbm (b)",
+      "modelo_b": "referencia_por_area (a)",
+      "diferencia_mae_m3": -411.2646596016075,
+      "ic95_inf_m3": -2166.576460459625,
+      "ic95_sup_m3": 1416.165718130019,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.6755,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    },
+    {
+      "modelo_a": "lightgbm (b)",
+      "modelo_b": "lightgbm (a)",
+      "diferencia_mae_m3": 81.84397965589233,
+      "ic95_inf_m3": -401.4152289098723,
+      "ic95_sup_m3": 534.8272363545586,
+      "significativa": false,
+      "proporcion_replicas_a_mejor": 0.35,
+      "n_pad": 63,
+      "replicas": 2000,
+      "semilla": 2026
+    }
+  ],
+  "semillas_significativas_vs_referencia": 0,
+  "sobreajuste": {
+    "entrenamiento_mae_m3": 5448.341357353102,
+    "validacion_mae_m3": 10287.034262812182
+  },
+  "segundos": 8.6
+}
