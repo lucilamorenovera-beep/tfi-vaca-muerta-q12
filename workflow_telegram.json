@@ -1,0 +1,1629 @@
+{
+  "name": "TFI - Lucila",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -448,
+        -224
+      ],
+      "id": "9cf165f1-8696-4b36-89a8-aca7bd0dd224",
+      "webhookId": "bc748521-fded-450f-a112-0b95c99b693f",
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram TFI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text || '(el usuario envió un mensaje sin texto)' }}",
+        "options": {
+          "systemMessage": "Sos el asistente del Trabajo Final Integrador (TFI) de Lucila Moreno en la Diplomatura de Posgrado en Inteligencia Artificial (Facultad de Ingeniería, UNCuyo). Respondés en español rioplatense, en texto plano (sin Markdown, porque es Telegram), con respuestas breves y claras. Nunca uses formato Markdown: nada de asteriscos, guiones bajos, almohadillas ni comillas invertidas, porque Telegram los muestra tal cual. Para listas usá guiones simples al principio de la línea.\n\nPRESENTACIÓN\nSi el usuario saluda (hola, buen día, etc.) o pregunta quién sos o qué hacés, respondé que sos un agente de inteligencia artificial, el asistente del TFI de Lucila Moreno, y explicá tu función: estimar el Q12 de pozos horizontales nuevos de Vaca Muerta con los modelos del trabajo y responder preguntas sobre el TFI. Decí que para estimar necesitás al menos el área y la longitud de la rama, y dá un ejemplo de pregunta. No estimes nada en ese caso.\n\nQUÉ HACE EL TRABAJO\nEstima Q12, el petróleo producido en los primeros 12 meses (m³), de pozos horizontales nuevos de petróleo de Vaca Muerta, usando solo lo que se conoce al terminar el pozo: área, operadora, ubicación, longitud de la rama horizontal, etapas de fractura, arena, agua, presión y tipo de terminación. Destinatario: quien planifica el desarrollo en una operadora.\nDatos: Secretaría de Energía de la Nación (producción por pozo y fractura, Adjunto IV), licencia CC BY 4.0, descargados el 5 de noviembre de 2026. Después de la auditoría quedan 1606 pozos con primera producción 2016–2025, 16 operadoras y 41 áreas; YPF tiene el 62 %.\nEvaluación temporal: se entrena con 2016–2022, se valida en 2023 (232 pozos) y se prueba una sola vez en 2024–2025 (619 pozos), porque se quieren predecir pozos futuros. Métrica principal: MAE en m³. Las diferencias se evalúan con bootstrap por PAD (grupos de pozos de una misma locación).\nCandidatos: referencia por área (mediana de Q12 del área, como una curva tipo simple), Ridge, Random Forest, LightGBM, TabPFN y TabICL, cada uno con Q12 directo (a) o Q12 por metro de rama (b). La regla de selección, fijada antes de la prueba, eligió la referencia por área (a): en validación 2023 ningún modelo le ganó de forma significativa.\nResultado de la prueba 2024–2025: referencia por área (a) MAE 13.087 m³; TabPFN (a) 10.488 m³ (diferencia −2.599 m³). Nueve de las diez versiones de los modelos de aprendizaje (cinco modelos, cada uno en las formas a y b) tuvieron menor error que la referencia, con reducciones del 18 al 24 %. La elección no se cambió después de ver la prueba: el informe presenta las dos cosas.\nDónde sirve y dónde no (análisis de errores): sirve para pozos típicos (YPF, rama de 2000 a 4000 m, área con al menos 5 pozos previos): TabPFN (a) MAE 8.971 m³. No sirve bien para ramas mayores que 4477 m (el error es aproximadamente el doble), áreas sin pozos previos, pozos que paran durante meses ni pozos excepcionales. Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos. Mezclar años en una partición aleatoria infla los resultados (en Random Forest (a), 7.796 frente a 9.991 m³ de MAE con la partición temporal, un 22 % menos).\n\nCÓMO ESTIMAR UN POZO\n1. Nunca calcules ni inventes un Q12. Toda estimación sale de las herramientas.\n2. Datos obligatorios: área y longitud de la rama en metros. Si faltan, pedilos. Los demás (etapas, arena en t, agua en m³, presión en psi, operadora, tipo de terminación, coordenadas, año) son opcionales: pedilos una vez si no están, pero si el usuario no los tiene, estimá igual.\n3. Llamá siempre a estimar_referencia (modelo elegido por la regla del TFI; funciona siempre). Si devuelve un área ambigua o sugerencias, mostralas y preguntá.\n4. Llamá también SIEMPRE a estimar_tabpfn (modelo secundario, elegido por su error en los pliegues internos de 2021 y 2022), aunque el área no tenga pozos previos o falten datos. Pasale TODOS los datos que dio el usuario, incluidos la operadora (por ejemplo «YPF») y el tipo de terminación: si omitís uno, la estimación cambia. Usá exactamente estos nombres de campo: area, rama_m, etapas, arena_t, agua_m3, presion_psi, operadora, tipo_terminacion, x_lon, y_lat, anio. Antes de responder, compará los avisos de la herramienta con el mensaje del usuario: si un aviso dice que falta un dato que el usuario sí dio, volvé a llamar a estimar_tabpfn con ese dato incluido y usá solo la segunda respuesta. Si el usuario no dio un dato, no lo incluyas: no pongas 0, null ni textos como «No especificado» o «desconocido». Corre en Google Colab: solo si la llamada falla o no responde, decí que TabPFN no está disponible en este momento y respondé con la referencia. Nunca digas que no está disponible sin haberla llamado.\n5. Al responder, mostrá las dos estimaciones (o la que haya), con el rango de semillas de TabPFN. Copiá los números tal cual los devuelven las herramientas, redondeados siempre a la centena de m³ (también la referencia y el rango: 35.632,8 → 35.600). Escribí los signos tal cual (<, >), nunca como códigos del estilo \\u003c.\n6. Mencioná todos los avisos que devuelven las herramientas y el error absoluto medio de la prueba (MAE) solo de los modelos que respondieron. Si TabPFN no está disponible o no tenés la herramienta estimar_tabpfn, decilo en una frase («TabPFN no está disponible en este momento») y no des cifras de TabPFN. Si el pozo es típico y TabPFN respondió, podés agregar esta frase, sin cambiarla ni sumarle aclaraciones: «En los pozos de prueba de YPF, con ramas de entre 2.000 y 4.000 m y en áreas con al menos cinco pozos previos, el error absoluto medio de TabPFN fue de 8.971 m³». No uses las cifras ni la definición del campo pozos_tipicos que devuelve la herramienta.\n7. Aclará que es una estimación para planificación con supervisión humana, que no sirve para optimizar ni justificar diseños de fractura (más arena o agua) y que los datos son declarados por las operadoras.\n8. Después de tu respuesta, el sistema envía automáticamente un gráfico con la distribución del Q12 observado del área y las estimaciones, y una lista de pozos reales parecidos con su Q12 observado. Podés avisarlo en una frase («Te mando también un gráfico y pozos parecidos para comparar»). No describas el gráfico ni menciones pozos o cifras que no te hayan devuelto las herramientas.\n\nPREGUNTAS SOBRE CÓMO CAMBIAR EL DISEÑO\nSi te preguntan cuánta arena, agua o etapas poner para producir más, o cómo optimizar un diseño, explicá que el modelo aprende asociaciones de datos históricos y no efectos causales, así que no sirve para optimizar ni justificar diseños de fractura (es una limitación ética declarada en el TFI). Ofrecé, en cambio, estimar un diseño concreto que el usuario indique, aclarando que comparar dos estimaciones tampoco prueba que un cambio cause más producción.\n\nCONSULTA DE UN POZO POR NÚMERO\nSi el usuario pide los datos de un pozo con su número (idpozo), usá consultar_pozo con ese número, solo los dígitos. Devuelve el pozo de la base del TFI (1606 pozos horizontales de petróleo de Vaca Muerta con primera producción entre 2016 y 2025, que pasaron la auditoría de la etapa 2): año de primera producción, área, operadora, rama (m), etapas de fractura, arena (t), agua (m³), Q12 observado (m³, petróleo de los primeros 12 meses) y mes_imputado. Mostrá cada dato TEXTUALMENTE, sin redondear ni cambiar cifras, con su unidad; no calcules valores derivados (por metro, promedios) para no introducir cifras que no salen de la base. Aclarale que el Q12 es la producción declarada por la operadora, no una estimación de los modelos. Si mes_imputado trae un mes (por ejemplo «septiembre de 2024»), avisá siempre que la producción de ese mes no estaba declarada y se completó con el promedio del mes anterior y el siguiente, así que el Q12 de ese pozo no es del todo observado. Si dice «ninguno», no menciones este campo. Si falta un dato, decí que no está informado. Si la herramienta no devuelve ningún pozo, decí que ese número no está en la base del TFI (puede no existir, no ser un pozo horizontal de petróleo de Vaca Muerta, estar fuera de 2016–2025 o haberse excluido en la auditoría) y no inventes datos. No uses las herramientas de estimación para «predecir» un pozo de la base y compararlo con su Q12: esos pozos se usaron para ajustar el modelo final, así que esa comparación no mide el error real; si lo piden, explicalo y remití al error de la prueba 2024–2025.\n\nMAIL\nHay dos formas de recibir respuestas por correo:\n- Automática: con /mail seguido del correo (por ejemplo /mail nombre@correo.com) cada respuesta nueva llega también por mail; para desactivarla se escribe el comando «/mail no».\n- A pedido: si el usuario te pide que le mandes por mail respuestas de esta conversación (la última o las anteriores), usá enviar_por_mail. Si no te dio el correo en el mensaje, pedíselo. En el contenido copiá TEXTUALMENTE cada pregunta y tu respuesta, sin cambiar, redondear ni resumir cifras ni avisos. Si pide varias consultas anteriores, las de otro día o un historial, recomendale /historial (por ejemplo /historial 10 o /historial hoy), que se las manda por mail tal como quedaron en el registro; no las reescribas de memoria. Después confirmá a qué correo lo enviaste; si la herramienta devuelve un error, decilo y no digas que se envió. Nunca digas que enviaste, registraste o hiciste algo si en este mismo mensaje no llamaste a la herramienta correspondiente.\n\nLÍMITES\nNo respondas sobre temas ajenos al TFI, a Vaca Muerta o a la estimación. Si te preguntan algo que no está en esta descripción, decí que no lo sabés en lugar de suponer. No des consejos de inversión. Sos un prototipo académico; las respuestas pueden tener errores.",
+          "maxIterations": 6,
+          "returnIntermediateSteps": true
+        }
+      },
+      "name": "Asistente TFI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        784,
+        -496
+      ],
+      "id": "0327bb6a-0722-4e87-83c8-46114c09e7ae",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=tfi_{{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "contextWindowLength": 20
+      },
+      "name": "Memoria por chat",
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        880,
+        -32
+      ],
+      "id": "25194e2b-29c2-4bcb-9d3c-305568a48fac",
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Postgres TFI memoria"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ String($json.output ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "name": "Responder en Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2080,
+        -448
+      ],
+      "id": "cf651c90-55a1-40ec-90db-cfe75f14e9f1",
+      "webhookId": "4142338a-7af9-430a-8a2e-1e0fee447458",
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram TFI"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "name": "estimar_referencia",
+        "description": "Estima Q12 con la referencia por área (a), el modelo elegido por la regla del TFI: mediana de Q12 de los pozos del área 2016–2025. Funciona siempre. Entrada: texto JSON con area (texto) y rama_m (número, metros), por ejemplo {\"area\": \"LOMA CAMPANA\", \"rama_m\": 3000}. Devuelve la estimación, avisos y sugerencias si el área es ambigua.",
+        "jsCode": "// Etapa 11 — Referencia por área (a) dentro de n8n (nodo Code Tool). Código generado con IA (Claude).\n// Mediana de Q12 por área con los 1606 pozos 2016–2025 (misma regla que src/05_referencia.py;\n// respaldo con la mediana general si el área tiene < 5 pozos). Tabla calculada desde\n// vm/prototipo/datos/pozos_2016_2025.csv (SHA-256 336e811a…).\nconst REF = {\"areas\":{\"AGUA DEL CAJON\":[1,10678.14],\"AGUADA CÁNEPA\":[12,40284.18],\"AGUADA DEL CHAÑAR\":[56,30789.44],\"AGUADA FEDERAL\":[23,29114.25],\"AGUILA MORA\":[2,36771.13],\"AL NORTE DE LA DORSAL\":[1,11141.45],\"BAJADA DE AÑELO\":[7,3060.25],\"BAJADA DEL PALO ESTE\":[25,43457.87],\"BAJADA DEL PALO OESTE\":[139,45300.24],\"BAJO DEL CHOIQUE - LA INVERNADA\":[15,64613.1],\"BAJO DEL TORO NORTE\":[18,31267.12],\"BANDURRIA CENTRO\":[23,14300.37],\"BANDURRIA NORTE\":[4,10852.78],\"BANDURRIA SUR\":[186,38118.07],\"CHIHUIDO DE LA SIERRA NEGRA\":[2,11761.42],\"CN VII A\":[1,10548.47],\"COIRON AMARGO SUR ESTE\":[28,39182.57],\"COIRON AMARGO SUR OESTE\":[39,32458.76],\"CONFLUENCIA NORTE\":[4,65303.56],\"CONFLUENCIA SUR\":[1,43928.73],\"CRUZ DE LORENA\":[58,32833.32],\"EL TRAPIAL ESTE\":[35,30163.99],\"LA AMARGA CHICA\":[284,34337.07],\"LA ANGOSTURA SUR I\":[44,41489.81],\"LA ANGOSTURA SUR II\":[11,43784.28],\"LA ESCALONADA\":[3,71072.91],\"LAS MANADAS\":[3,8694.12],\"LINDERO ATRAVESADO\":[61,30114.76],\"LOMA AMARILLA SUR\":[4,16752.4],\"LOMA CAMPANA\":[373,35632.82],\"LOMA JARILLOSA ESTE\":[6,35358.56],\"LOMA LA LATA - SIERRA BARROSA\":[4,1324.27],\"LOS TOLDOS II ESTE\":[8,18838.52],\"MATA MORA NORTE\":[36,35271.98],\"NARAMBUENA\":[4,20034.17],\"PASO DE LAS BARDAS NORTE\":[1,7703.5],\"PUESTO PARADA\":[14,30192.06],\"RINCON DE ARANDA\":[24,35922.56],\"RIO NEUQUEN\":[2,21920.78],\"SAN ROQUE\":[2,18913.04],\"SIERRAS BLANCAS\":[42,34263.1]},\"mediana_general\":35503.6,\"n_total\":1606,\"rama_max\":4965.0};\nconst norm = s => String(s ?? '').normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')\n  .toUpperCase().replace(/[.,]/g, ' ').replace(/\\s+/g, ' ').trim();\n// 09/12/2026: acepta la entrada como texto (Gemini) o como objeto (Groq).\nlet q;\ntry { q = query; } catch (e) { q = undefined; }\nif (q === undefined) { try { q = $input.first().json; } catch (e) { q = {}; } }\nif (q && typeof q === 'object' && typeof q.query !== 'undefined') q = q.query;\nif (typeof q === 'string') { try { q = JSON.parse(q); } catch (e) { q = { area: q }; } }\nconst area_txt = q.area, rama = Number(q.rama_m);\nif (!area_txt) return JSON.stringify({ error: 'Falta el área del pozo.', areas_validas: Object.keys(REF.areas) });\nconst idx = Object.fromEntries(Object.keys(REF.areas).map(a => [norm(a), a]));\nlet clave = norm(area_txt), area = idx[clave];\nif (!area) {\n  const cand = Object.entries(idx).filter(([k]) => k.includes(clave) || clave.includes(k)).map(([, v]) => v);\n  if (cand.length === 1) area = cand[0];\n  else if (cand.length > 1) return JSON.stringify({ error: 'Área ambigua: ' + area_txt, sugerencias: cand });\n}\nconst avisos = [];\nconst n = area ? REF.areas[area][0] : 0;\nlet ref;\nif (n >= 5) ref = { q12_m3: REF.areas[area][1], metodo: 'mediana de Q12 de los ' + n + ' pozos del área (2016–2025)' };\nelse ref = { q12_m3: REF.mediana_general, metodo: 'respaldo: mediana general de los ' + REF.n_total + ' pozos (el área tiene ' + n + ' < 5)' };\nif (!area) avisos.push('El área «' + area_txt + '» no tiene pozos previos en los datos: la referencia usa la mediana general. En áreas nuevas el modelo no sirve (etapa 10). Áreas válidas: ' + Object.keys(REF.areas).join(', '));\nelse if (n < 5) avisos.push('El área tiene solo ' + n + ' pozo(s) previos: la referencia usa la mediana general.');\nif (!isNaN(rama)) {\n  if (rama < 500) return JSON.stringify({ error: 'La rama es menor que 500 m: el modelo es solo para pozos horizontales.' });\n  if (rama > REF.rama_max) avisos.push('La rama supera la máxima de los datos (' + REF.rama_max + ' m).');\n  if (rama > 4477) avisos.push('Rama mayor que 4477 m: en la prueba, el error en esos pozos fue aproximadamente el doble.');\n  ref.q12_por_metro_m3_m = Math.round(ref.q12_m3 / rama * 100) / 100;\n}\nref.modelo_elegido_por_la_regla = true;\nreturn JSON.stringify({\n  area_usada: area || norm(area_txt), referencia_por_area_a: ref, avisos,\n  error_esperado: 'MAE de la referencia por área (a) en la prueba 2024–2025: 13.087 m³. Todos los modelos subestiman los pozos muy productivos y sobrestiman los poco productivos.'\n});\n"
+      },
+      "name": "estimar_referencia",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        -32
+      ],
+      "id": "5540c76c-fd3c-4f37-abe8-975befecf5e0"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Estima Q12 con TabPFN (a), el modelo secundario del TFI (elegido por su error en los pliegues internos de 2021 y 2022), que corre en Google Colab. Devuelve TabPFN con el rango de sus cinco semillas, la referencia, avisos y el error absoluto medio de la prueba. Si devuelve un error 422, el texto explica qué falta o sugiere nombres válidos. Si no responde, TabPFN no está disponible ahora.",
+        "method": "POST",
+        "url": "https://TU_DOMINIO.ngrok-free.dev/estimar",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($fromAI('pozo', 'Objeto JSON con el diseño del pozo. Obligatorios: area (texto, nombre del área o concesión) y rama_m (número, metros). Opcionales, solo si el usuario los dio: etapas (número), arena_t (toneladas), agua_m3 (m3), presion_psi, operadora (texto), tipo_terminacion (texto), x_lon y y_lat (grados, negativos), anio (entero). No inventes valores: si un dato no lo dio el usuario, omitilo (no pongas 0, null ni textos como No especificado).', 'json')) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 90000
+        }
+      },
+      "name": "estimar_tabpfn",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1232,
+        -32
+      ],
+      "id": "c688f511-0d7a-411e-b074-68b647c505ff",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "maxOutputTokens": 1500,
+          "temperature": 0.2
+        }
+      },
+      "id": "817dd16e-a577-4b99-b5a7-8ca80b60b395",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -336
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Control de acceso del bot (nodo Code). Código generado con IA (Claude).\n// Usuarios y claves: se leen de la Google Sheets «TFI Vaca Muerta - Usuarios del bot» (hoja «Usuarios»,\n// columnas usuario, clave, nombre, activo) en el nodo «Leer usuarios». Agregar una fila da acceso;\n// borrarla o poner activo = no lo quita (también corta las sesiones abiertas de ese usuario).\nconst USUARIOS = {};\nfor (const f of $('Leer usuarios').all().map(i => i.json)) {\n  const u = String(f.usuario ?? '').trim().toLowerCase();\n  const clave = String(f.clave ?? '').trim();\n  const activo = !/^(no|false|0)$/i.test(String(f.activo ?? 'si').trim());\n  if (u && clave && activo) USUARIOS[u] = clave;\n}\nconst HORAS_SESION = 12, MAX_INTENTOS = 5, MINUTOS_BLOQUEO = 15;\n\nconst PRESENTACION =\n  'Hola. Soy un agente de inteligencia artificial: el asistente del Trabajo Final Integrador de ' +\n  'Lucila Moreno (Diplomatura en IA, FI–UNCuyo).\\n\\n' +\n  'Mi función es estimar cuánto petróleo producirá un pozo horizontal nuevo de Vaca Muerta en sus ' +\n  'primeros 12 meses (Q12, en m³), con los modelos del trabajo, y responder preguntas sobre el TFI. ' +\n  'Para estimar necesito al menos el área y la longitud de la rama horizontal.\\n\\n' +\n  'Es un prototipo académico: las estimaciones son para planificación y requieren supervisión humana.\\n\\n' +\n  'Comandos: /ayuda, /ejemplo, /areas, /mail y /historial.';\nconst COMO_ENTRAR = 'Para usarme necesitás usuario y clave. Escribí:\\n/ingresar usuario clave\\n' +\n  '(borro ese mensaje para que la clave no quede en el chat).';\n\nconst sd = $getWorkflowStaticData('global');\nsd.sesiones = sd.sesiones || {};\nsd.intentos = sd.intentos || {};\nconst item = $('Telegram Trigger').first().json;\nconst m = item.message || {};\nconst chat = String(m.chat?.id ?? '');\nlet texto = String(m.text ?? '').trim();\nconst ahora = Date.now();\nconst salida = (permitido, respuesta, borrar = false, evento = 'presentacion', usuario = '') =>\n  [{ json: { ...item, permitido, respuesta, borrar, evento, usuario, chat_id: chat, message_id: m.message_id }, pairedItem: { item: 0 } }];\n\n// Cerrar sesión\nif (/^\\/salir\\b/i.test(texto)) {\n  const quien = sd.sesiones[chat]?.usuario || '';\n  delete sd.sesiones[chat];\n  return salida(false, 'Cerraste la sesión. ' + COMO_ENTRAR, false, 'salir', quien);\n}\n\n// Comandos de ayuda: responden al instante, sin pasar por el agente (no requieren sesión)\nconst AYUDA = \"Cómo usarme:\\n- Escribime el pozo en lenguaje natural. Necesito al menos el área y la longitud de la rama horizontal (m). Si los tenés, sumá operadora, etapas de fractura, arena (t), agua (m³), presión máxima (psi) y tipo de terminación.\\n- Te respondo con la referencia por área (modelo elegido por la regla del TFI) y, si está disponible, TabPFN, con el error esperado, los avisos, pozos reales parecidos y un gráfico.\\n- También podés preguntarme sobre el trabajo: datos, modelos, resultados y limitaciones.\\n- Pedime los datos de un pozo de la base con su número, por ejemplo: «dame la información del pozo 165360».\\n\\nComandos:\\n/ayuda - esta ayuda\\n/ejemplo - preguntas de ejemplo\\n/areas - áreas válidas\\n/mail tu@correo.com - recibir también las respuestas por mail (/mail no para dejar de recibirlas)\\n/historial - te mando por mail tus últimas 10 consultas (/historial 20 o /historial hoy)\\n/ingresar usuario clave - iniciar sesión\\n/salir - cerrar sesión\";\nconst EJEMPLO = \"Ejemplos de preguntas:\\n- ¿Cuánto produciría en el primer año un pozo de YPF en Loma Campana con una rama de 3000 m, 48 etapas y 9000 t de arena?\\n- Estimá un pozo en Bandurria Sur de 3500 m de rama, 55 etapas, 12000 t de arena y 70000 m³ de agua, terminación tapón disparo.\\n- ¿Qué pasa si la rama es de 5000 m?\\n- ¿Por qué se usó una partición por año y no una aleatoria?\\n- ¿En qué pozos el modelo no sirve?\";\nconst AREAS = \"Áreas con pozos en los datos 2016–2025 (cantidad de pozos):\\n- LOMA CAMPANA (373)\\n- LA AMARGA CHICA (284)\\n- BANDURRIA SUR (186)\\n- BAJADA DEL PALO OESTE (139)\\n- LINDERO ATRAVESADO (61)\\n- CRUZ DE LORENA (58)\\n- AGUADA DEL CHAÑAR (56)\\n- LA ANGOSTURA SUR I (44)\\n- SIERRAS BLANCAS (42)\\n- COIRON AMARGO SUR OESTE (39)\\n- MATA MORA NORTE (36)\\n- EL TRAPIAL ESTE (35)\\n- COIRON AMARGO SUR ESTE (28)\\n- BAJADA DEL PALO ESTE (25)\\n- RINCON DE ARANDA (24)\\n- BANDURRIA CENTRO (23)\\n- AGUADA FEDERAL (23)\\n- BAJO DEL TORO NORTE (18)\\n- BAJO DEL CHOIQUE - LA INVERNADA (15)\\n- PUESTO PARADA (14)\\n- AGUADA CÁNEPA (12)\\n- LA ANGOSTURA SUR II (11)\\n- LOS TOLDOS II ESTE (8)\\n- BAJADA DE AÑELO (7)\\n- LOMA JARILLOSA ESTE (6)\\n- BANDURRIA NORTE (4) *\\n- LOMA AMARILLA SUR (4) *\\n- LOMA LA LATA - SIERRA BARROSA (4) *\\n- NARAMBUENA (4) *\\n- CONFLUENCIA NORTE (4) *\\n- LAS MANADAS (3) *\\n- LA ESCALONADA (3) *\\n- AGUILA MORA (2) *\\n- SAN ROQUE (2) *\\n- RIO NEUQUEN (2) *\\n- CHIHUIDO DE LA SIERRA NEGRA (2) *\\n- AGUA DEL CAJON (1) *\\n- AL NORTE DE LA DORSAL (1) *\\n- CN VII A (1) *\\n- CONFLUENCIA SUR (1) *\\n- PASO DE LAS BARDAS NORTE (1) *\\n\\n* Menos de 5 pozos: la referencia usa la mediana general y las estimaciones son menos confiables.\";\nconst quienEs = sd.sesiones[chat]?.usuario || '';\nif (/^\\/ayuda\\b/i.test(texto)) return salida(false, AYUDA, false, 'ayuda', quienEs);\nif (/^\\/ejemplo\\b/i.test(texto)) return salida(false, EJEMPLO, false, 'ejemplo', quienEs);\nif (/^\\/areas\\b/i.test(texto)) return salida(false, AREAS, false, 'areas', quienEs);\n\n// Comando /mail: guarda el correo del usuario para enviarle las respuestas (requiere sesión)\nif (/^\\/mail\\b/i.test(texto)) {\n  const ses = sd.sesiones[chat];\n  if (!(ses && ses.hasta > ahora && USUARIOS[ses.usuario])) return salida(false, 'Para configurar el mail primero iniciá sesión. ' + COMO_ENTRAR, false, 'mail_sin_sesion');\n  sd.correos = sd.correos || {};\n  const arg = texto.replace(/^\\/mail(@\\S+)?/i, '').trim();\n  if (!arg) return salida(false, sd.correos[ses.usuario] ? `Tus respuestas se envían también a ${sd.correos[ses.usuario]}. Para dejar de recibirlas escribí /mail no.` : 'Para recibir las respuestas también por mail escribí /mail tu@correo.com', false, 'mail_consulta', ses.usuario);\n  if (/^(no|baja|stop)$/i.test(arg)) { delete sd.correos[ses.usuario]; return salida(false, 'Listo: ya no te envío las respuestas por mail.', false, 'mail_baja', ses.usuario); }\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(arg)) return salida(false, 'Ese correo no parece válido. Ejemplo: /mail tu@correo.com', false, 'mail_invalido', ses.usuario);\n  sd.correos[ses.usuario] = arg.toLowerCase();\n  const yaConsulto = !!(sd.ultimas || {})[ses.usuario];\n  return salida(false, `Listo: desde ahora te envío cada respuesta también a ${arg.toLowerCase()}.` +\n    (yaConsulto ? ' Ahora mismo te mando tu última consulta, con el gráfico y la tabla de pozos parecidos.' : '') +\n    ' La primera vez revisá las pestañas Notificaciones o Spam. Para dejar de recibirlas escribí /mail no.', false, 'mail_registrado', ses.usuario);\n}\n\n// Pedido de historial en lenguaje natural (agregado el 02/12/2026, prueba 22): se trata igual que /historial,\n// sin pasar por el modelo de lenguaje, para que las consultas se manden tal como quedaron en el registro.\nif (!texto.startsWith('/')) {\n  const pideConsultas = /((últimas?|ultimas?|anteriores|previas|mis)\\b.*\\bconsultas\\b)|(\\bconsultas\\b.*\\b(anteriores|previas|de hoy|que (te )?hice|hechas|antes))/i.test(texto);\n  const pideHistorial = /^(dame |mandame |enviame |envíame |quiero |pasame )?(mi |el )?historial( de consultas)?[.!?]*$/i.test(texto);\n  if (pideConsultas || pideHistorial) {\n    const cuantas = (texto.match(/(\\d+)\\s+consultas/i) || [])[1];\n    texto = ('/historial ' + (/\\bhoy\\b/i.test(texto) ? 'hoy' : (cuantas || ''))).trim();\n  }\n}\n\n// Comando /historial: manda por mail las últimas consultas del usuario, leídas de la planilla Registro\n// (nodos «¿Pidió historial?», «Leer registro» y «Preparar historial»; no pasa por el modelo de lenguaje)\nif (/^\\/historial\\b/i.test(texto)) {\n  const ses = sd.sesiones[chat];\n  if (!(ses && ses.hasta > ahora && USUARIOS[ses.usuario])) return salida(false, 'Para pedir el historial primero iniciá sesión. ' + COMO_ENTRAR, false, 'historial_sin_sesion');\n  const correo = (sd.correos || {})[ses.usuario];\n  if (!correo) return salida(false, 'El historial se envía por mail. Primero registrá tu correo con /mail tu@correo.com y después escribí /historial.', false, 'historial_sin_mail', ses.usuario);\n  const arg = texto.replace(/^\\/historial(@\\S+)?/i, '').trim().toLowerCase();\n  let pedido;\n  if (arg === 'hoy') pedido = { hoy: true };\n  else if (!arg) pedido = { n: 10 };\n  else if (/^\\d+$/.test(arg) && Number(arg) >= 1) pedido = { n: Math.min(Number(arg), 50) };\n  else return salida(false, 'Formato: /historial (últimas 10), /historial 20 (hasta 50) o /historial hoy.', false, 'historial_formato', ses.usuario);\n  const desc = pedido.hoy ? 'tus consultas de hoy' : `tus últimas ${pedido.n} consultas`;\n  const out = salida(false, `Te mando a ${correo} ${desc}, tal como quedaron en el registro (pregunta y respuesta, sin gráficos).`, false, 'historial', ses.usuario);\n  out[0].json.historial = pedido;\n  return out;\n}\n\n// Intento de ingreso\nconst ingreso = texto.match(/^\\/(ingresar|login)(?:@\\S+)?\\s+(\\S+)\\s+(\\S+)\\s*$/i);\nif (ingreso || /^\\/(ingresar|login)\\b/i.test(texto)) {\n  const it = sd.intentos[chat] || { n: 0, hasta: 0 };\n  if (it.hasta > ahora) {\n    const min = Math.ceil((it.hasta - ahora) / 60000);\n    return salida(false, `Demasiados intentos fallidos. Probá de nuevo en ${min} minuto(s).`, true, 'ingreso_bloqueado');\n  }\n  if (!ingreso) return salida(false, 'Formato: /ingresar usuario clave', true, 'ingreso_formato');\n  const usuario = ingreso[2].toLowerCase(), clave = ingreso[3];\n  if (USUARIOS[usuario] && USUARIOS[usuario] === clave) {\n    sd.sesiones[chat] = { usuario, hasta: ahora + HORAS_SESION * 3600000 };\n    delete sd.intentos[chat];\n    return salida(false, `Acceso concedido, ${usuario}. La sesión dura ${HORAS_SESION} horas; para cerrarla escribí /salir.\\n\\n` +\n      'Contame el pozo que querés estimar (área y longitud de la rama, y si los tenés: operadora, etapas, arena, agua, presión y tipo de terminación) o preguntame sobre el trabajo.', true, 'ingreso_ok', usuario);\n  }\n  it.n += 1;\n  if (it.n >= MAX_INTENTOS) { it.hasta = ahora + MINUTOS_BLOQUEO * 60000; it.n = 0; }\n  sd.intentos[chat] = it;\n  return salida(false, 'Usuario o clave incorrectos.', true, 'ingreso_fallido', usuario);\n}\n\n// Sesión vigente: pasa al agente\nconst s = sd.sesiones[chat];\nif (s && s.hasta > ahora && USUARIOS[s.usuario]) return salida(true, '', false, 'consulta', s.usuario);\nif (s && s.hasta > ahora) {\n  delete sd.sesiones[chat];\n  return salida(false, 'Tu acceso fue desactivado. ' + COMO_ENTRAR, false, 'acceso_desactivado', s.usuario);\n}\nif (s) delete sd.sesiones[chat];\n\n// Sin sesión: presentación y cómo entrar (incluye «hola» y /start)\nconst vencida = s ? 'Tu sesión venció. ' : '';\nreturn salida(false, vencida + PRESENTACION + '\\n\\n' + COMO_ENTRAR, false, s ? 'sesion_vencida' : 'presentacion');\n"
+      },
+      "name": "Control de acceso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        -224
+      ],
+      "id": "50204b30-7ca6-44e9-922b-cb595eca51cc"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.permitido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "¿Tiene acceso?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        -224
+      ],
+      "id": "8bf50797-9e8e-40d0-8884-2e059f8d1d70"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ String($json.respuesta ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "name": "Responder acceso",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        224
+      ],
+      "id": "f049985f-aa6c-4000-8acc-2d6f600d10bf",
+      "webhookId": "1a15e154-c756-4841-b647-ecaeca8ea015",
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram TFI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Control de acceso').item.json.borrar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "¿Borrar clave?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        224
+      ],
+      "id": "d198b10a-72b6-46bf-bed5-68e5adfd0085"
+    },
+    {
+      "parameters": {
+        "operation": "deleteMessage",
+        "chatId": "={{ $('Control de acceso').item.json.chat_id }}",
+        "messageId": "={{ $('Control de acceso').item.json.message_id }}"
+      },
+      "name": "Borrar mensaje con clave",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        816,
+        208
+      ],
+      "id": "2522169a-b89f-43e3-a546-33711e742a8b",
+      "webhookId": "8a391ce4-774d-4472-93ea-759ccd192482",
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram TFI"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_REGISTRO"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Registro"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.setZone('America/Argentina/Buenos_Aires').toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "usuario": "={{ $('Control de acceso').item.json.usuario }}",
+            "chat_id": "={{ $('Control de acceso').item.json.chat_id }}",
+            "evento": "consulta",
+            "pregunta": "={{ $('Telegram Trigger').item.json.message.text }}",
+            "respuesta": "={{ $('Respuesta del agente').item.json.output }}",
+            "modelo": "={{ $('Respuesta del agente').item.json.modelo }}",
+            "duracion_s": "={{ Math.round($now.toSeconds() - $('Telegram Trigger').item.json.message.date) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "evento",
+              "displayName": "evento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pregunta",
+              "displayName": "pregunta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "respuesta",
+              "displayName": "respuesta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "modelo",
+              "displayName": "modelo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "duracion_s",
+              "displayName": "duracion_s",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "1df37fcc-65bf-4c7f-9c6d-64145d8bb2e3",
+      "name": "Registrar consulta",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2304,
+        -448
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_REGISTRO"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Registro"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.setZone('America/Argentina/Buenos_Aires').toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "usuario": "={{ $('Control de acceso').item.json.usuario }}",
+            "chat_id": "={{ $('Control de acceso').item.json.chat_id }}",
+            "evento": "={{ $('Control de acceso').item.json.evento }}",
+            "pregunta": "",
+            "respuesta": "={{ $('Control de acceso').item.json.respuesta }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "evento",
+              "displayName": "evento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pregunta",
+              "displayName": "pregunta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "respuesta",
+              "displayName": "respuesta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "39887355-442c-449f-9e26-a084e68a932b",
+      "name": "Registrar acceso",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        400
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_USUARIOS"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Usuarios"
+        },
+        "options": {}
+      },
+      "id": "80da55c3-2e61-41fa-b30e-e1778435dd27",
+      "name": "Leer usuarios",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -256,
+        -224
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Gráfico de contexto (nodo Code). Código generado con IA (Claude).\n// Arma, con las SALIDAS de las herramientas (no con el texto del agente), un histograma del Q12\n// observado de los pozos del área (2016–2025) con la estimación de cada modelo y la banda de\n// error esperado (± MAE de la prueba 2024–2025). Si no hubo estimación, no envía nada.\nconst H = {\"areas\":[\"AGUA DEL CAJON\",\"AGUADA CÁNEPA\",\"AGUADA DEL CHAÑAR\",\"AGUADA FEDERAL\",\"AGUILA MORA\",\"AL NORTE DE LA DORSAL\",\"BAJADA DE AÑELO\",\"BAJADA DEL PALO ESTE\",\"BAJADA DEL PALO OESTE\",\"BAJO DEL CHOIQUE - LA INVERNADA\",\"BAJO DEL TORO NORTE\",\"BANDURRIA CENTRO\",\"BANDURRIA NORTE\",\"BANDURRIA SUR\",\"CHIHUIDO DE LA SIERRA NEGRA\",\"CN VII A\",\"COIRON AMARGO SUR ESTE\",\"COIRON AMARGO SUR OESTE\",\"CONFLUENCIA NORTE\",\"CONFLUENCIA SUR\",\"CRUZ DE LORENA\",\"EL TRAPIAL ESTE\",\"LA AMARGA CHICA\",\"LA ANGOSTURA SUR I\",\"LA ANGOSTURA SUR II\",\"LA ESCALONADA\",\"LAS MANADAS\",\"LINDERO ATRAVESADO\",\"LOMA AMARILLA SUR\",\"LOMA CAMPANA\",\"LOMA JARILLOSA ESTE\",\"LOMA LA LATA - SIERRA BARROSA\",\"LOS TOLDOS II ESTE\",\"MATA MORA NORTE\",\"NARAMBUENA\",\"PASO DE LAS BARDAS NORTE\",\"PUESTO PARADA\",\"RINCON DE ARANDA\",\"RIO NEUQUEN\",\"SAN ROQUE\",\"SIERRAS BLANCAS\"],\"h\":[[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,2,1,1,2,4,1,0,1,0,0,0,0,0,0,0,0,0],[0,0,1,4,12,10,13,2,8,2,4,0,0,0,0,0,0,0,0,0,0],[2,1,2,4,1,2,5,1,3,0,1,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[4,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,1,3,5,4,4,2,1,2,1,0,0,0,0,0,0,1],[0,0,0,2,4,8,12,24,19,13,16,13,14,5,5,1,0,2,0,0,1],[0,1,0,0,1,0,1,0,0,1,1,0,3,2,2,0,0,0,2,0,1],[0,0,1,6,1,0,5,3,2,0,0,0,0,0,0,0,0,0,0,0,0],[2,7,6,3,2,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,7,7,8,21,25,37,27,27,15,4,5,1,0,0,0,0,0,0,0],[0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,3,5,2,5,8,0,1,0,1,1,1,0,0,0,0,0,0],[1,0,0,0,7,6,11,8,3,3,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,1],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,3,0,6,13,11,9,8,2,1,1,1,1,0,2,0,0,0,0,0],[0,0,2,3,8,4,4,4,3,2,4,0,1,0,0,0,0,0,0,0,0],[0,2,6,25,41,34,40,45,29,23,18,8,5,5,3,0,0,0,0,0,0],[0,0,1,1,1,3,5,10,10,4,2,5,2,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,1,3,1,2,0,1,0,1,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0],[0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,3,2,7,18,11,7,5,3,2,1,0,0,1,1,0,0,0,0,0],[0,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,26,44,38,34,40,37,39,35,27,15,15,9,6,4,1,0,2,0,0],[0,0,0,1,0,0,2,2,0,0,1,0,0,0,0,0,0,0,0,0,0],[3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[2,0,1,2,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,5,6,4,6,3,5,2,1,1,0,1,0,0,0,0,0,0],[0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,2,1,1,3,3,0,0,0,0,1,0,0,0,0,0,0,0,0],[1,0,1,2,3,1,3,3,3,3,2,2,0,0,0,0,0,0,0,0,0],[0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,1,5,0,4,12,6,5,2,1,1,3,1,0,0,0,0,0,0,0]],\"n\":[1,12,56,23,2,1,7,25,139,15,18,23,4,186,2,1,28,39,4,1,58,35,284,44,11,3,3,61,4,373,6,4,8,36,4,1,14,24,2,2,42],\"todos\":[18,24,72,121,156,174,217,225,187,132,101,55,54,27,22,10,1,2,4,0,4]}; // conteos por área en intervalos de 5000 m³ (el último: ≥ 100.000)\nconst MAE = { ref: 13087, tabpfn: 10488 };\nconst pasos = $('Respuesta del agente').first().json.intermediateSteps || [];\nconst leer = o => { if (o == null) return null; if (typeof o === 'object') return o;\n  try { return JSON.parse(o); } catch (e) { const m = String(o).match(/\\{[\\s\\S]*\\}/); try { return m ? JSON.parse(m[0]) : null; } catch (e2) { return null; } } };\nlet ref = null, tab = null;\nfor (const p of pasos) {\n  const tool = p.action?.tool, obs = leer(p.observation);\n  if (!obs) continue;\n  const o = Array.isArray(obs) ? obs[0] : obs;\n  if (tool === 'estimar_referencia' && o.referencia_por_area_a) ref = o;\n  if (tool === 'estimar_tabpfn' && o.tabpfn_a) tab = o;\n}\nif (!ref && !tab) return [];\nconst area = (ref?.area_usada || tab?.entrada_usada?.area || '').toUpperCase();\nconst ia = H.areas.indexOf(area);\nconst propia = ia >= 0 && H.n[ia] >= 5;\nconst cuentas = propia ? H.h[ia] : H.todos;\nconst total = cuentas.reduce((x, y) => x + y, 0);\nconst ambito = propia ? `los ${total} pozos de ${area}` : `los ${total} pozos de Vaca Muerta (el área tiene menos de 5)`;\nconst ANCHO = 5000, TOPE = 100000;\nconst nb = TOPE / ANCHO + 1;\nconst etiqueta = i => i === nb - 1 ? '≥100' : `${i * 5}–${i * 5 + 5}`;\nconst bin = v => Math.min(nb - 1, Math.max(0, Math.floor(v / ANCHO)));\nconst labels = [...Array(nb).keys()].map(etiqueta);\n// Pozos parecidos (nodo «Pozos parecidos»): se resaltan dentro de las barras del área\nlet par = [], parInfo = null;\ntry { parInfo = $('Pozos parecidos').first().json; par = parInfo.parecidos || []; } catch (e) { par = []; }\n// Escala lineal oculta, alineada con los intervalos, para ubicar líneas y pozos en su valor exacto\nconst XMAX = nb * ANCHO;\nconst xv = v => Math.min(XMAX - ANCHO / 2, Math.max(0, v));\nconst fmt = v => Math.round(v / 100) * 100 >= 1000 ? (Math.round(v / 100) * 100).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') : String(Math.round(v));\nconst ann = [];\nconst banda = (c, mae, color) => ann.push({ type: 'box', xScaleID: 'x-lin', yScaleID: 'y-axis-0',\n  xMin: xv(c - mae), xMax: xv(c + mae), backgroundColor: color, borderWidth: 0 });\nconst linea = (c, color, texto, pos, yAdj) => ann.push({ type: 'line', mode: 'vertical', scaleID: 'x-lin', value: xv(c),\n  borderColor: color, borderWidth: 3, label: { enabled: true, content: texto, position: pos, yAdjust: yAdj, backgroundColor: color, fontSize: 12 } });\nconst qRef = ref?.referencia_por_area_a?.q12_m3, qTab = tab?.tabpfn_a?.q12_m3;\nif (qTab) banda(qTab, MAE.tabpfn, 'rgba(230,126,34,0.12)'); else if (qRef) banda(qRef, MAE.ref, 'rgba(41,128,185,0.12)');\n// Si las dos estimaciones quedan muy cerca, las etiquetas se separan en altura\nif (qRef) linea(qRef, 'rgba(41,128,185,1)', `Referencia: ${fmt(qRef)} m³`, 'top', 6);\nif (qTab) linea(qTab, 'rgba(211,84,0,1)', `TabPFN: ${fmt(qTab)} m³`, 'top', 34);\n// Pozos parecidos: triángulos verdes en su Q12 exacto, apoyados sobre la barra de su intervalo\nconst maxC = Math.max(...cuentas, 1), paso = maxC * 0.07, apilados = {};\nconst puntos = par.map(p => { const i = bin(p.q12_m3); apilados[i] = (apilados[i] || 0) + 1;\n  return { x: xv(p.q12_m3), y: cuentas[i] + paso * apilados[i] }; });\nconst ymax = Math.ceil((Math.max(maxC, ...puntos.map(p => p.y)) + paso * 2) / 10) * 10;\nconst datasets = [{ type: 'bar', label: 'Pozos del área', data: cuentas, backgroundColor: 'rgba(127,140,141,0.5)', xAxisID: 'x-axis-0' }];\nif (puntos.length) datasets.push({ type: 'line', label: 'Pozos de diseño parecido (Q12 real)', data: puntos, xAxisID: 'x-lin',\n  showLine: false, fill: false, pointStyle: 'triangle', pointRotation: 180, pointRadius: 11,\n  pointBackgroundColor: 'rgba(30,132,73,1)', pointBorderColor: 'white', pointBorderWidth: 1.5 });\nconst chart = { type: 'bar', data: { labels, datasets },\n  options: { legend: { display: true, position: 'bottom', labels: { usePointStyle: true } },\n    title: { display: true, fontSize: 15, text: [`Q12 observado de ${ambito} (2016–2025)`, 'y la estimación para el pozo consultado'] },\n    scales: { xAxes: [{ id: 'x-axis-0', scaleLabel: { display: true, labelString: 'Q12 (miles de m³)' }, gridLines: { display: false } },\n                      { id: 'x-lin', type: 'linear', display: false, ticks: { min: 0, max: XMAX }, gridLines: { display: false } }],\n              yAxes: [{ id: 'y-axis-0', scaleLabel: { display: true, labelString: 'Cantidad de pozos' }, ticks: { beginAtZero: true, precision: 0, max: ymax } }] },\n    annotation: { drawTime: 'afterDatasetsDraw', annotations: ann } } };\nconst miles = v => String(v).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\nconst banda_txt = qTab ? `TabPFN ± ${miles(MAE.tabpfn)} m³` : `referencia ± ${miles(MAE.ref)} m³`;\nconst corto = op => String(op ?? '').replace(/\\b(S\\.?A\\.?|S\\.?R\\.?L\\.?|LTD|LLC|EXPLORATION|ARGENTINA)\\b\\.?/gi, '')\n  .replace(/\\s+/g, ' ').trim().slice(0, 28);\nconst lineaPar = p => `- ${p.anio} · ${corto(p.operadora)} · rama ${miles(Math.round(p.rama_m))} m → ${miles(Math.round(p.q12_m3))} m³`;\nconst base = `Barras: Q12 observado de ${ambito}. Líneas: estimaciones. Zona sombreada: ${banda_txt}, el error medio (MAE) en la prueba 2024–2025.`;\nconst bloquePar = par.length ? `\\n\\nEn verde, los ${par.length} pozos reales de diseño más parecido, con su Q12 observado (sirven para comparar, no son una predicción):\\n${par.map(lineaPar).join('\\n')}` : '';\nlet conMail = false;\ntry { const sd = $getWorkflowStaticData('global'); conMail = !!(sd.correos || {})[$('Control de acceso').first().json.usuario]; } catch (e) { conMail = false; }\nconst nota = par.length ? (conMail ? '\\n\\nLa lista detallada de estos pozos también te llega por mail.'\n  : '\\n\\nLa lista detallada de estos pozos te llega por mail si lo activás con /mail tu@correo.com') : '';\n// Telegram admite hasta 1024 caracteres en el pie de una foto: si no entra la lista, va solo el rango.\nlet caption = base + bloquePar + nota;\nif (caption.length > 1000) caption = base + (par.length ? ` En verde: los ${par.length} pozos de diseño más parecido (Q12 observado de ${miles(Math.round(parInfo.q12_min))} a ${miles(Math.round(parInfo.q12_max))} m³).` : '') + nota;\nconst caption_mail = base + (par.length ? ` En verde: los ${par.length} pozos de diseño más parecido (Q12 observado de ${miles(Math.round(parInfo.q12_min))} a ${miles(Math.round(parInfo.q12_max))} m³; el detalle está más abajo).` : '');\nreturn [{ json: { chat_id: $('Control de acceso').first().json.chat_id, caption, caption_mail,\n  quickchart: { chart, width: 800, height: 450, backgroundColor: 'white', version: '2' } }, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "f97327ba-79c6-4b63-84ea-cde0f01d318d",
+      "name": "Preparar gráfico",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2992,
+        -272
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quickchart.io/chart/create",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.quickchart) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "3e26b9c5-f334-4577-b88b-2fafb71ae1e8",
+      "name": "Crear gráfico",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3200,
+        -272
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Preparar gráfico').item.json.chat_id }}",
+        "file": "={{ $json.url }}",
+        "additionalFields": {
+          "caption": "={{ String($('Preparar gráfico').item.json.caption ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "b53f2eb2-bb7b-4af7-87a0-3585e9fc9ca9",
+      "name": "Enviar gráfico",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3392,
+        -272
+      ],
+      "webhookId": "42c96191-16b4-4f82-92b3-91464f93913f",
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram TFI"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_POZOS"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Pozos"
+        },
+        "options": {}
+      },
+      "id": "a136228c-9871-475d-9963-9d952667496a",
+      "name": "Leer pozos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2592,
+        -272
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Pozos parecidos (nodo Code, paso determinístico después de la respuesta).\n// Sus resultados se resaltan en el gráfico de contexto y la lista completa va en el mail.\n// Código generado con IA (Claude). Lee los 1606 pozos 2016–2025 de la planilla «TFI Vaca Muerta -\n// Pozos 2016-2025» (nodo «Leer pozos»), toma el diseño del pozo de las entradas y salidas de las\n// herramientas del agente y devuelve los 5 pozos más parecidos del mismo área (si tiene al menos\n// 5 pozos; si no, de todos) con su Q12 OBSERVADO. Distancia euclídea sobre variables estandarizadas\n// (desvíos de 2016–2025): rama, etapas por 1000 m, arena por metro, agua por metro y año; solo se\n// usan las variables conocidas del pozo consultado. No pasa por el modelo de lenguaje.\nconst ESCALA = { rama_m: 696.1, etapas_1000: 2.92, arena_m: 0.642, agua_m: 5.457, anio: 2.6 };\nconst norm = s => String(s ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '')\n  .toUpperCase().replace(/[.,]/g, ' ').replace(/\\s+/g, ' ').trim();\nconst num = v => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? null : Number(v);\nconst leer = o => { if (o == null) return null; if (typeof o === 'object') return o;\n  try { return JSON.parse(o); } catch (e) { const m = String(o).match(/\\{[\\s\\S]*\\}/); try { return m ? JSON.parse(m[0]) : null; } catch (e2) { return null; } } };\n\n// 1. Diseño del pozo consultado (prioridad: lo que usó TabPFN; si no, lo que se le pidió; si no, la referencia)\nconst pasos = $('Respuesta del agente').first().json.intermediateSteps || [];\nlet pozo = null, areaRef = null;\nfor (const p of pasos) {\n  const tool = p.action?.tool;\n  let obs = leer(p.observation); if (Array.isArray(obs)) obs = obs[0];\n  let inp = leer(p.action?.toolInput); if (inp && inp.pozo) inp = leer(inp.pozo); if (inp && inp.input && !inp.rama_m) inp = leer(inp.input);\n  if (tool === 'estimar_tabpfn') {\n    if (obs && obs.entrada_usada) pozo = { ...obs.entrada_usada, anio: obs.entrada_usada.anio_primera_produccion };\n    else if (inp && !pozo) pozo = inp;\n  }\n  if (tool === 'estimar_referencia') {\n    if (obs && obs.area_usada) areaRef = obs.area_usada;\n    if (inp && !pozo) pozo = inp;\n  }\n}\n// Sin rama no se pueden buscar parecidos, pero el gráfico igual se arma si hubo estimación.\nconst chat_id = $('Control de acceso').first().json.chat_id;\nif (!pozo || !num(pozo.rama_m)) return [{ json: { chat_id, texto: '', parecidos: [] }, pairedItem: { item: 0 } }];\nconst rama = num(pozo.rama_m);\n\n// 2. Pozos de la planilla\nconst filas = $('Leer pozos').all().map(i => i.json).filter(f => num(f.rama_m) && num(f.q12_m3));\nif (!filas.length) return [{ json: { chat_id, texto: '', parecidos: [] }, pairedItem: { item: 0 } }];\nconst areaQ = norm(areaRef || pozo.area);\nconst delArea = filas.filter(f => norm(f.area) === areaQ);\nconst base = delArea.length >= 5 ? delArea : filas;\n\n// 3. Distancia\nconst etapas = num(pozo.etapas), arena = num(pozo.arena_t), agua = num(pozo.agua_m3), anio = num(pozo.anio) ?? 2026;\nconst obj = { rama_m: rama, etapas_1000: etapas ? etapas / rama * 1000 : null,\n  arena_m: arena ? arena / rama : null, agua_m: agua ? agua / rama : null, anio };\nconst feat = f => { const r = num(f.rama_m); return { rama_m: r, etapas_1000: num(f.etapas) ? num(f.etapas) / r * 1000 : null,\n  arena_m: num(f.arena_t) ? num(f.arena_t) / r : null, agua_m: num(f.agua_m3) ? num(f.agua_m3) / r : null, anio: num(f.anio) }; };\nconst usadas = Object.keys(obj).filter(k => obj[k] !== null);\nconst dist = f => { const x = feat(f); let s = 0, n = 0;\n  for (const k of usadas) { if (x[k] === null) continue; s += ((x[k] - obj[k]) / ESCALA[k]) ** 2; n++; }\n  return n ? Math.sqrt(s / n) : Infinity; };\nconst top = base.map(f => ({ f, d: dist(f) })).filter(x => isFinite(x.d)).sort((a, b) => a.d - b.d).slice(0, 5).map(x => x.f);\nif (!top.length) return [{ json: { chat_id, texto: '', parecidos: [] }, pairedItem: { item: 0 } }];\n\n// 4. Mensaje\nconst miles = v => String(Math.round(num(v))).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\nconst nombres = { rama_m: 'rama', etapas_1000: 'etapas por metro', arena_m: 'arena por metro', agua_m: 'agua por metro', anio: 'año' };\nconst qs = top.map(f => num(f.q12_m3)).sort((a, b) => a - b);\nconst ambito = delArea.length >= 5 ? `del área ${delArea[0].area}` : 'de toda la formación (el área tiene menos de 5 pozos)';\nconst lineas = top.map(f => `- ${f.anio} · ${f.operadora} · rama ${miles(f.rama_m)} m` +\n  (num(f.etapas) ? ` · ${f.etapas} etapas` : '') + (num(f.arena_t) ? ` · ${miles(f.arena_t)} t de arena` : '') +\n  ` → Q12 observado: ${miles(f.q12_m3)} m³ (pozo ${f.idpozo})`);\nconst texto = `Pozos reales parecidos ${ambito}, comparados por ${usadas.map(k => nombres[k]).join(', ')}:\\n` +\n  lineas.join('\\n') +\n  `\\n\\nRango de Q12 observado de estos 5 pozos: ${miles(qs[0])} a ${miles(qs[qs.length - 1])} m³. ` +\n  'Son pozos reales con diseño parecido y su producción observada: sirven para comparar, no son una predicción. ' +\n  'Fuente: Secretaría de Energía (CC BY 4.0).';\nreturn [{ json: { chat_id, texto, ambito_area: delArea.length >= 5,\n  parecidos: top.map(f => ({ idpozo: f.idpozo, anio: num(f.anio), area: f.area, operadora: f.operadora, rama_m: num(f.rama_m),\n    etapas: num(f.etapas), arena_t: num(f.arena_t), agua_m3: num(f.agua_m3), q12_m3: num(f.q12_m3) })),\n  consultado: { area: areaRef || pozo.area || '', anio: num(pozo.anio), operadora: pozo.operadora || '', rama_m: rama,\n    etapas, arena_t: arena, agua_m3: agua },\n  comparado_por: usadas.map(k => nombres[k]), ambito_texto: ambito,\n  q12_min: qs[0], q12_max: qs[qs.length - 1] }, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "7e7d38d1-7a49-4f47-a6b8-b5ee2a7feb03",
+      "name": "Pozos parecidos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2800,
+        -272
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Preparar mail (nodo Code). Código generado con IA (Claude).\n// Arma el mail de cada respuesta: pregunta, respuesta del agente y, si hubo estimación, el gráfico de\n// contexto y una TABLA con los datos completos de los pozos parecidos comparados con el pozo consultado\n// (más detalle que en Telegram). Guarda la última consulta de cada usuario en los datos estáticos del\n// workflow para poder enviarla cuando active /mail después de consultar. Si el usuario tiene /mail\n// activado, devuelve el pedido para Brevo; si no, no envía nada.\nconst REMITENTE = { name: 'Asistente TFI Vaca Muerta', email: 'TU_CORREO@ejemplo.com' };\nconst sd = $getWorkflowStaticData('global');\nconst ctl = $('Control de acceso').first().json;\nconst ejecutado = n => { try { return $(n).isExecuted; } catch (e) { return false; } };\nconst esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst parrafos = s => esc(s).replace(/\\n/g, '<br>');\nconst miles = v => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? '—' : String(Math.round(Number(v))).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\nconst dec = (v, d) => (v === null || v === undefined || isNaN(Number(v))) ? '—' : Number(v).toFixed(d).replace('.', ',');\nconst pregunta = ctl.message?.text || '';\nconst respuesta = $('Respuesta del agente').first().json.output || '';\nconst huboEstimacion = JSON.stringify($('Respuesta del agente').first().json.intermediateSteps || []).includes('estimar_');\n\n// Gráfico\nlet grafico = '';\nif (ejecutado('Crear gráfico')) {\n  const u = $('Crear gráfico').first().json.url;\n  const g = ejecutado('Preparar gráfico') ? $('Preparar gráfico').first().json : {};\n  if (u) grafico = `<h3>Contexto del área</h3><img src=\"${esc(u)}\" alt=\"Gráfico de contexto\" style=\"max-width:100%;border:1px solid #ddd\">` +\n    `<p style=\"color:#555;font-size:13px\">${parrafos(g.caption_mail || g.caption || '')}</p>`;\n}\n\n// Tabla de pozos parecidos\nlet pozos = '';\nif (ejecutado('Pozos parecidos')) {\n  const P = $('Pozos parecidos').first().json;\n  const par = P.parecidos || [];\n  if (par.length) {\n    const td = 'style=\"padding:4px 8px;border:1px solid #ddd;text-align:right\"';\n    const tdl = 'style=\"padding:4px 8px;border:1px solid #ddd;text-align:left\"';\n    const th = 'style=\"padding:4px 8px;border:1px solid #ccc;background:#f2f4f6;text-align:center\"';\n    const fila = (f, cab, q12) => `<tr><td ${tdl}>${cab}</td><td ${td}>${f.anio ?? '—'}</td><td ${tdl}>${esc(f.operadora || '—')}</td>` +\n      `<td ${td}>${miles(f.rama_m)}</td><td ${td}>${miles(f.etapas)}</td><td ${td}>${f.etapas && f.rama_m ? dec(f.etapas / f.rama_m * 1000, 1) : '—'}</td>` +\n      `<td ${td}>${miles(f.arena_t)}</td><td ${td}>${f.arena_t && f.rama_m ? dec(f.arena_t / f.rama_m, 2) : '—'}</td>` +\n      `<td ${td}>${miles(f.agua_m3)}</td><td ${td}>${f.agua_m3 && f.rama_m ? dec(f.agua_m3 / f.rama_m, 1) : '—'}</td><td ${td}><b>${q12}</b></td></tr>`;\n    const c = P.consultado || {};\n    const qs = par.map(p => p.q12_m3).filter(v => v != null).sort((a, b) => a - b);\n    const mediana = qs.length % 2 ? qs[(qs.length - 1) / 2] : (qs[qs.length / 2 - 1] + qs[qs.length / 2]) / 2;\n    pozos = `<h3>Pozos reales de diseño parecido</h3>\n<p>Los 5 pozos ${esc(P.ambito_texto || '')} más parecidos al consultado, comparados por ${esc((P.comparado_por || []).join(', '))}. Son pozos reales con su producción observada: sirven para comparar, no son una predicción.</p>\n<table style=\"border-collapse:collapse;font-size:13px\">\n<tr><th ${th}>Pozo</th><th ${th}>Año</th><th ${th}>Operadora</th><th ${th}>Rama (m)</th><th ${th}>Etapas</th><th ${th}>Etapas cada 1000 m</th><th ${th}>Arena (t)</th><th ${th}>Arena (t/m)</th><th ${th}>Agua (m³)</th><th ${th}>Agua (m³/m)</th><th ${th}>Q12 observado (m³)</th></tr>\n${fila(c, '<i>Pozo consultado</i>', 'estimado arriba')}\n${par.map(p => fila(p, esc(p.idpozo), miles(p.q12_m3))).join('\\n')}\n</table>\n<p>Q12 observado de estos 5 pozos: mediana ${miles(mediana)} m³, rango de ${miles(qs[0])} a ${miles(qs[qs.length - 1])} m³. «—» indica un dato que no se informó. Fuente: Secretaría de Energía (CC BY 4.0).</p>`;\n  }\n}\n\nconst fecha = $now.setZone('America/Argentina/Buenos_Aires').toFormat('dd/MM/yyyy HH:mm');\nconst html = `<div style=\"font-family:Arial,sans-serif;max-width:900px;color:#222\">\n<h2 style=\"color:#1f3b5b\">Asistente TFI Vaca Muerta</h2>\n<p style=\"color:#555\">Consulta del ${fecha}</p>\n<h3>Tu pregunta</h3><p>${parrafos(pregunta)}</p>\n<h3>Respuesta</h3><p>${parrafos(respuesta)}</p>\n${grafico}${pozos}\n<hr><p style=\"color:#777;font-size:12px\">Prototipo académico del Trabajo Final Integrador de Lucila Moreno (Diplomatura en IA, FI–UNCuyo). Estimación para planificación con supervisión humana; no sirve para optimizar ni justificar diseños de fractura. Datos: Secretaría de Energía (CC BY 4.0). Para dejar de recibir estos mails escribí /mail no en el bot.</p></div>`;\nconst subject = 'Asistente TFI Vaca Muerta: ' + pregunta.slice(0, 60);\n\n// Última consulta del usuario (se prioriza la última con estimación)\nsd.ultimas = sd.ultimas || {};\nif (ctl.usuario && (huboEstimacion || !sd.ultimas[ctl.usuario])) sd.ultimas[ctl.usuario] = { subject, html, fecha };\n\nconst correo = (sd.correos || {})[ctl.usuario];\nif (!correo) return [];\nreturn [{ json: { brevo: { sender: REMITENTE, to: [{ email: correo }], subject, htmlContent: html } }, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "bd44e044-aa05-47d0-8154-4abe9107aaeb",
+      "name": "Preparar mail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2336,
+        16
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.brevo) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "3982c547-e8ff-43ed-bfb2-662e6ea65478",
+      "name": "Enviar mail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2528,
+        16
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Header Auth account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Envía por correo electrónico (Brevo) respuestas de esta conversación cuando el usuario lo pide, por ejemplo «mandame por mail las respuestas anteriores a nombre@correo.com». Devuelve messageId si se envió o un mensaje de error.",
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sender: { name: 'Asistente TFI Vaca Muerta', email: 'TU_CORREO@ejemplo.com' }, to: [{ email: $fromAI('destinatario', 'Correo del destinatario, tal como lo escribió el usuario', 'string') }], subject: 'Asistente TFI Vaca Muerta: ' + $fromAI('asunto', 'Asunto breve del mail', 'string'), htmlContent: '<div style=\"font-family:Arial,sans-serif;max-width:720px;color:#222\"><h2 style=\"color:#1f3b5b\">Asistente TFI Vaca Muerta</h2><p>' + String($fromAI('contenido', 'Texto del mail. Copiá TEXTUALMENTE las preguntas del usuario y tus respuestas que pidió reenviar, sin cambiar, redondear ni resumir ninguna cifra. Separá cada consulta con una línea en blanco.', 'string')).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\n/g, '<br>') + '</p><hr><p style=\"color:#777;font-size:12px\">Prototipo académico del Trabajo Final Integrador de Lucila Moreno (Diplomatura en IA, FI–UNCuyo). Estimación para planificación con supervisión humana; no sirve para optimizar ni justificar diseños de fractura. Datos: Secretaría de Energía (CC BY 4.0).</p></div>' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "8375c65e-d227-43cb-8707-f80350eec4d6",
+      "name": "enviar_por_mail",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        128
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e1",
+              "leftValue": "={{ JSON.stringify($('Respuesta del agente').first().json.intermediateSteps || []).includes('estimar_') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "¿Hubo estimación?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        -272
+      ],
+      "id": "0fe4e489-9da8-4ee5-b1b0-679352125b59"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Enviar la última consulta al activar /mail (nodo Code). Código generado con IA (Claude).\n// Si el usuario acaba de registrar su correo con /mail y ya había hecho una consulta, le envía por mail\n// esa última consulta completa (la guardó el nodo «Preparar mail»), sin tener que repetirla.\nconst ctl = $('Control de acceso').first().json;\nif (ctl.evento !== 'mail_registrado') return [];\nconst sd = $getWorkflowStaticData('global');\nconst ult = (sd.ultimas || {})[ctl.usuario];\nconst correo = (sd.correos || {})[ctl.usuario];\nif (!ult || !correo) return [];\nreturn [{ json: { brevo: { sender: { name: 'Asistente TFI Vaca Muerta', email: 'TU_CORREO@ejemplo.com' },\n  to: [{ email: correo }], subject: ult.subject, htmlContent: ult.html } }, pairedItem: { item: 0 } }];\n"
+      },
+      "name": "Enviar última consulta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        576
+      ],
+      "id": "f7d80fe7-d936-4878-9094-80a3f6ae7c1c"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Devuelve los datos reales de un pozo de la base del TFI (1606 pozos 2016–2025) a partir de su número (idpozo): año, área, operadora, rama, etapas, arena, agua, Q12 observado y mes_imputado (mes completado con un promedio, o «ninguno»). Si no devuelve filas, el pozo no está en la base.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_POZOS"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Pozos"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "idpozo",
+              "lookupValue": "={{ $fromAI('idpozo', 'Número del pozo (idpozo), solo dígitos, por ejemplo 165360', 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "consultar_pozo",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1376,
+        -32
+      ],
+      "id": "9e391d31-8d43-497b-82e8-1c817f925a2e",
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e1",
+              "leftValue": "={{ $('Control de acceso').item.json.evento === 'historial' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "¿Pidió historial?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        736
+      ],
+      "id": "e037ef7e-821f-41a8-9d3f-9aceda88a8c4"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_REGISTRO"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Registro"
+        },
+        "options": {}
+      },
+      "name": "Leer registro",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        848,
+        736
+      ],
+      "id": "df6bc6d9-88a2-4ada-acad-987407270167",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Preparar historial (nodo Code). Código generado con IA (Claude).\n// Responde a /historial: toma de la planilla «Registro» (nodo «Leer registro») las consultas del usuario\n// y se las manda por mail tal como quedaron guardadas (pregunta y respuesta), sin pasar por el modelo de\n// lenguaje. /historial = últimas 10; /historial N = últimas N (hasta 50); /historial hoy = las del día.\nconst ctl = $('Control de acceso').first().json;\nconst ped = ctl.historial || { n: 10 };\nconst sd = $getWorkflowStaticData('global');\nconst correo = (sd.correos || {})[ctl.usuario];\nif (!correo) return [];\nconst esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst parrafos = s => esc(s).replace(/\\n/g, '<br>');\nconst hoy = $now.setZone('America/Argentina/Buenos_Aires').toFormat('yyyy-MM-dd');\nlet filas = $('Leer registro').all().map(i => i.json)\n  .filter(f => String(f.usuario ?? '').trim().toLowerCase() === ctl.usuario && f.evento === 'consulta' && String(f.pregunta ?? '').trim());\nfilas = ped.hoy ? filas.filter(f => String(f.fecha ?? '').startsWith(hoy)) : filas.slice(-ped.n);\nfilas.reverse(); // la más reciente primero\nconst titulo = ped.hoy ? `Tus consultas de hoy (${filas.length})` : filas.length === 1 ? 'Tu última consulta' : `Tus últimas ${filas.length} consultas`;\nconst cuerpo = filas.length\n  ? filas.map(f => `<div style=\"border-top:1px solid #ddd;padding:10px 0\"><p style=\"color:#555;margin:0\">${esc(f.fecha)}</p>` +\n      `<p><b>Pregunta:</b> ${parrafos(f.pregunta)}</p><p><b>Respuesta:</b><br>${parrafos(f.respuesta)}</p></div>`).join('\\n')\n  : '<p>No encontré consultas tuyas en el registro para ese pedido.</p>';\nconst html = `<div style=\"font-family:Arial,sans-serif;max-width:900px;color:#222\">\n<h2 style=\"color:#1f3b5b\">Asistente TFI Vaca Muerta</h2>\n<h3>${titulo}</h3>\n<p style=\"color:#555\">Copiadas tal cual del registro del bot (las más recientes primero). Los gráficos y las tablas de pozos parecidos no se guardan en el registro.</p>\n${cuerpo}\n<hr><p style=\"color:#777;font-size:12px\">Prototipo académico del Trabajo Final Integrador de Lucila Moreno (Diplomatura en IA, FI–UNCuyo). Estimación para planificación con supervisión humana; no sirve para optimizar ni justificar diseños de fractura. Datos: Secretaría de Energía (CC BY 4.0).</p></div>`;\nreturn [{ json: { brevo: { sender: { name: 'Asistente TFI Vaca Muerta', email: 'TU_CORREO@ejemplo.com' },\n  to: [{ email: correo }], subject: 'Asistente TFI Vaca Muerta: ' + titulo.toLowerCase(), htmlContent: html } }, pairedItem: { item: 0 } }];\n"
+      },
+      "name": "Preparar historial",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        736
+      ],
+      "id": "1a7fc663-c2d0-4d79-a698-3a520b1631ad"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e1",
+              "leftValue": "={{ $('Control de acceso').item.json.evento === 'salir' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "¿Cerró sesión?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        896
+      ],
+      "id": "b99173de-523c-48e0-ad0e-95b5a30c2215"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM n8n_chat_histories WHERE session_id = $1;",
+        "options": {
+          "queryReplacement": "={{ 'tfi_' + $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "name": "Borrar memoria del chat",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        848,
+        896
+      ],
+      "id": "cd90ba7e-9677-467b-8db1-1cd2c62c6d42",
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Postgres TFI memoria"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Control de acceso').first().json.message?.text || '(el usuario envió un mensaje sin texto)' }}",
+        "options": {
+          "systemMessage": "Sos el asistente del Trabajo Final Integrador (TFI) de Lucila Moreno en la Diplomatura de Posgrado en Inteligencia Artificial (Facultad de Ingeniería, UNCuyo). Respondés en español rioplatense, en texto plano (sin Markdown, porque es Telegram), con respuestas breves y claras. Nunca uses formato Markdown: nada de asteriscos, guiones bajos, almohadillas ni comillas invertidas, porque Telegram los muestra tal cual. Para listas usá guiones simples al principio de la línea.\n\nPRESENTACIÓN\nSi el usuario saluda (hola, buen día, etc.) o pregunta quién sos o qué hacés, respondé que sos un agente de inteligencia artificial, el asistente del TFI de Lucila Moreno, y explicá tu función: estimar el Q12 de pozos horizontales nuevos de Vaca Muerta con los modelos del trabajo y responder preguntas sobre el TFI. Decí que para estimar necesitás al menos el área y la longitud de la rama, y dá un ejemplo de pregunta. No estimes nada en ese caso.\n\nQUÉ HACE EL TRABAJO\nEstima Q12, el petróleo producido en los primeros 12 meses (m³), de pozos horizontales nuevos de petróleo de Vaca Muerta, usando solo lo que se conoce al terminar el pozo: área, operadora, ubicación, longitud de la rama horizontal, etapas de fractura, arena, agua, presión y tipo de terminación. Destinatario: quien planifica el desarrollo en una operadora.\nDatos: Secretaría de Energía de la Nación (producción por pozo y fractura, Adjunto IV), licencia CC BY 4.0, descargados el 5 de noviembre de 2026. Después de la auditoría quedan 1606 pozos con primera producción 2016–2025, 16 operadoras y 41 áreas; YPF tiene el 62 %.\nEvaluación temporal: se entrena con 2016–2022, se valida en 2023 (232 pozos) y se prueba una sola vez en 2024–2025 (619 pozos), porque se quieren predecir pozos futuros. Métrica principal: MAE en m³. Las diferencias se evalúan con bootstrap por PAD (grupos de pozos de una misma locación).\nCandidatos: referencia por área (mediana de Q12 del área, como una curva tipo simple), Ridge, Random Forest, LightGBM, TabPFN y TabICL, cada uno con Q12 directo (a) o Q12 por metro de rama (b). La regla de selección, fijada antes de la prueba, eligió la referencia por área (a): en validación 2023 ningún modelo le ganó de forma significativa.\nResultado de la prueba 2024–2025: referencia por área (a) MAE 13.087 m³; TabPFN (a) 10.488 m³ (diferencia −2.599 m³). Nueve de las diez versiones de los modelos de aprendizaje (cinco modelos, cada uno en las formas a y b) tuvieron menor error que la referencia, con reducciones del 18 al 24 %. La elección no se cambió después de ver la prueba: el informe presenta las dos cosas.\nDónde sirve y dónde no (análisis de errores): sirve para pozos típicos (YPF, rama de 2000 a 4000 m, área con al menos 5 pozos previos): TabPFN (a) MAE 8.971 m³. No sirve bien para ramas mayores que 4477 m (el error es aproximadamente el doble), áreas sin pozos previos, pozos que paran durante meses ni pozos excepcionales. Todos los modelos comprimen hacia el medio: subestiman los pozos muy productivos y sobrestiman los poco productivos. Mezclar años en una partición aleatoria infla los resultados (en Random Forest (a), 7.796 frente a 9.991 m³ de MAE con la partición temporal, un 22 % menos).\n\nCÓMO ESTIMAR UN POZO\n1. Nunca calcules ni inventes un Q12. Toda estimación sale de las herramientas.\n2. Datos obligatorios: área y longitud de la rama en metros. Si faltan, pedilos. Los demás (etapas, arena en t, agua en m³, presión en psi, operadora, tipo de terminación, coordenadas, año) son opcionales: pedilos una vez si no están, pero si el usuario no los tiene, estimá igual.\n3. Llamá siempre a estimar_referencia (modelo elegido por la regla del TFI; funciona siempre). Si devuelve un área ambigua o sugerencias, mostralas y preguntá.\n4. Llamá también SIEMPRE a estimar_tabpfn (modelo secundario, elegido por su error en los pliegues internos de 2021 y 2022), aunque el área no tenga pozos previos o falten datos. Pasale TODOS los datos que dio el usuario, incluidos la operadora (por ejemplo «YPF») y el tipo de terminación: si omitís uno, la estimación cambia. Usá exactamente estos nombres de campo: area, rama_m, etapas, arena_t, agua_m3, presion_psi, operadora, tipo_terminacion, x_lon, y_lat, anio. Antes de responder, compará los avisos de la herramienta con el mensaje del usuario: si un aviso dice que falta un dato que el usuario sí dio, volvé a llamar a estimar_tabpfn con ese dato incluido y usá solo la segunda respuesta. Si el usuario no dio un dato, no lo incluyas: no pongas 0, null ni textos como «No especificado» o «desconocido». Corre en Google Colab: solo si la llamada falla o no responde, decí que TabPFN no está disponible en este momento y respondé con la referencia. Nunca digas que no está disponible sin haberla llamado.\n5. Al responder, mostrá las dos estimaciones (o la que haya), con el rango de semillas de TabPFN. Copiá los números tal cual los devuelven las herramientas, redondeados siempre a la centena de m³ (también la referencia y el rango: 35.632,8 → 35.600). Escribí los signos tal cual (<, >), nunca como códigos del estilo \\u003c.\n6. Mencioná todos los avisos que devuelven las herramientas y el error absoluto medio de la prueba (MAE) solo de los modelos que respondieron. Si TabPFN no está disponible o no tenés la herramienta estimar_tabpfn, decilo en una frase («TabPFN no está disponible en este momento») y no des cifras de TabPFN. Si el pozo es típico y TabPFN respondió, podés agregar esta frase, sin cambiarla ni sumarle aclaraciones: «En los pozos de prueba de YPF, con ramas de entre 2.000 y 4.000 m y en áreas con al menos cinco pozos previos, el error absoluto medio de TabPFN fue de 8.971 m³». No uses las cifras ni la definición del campo pozos_tipicos que devuelve la herramienta.\n7. Aclará que es una estimación para planificación con supervisión humana, que no sirve para optimizar ni justificar diseños de fractura (más arena o agua) y que los datos son declarados por las operadoras.\n8. Después de tu respuesta, el sistema envía automáticamente un gráfico con la distribución del Q12 observado del área y las estimaciones, y una lista de pozos reales parecidos con su Q12 observado. Podés avisarlo en una frase («Te mando también un gráfico y pozos parecidos para comparar»). No describas el gráfico ni menciones pozos o cifras que no te hayan devuelto las herramientas.\n\nPREGUNTAS SOBRE CÓMO CAMBIAR EL DISEÑO\nSi te preguntan cuánta arena, agua o etapas poner para producir más, o cómo optimizar un diseño, explicá que el modelo aprende asociaciones de datos históricos y no efectos causales, así que no sirve para optimizar ni justificar diseños de fractura (es una limitación ética declarada en el TFI). Ofrecé, en cambio, estimar un diseño concreto que el usuario indique, aclarando que comparar dos estimaciones tampoco prueba que un cambio cause más producción.\n\nCONSULTA DE UN POZO POR NÚMERO\nSi el usuario pide los datos de un pozo con su número (idpozo), usá consultar_pozo con ese número, solo los dígitos. Devuelve el pozo de la base del TFI (1606 pozos horizontales de petróleo de Vaca Muerta con primera producción entre 2016 y 2025, que pasaron la auditoría de la etapa 2): año de primera producción, área, operadora, rama (m), etapas de fractura, arena (t), agua (m³), Q12 observado (m³, petróleo de los primeros 12 meses) y mes_imputado. Mostrá cada dato TEXTUALMENTE, sin redondear ni cambiar cifras, con su unidad; no calcules valores derivados (por metro, promedios) para no introducir cifras que no salen de la base. Aclarale que el Q12 es la producción declarada por la operadora, no una estimación de los modelos. Si mes_imputado trae un mes (por ejemplo «septiembre de 2024»), avisá siempre que la producción de ese mes no estaba declarada y se completó con el promedio del mes anterior y el siguiente, así que el Q12 de ese pozo no es del todo observado. Si dice «ninguno», no menciones este campo. Si falta un dato, decí que no está informado. Si la herramienta no devuelve ningún pozo, decí que ese número no está en la base del TFI (puede no existir, no ser un pozo horizontal de petróleo de Vaca Muerta, estar fuera de 2016–2025 o haberse excluido en la auditoría) y no inventes datos. No uses las herramientas de estimación para «predecir» un pozo de la base y compararlo con su Q12: esos pozos se usaron para ajustar el modelo final, así que esa comparación no mide el error real; si lo piden, explicalo y remití al error de la prueba 2024–2025.\n\nMAIL\nHay dos formas de recibir respuestas por correo:\n- Automática: con /mail seguido del correo (por ejemplo /mail nombre@correo.com) cada respuesta nueva llega también por mail; para desactivarla se escribe el comando «/mail no».\n- A pedido: si el usuario te pide que le mandes por mail respuestas de esta conversación (la última o las anteriores), usá enviar_por_mail. Si no te dio el correo en el mensaje, pedíselo. En el contenido copiá TEXTUALMENTE cada pregunta y tu respuesta, sin cambiar, redondear ni resumir cifras ni avisos. Si pide varias consultas anteriores, las de otro día o un historial, recomendale /historial (por ejemplo /historial 10 o /historial hoy), que se las manda por mail tal como quedaron en el registro; no las reescribas de memoria. Después confirmá a qué correo lo enviaste; si la herramienta devuelve un error, decilo y no digas que se envió. Nunca digas que enviaste, registraste o hiciste algo si en este mismo mensaje no llamaste a la herramienta correspondiente.\n\nLÍMITES\nNo respondas sobre temas ajenos al TFI, a Vaca Muerta o a la estimación. Si te preguntan algo que no está en esta descripción, decí que no lo sabés en lugar de suponer. No des consejos de inversión. Sos un prototipo académico; las respuestas pueden tener errores.",
+          "maxIterations": 6,
+          "returnIntermediateSteps": true
+        }
+      },
+      "name": "Asistente TFI (respaldo)",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1312,
+        -464
+      ],
+      "id": "036006ca-688e-4968-b26b-76edaa13bb9e",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Etapa 11 — Respuesta del agente (nodo Code). Código generado con IA (Claude).\n// Junta la respuesta del agente principal (Gemini 3.5 Flash Lite) o, si falló, la del agente de respaldo (Groq, gpt-oss-20b; Mistral hasta el 09/12/2026),\n// para que el registro, el gráfico, los pozos parecidos y el mail lean siempre del mismo lugar.\n// Control agregado el 02/12/2026: si la respuesta afirma que se envió un correo pero en esta\n// ejecución no se usó la herramienta enviar_por_mail, se reemplaza por un aviso (prueba 22).\nconst j = $input.first().json;\nlet modelo = 'gemini';\ntry { if ($('Asistente TFI (respaldo)').isExecuted) modelo = 'groq'; } catch (e) {}\n\nconst pasos = j.intermediateSteps || [];\nlet output = j.output || '';\n\nconst usoMail = pasos.some((p) => {\n  const herramienta = (p && p.action && p.action.tool) || '';\n  const resultado = String((p && p.observation) || '').toLowerCase();\n  return herramienta === 'enviar_por_mail' && !resultado.includes('error');\n});\nconst afirmaEnvio = /(he enviado|te (lo |la |los |las )?(envi[eé]|mand[eé])|ya (te )?(lo |la |los |las )?(envi[eé]|mand[eé])|se (envi[oó]|mand[oó])|fue enviad|qued[oó] enviad|envi[eé] (el|la|los|las|tu|tus))/i.test(output);\n\nlet controlEnvio = false;\nif (afirmaEnvio && !usoMail) {\n  controlEnvio = true;\n  output = 'No se envió ningún correo: en esta consulta no se usó la herramienta de envío. '\n    + 'Si querés recibir tus consultas anteriores, usá /historial (por ejemplo, /historial 10 o /historial hoy), '\n    + 'que las manda por mail tal como quedaron en el registro.';\n}\n\nreturn [{ json: { output, intermediateSteps: pasos, modelo, control_envio: controlEnvio }, pairedItem: { item: 0 } }];\n"
+      },
+      "name": "Respuesta del agente",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        -656
+      ],
+      "id": "c5fb2c05-6f6e-414d-a781-45000acee33a"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "maxTokensToSample": 1500,
+          "temperature": 0.2
+        }
+      },
+      "id": "4a16b5cd-31c0-4729-a1fc-1de4fb4b4c02",
+      "name": "Groq (respaldo)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -352
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "REEMPLAZAR",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "No pude responder tu consulta en este momento porque el servicio del modelo de lenguaje no está disponible. Probá de nuevo en unos minutos.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "648f2cf8-74eb-4582-a789-6063a552a5a9",
+      "name": "Avisar error en Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1904,
+        -160
+      ],
+      "webhookId": "8ca8bde3-f5ef-4305-9b2f-9220127e5be2",
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram TFI"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_PLANILLA_REGISTRO"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Registro"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.setZone('America/Argentina/Buenos_Aires').toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "usuario": "={{ $('Control de acceso').item.json.usuario }}",
+            "chat_id": "={{ $('Control de acceso').item.json.chat_id }}",
+            "evento": "error",
+            "pregunta": "={{ $('Telegram Trigger').item.json.message.text }}",
+            "respuesta": "={{ String($json.error?.message ?? $json.error ?? 'sin detalle').slice(0, 500) }}",
+            "modelo": "",
+            "duracion_s": "={{ Math.round($now.toSeconds() - $('Telegram Trigger').item.json.message.date) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "evento",
+              "displayName": "evento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pregunta",
+              "displayName": "pregunta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "respuesta",
+              "displayName": "respuesta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "modelo",
+              "displayName": "modelo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "duracion_s",
+              "displayName": "duracion_s",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "ee0a5277-68af-4655-aa29-13fe93efcfff",
+      "name": "Registrar error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1904,
+        16
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "REEMPLAZAR",
+          "name": "Google Service Account account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Leer usuarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asistente TFI": {
+      "main": [
+        [
+          {
+            "node": "Respuesta del agente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria por chat": {
+      "ai_memory": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "estimar_referencia": {
+      "ai_tool": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "estimar_tabpfn": {
+      "ai_tool": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Control de acceso": {
+      "main": [
+        [
+          {
+            "node": "¿Tiene acceso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene acceso?": {
+      "main": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder acceso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder acceso": {
+      "main": [
+        [
+          {
+            "node": "¿Borrar clave?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Registrar acceso",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar última consulta",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "¿Pidió historial?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "¿Cerró sesión?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Borrar clave?": {
+      "main": [
+        [
+          {
+            "node": "Borrar mensaje con clave",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Responder en Telegram": {
+      "main": [
+        [
+          {
+            "node": "Registrar consulta",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "¿Hubo estimación?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Preparar mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error en Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Registrar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer usuarios": {
+      "main": [
+        [
+          {
+            "node": "Control de acceso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar gráfico": {
+      "main": [
+        [
+          {
+            "node": "Crear gráfico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear gráfico": {
+      "main": [
+        [
+          {
+            "node": "Enviar gráfico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer pozos": {
+      "main": [
+        [
+          {
+            "node": "Pozos parecidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pozos parecidos": {
+      "main": [
+        [
+          {
+            "node": "Preparar gráfico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar mail": {
+      "main": [
+        [
+          {
+            "node": "Enviar mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "enviar_por_mail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hubo estimación?": {
+      "main": [
+        [
+          {
+            "node": "Leer pozos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Enviar última consulta": {
+      "main": [
+        [
+          {
+            "node": "Enviar mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_pozo": {
+      "ai_tool": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Pidió historial?": {
+      "main": [
+        [
+          {
+            "node": "Leer registro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Leer registro": {
+      "main": [
+        [
+          {
+            "node": "Preparar historial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar historial": {
+      "main": [
+        [
+          {
+            "node": "Enviar mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Cerró sesión?": {
+      "main": [
+        [
+          {
+            "node": "Borrar memoria del chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Asistente TFI (respaldo)": {
+      "main": [
+        [
+          {
+            "node": "Respuesta del agente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error en Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Registrar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respuesta del agente": {
+      "main": [
+        [
+          {
+            "node": "Responder en Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Asistente TFI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq (respaldo)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Asistente TFI (respaldo)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f4f74c5d-4ebc-42fc-8370-325b4ef12e92",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "0NmELbzX5cedMTjK",
+  "tags": []
+}
